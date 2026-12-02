@@ -10,17 +10,24 @@
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"></div>
-<nav class="lang" aria-label="Language"><a href="/en/" aria-current="page">EN</a><a href="/cs/">CZ</a></nav>
+<header class="site-head home-head">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a></nav>
+  <nav class="lang" aria-label="Language"><a href="/en/" aria-current="page">EN</a><a href="/cs/">CZ</a></nav>
+</header>
 <main class="hero">
 <img class="mark" src="/logo.svg" alt="" width="160" height="160">
 <h1 class="word">ALIDADE</h1>
 <p class="claim">By an astrophotographer, for astrophotographers</p>
 <p class="sub">Complete control of your astrophotography rig</p>
 <span class="badge">In development • First release in preparation</span>
+<a class="btn-ghost" href="/en/why/">Start here<span class="arr" aria-hidden="true">→</span></a>
 </main>
 <script src="/stars.js"></script>
+<script src="/menu.js"></script>
 </body>
 </html>

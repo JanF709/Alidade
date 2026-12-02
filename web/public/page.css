@@ -174,3 +174,9 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .fcard .shot img{position:absolute;inset:0}
 .fcard p+p{margin-top:12px}
 .fcard .shot.photo img{object-fit:cover;padding:0}
+
+/* Úvodní stránka: hlavička jen s menu a jazykem (velké logo je v úvodním bloku), plovoucí nad ním */
+.home-head{position:absolute;top:0;left:0;right:0;max-width:none;padding:20px 24px}
+.home-head .mainnav{margin-right:auto}
+@media (max-width:1099px){.home-head .lang{margin-left:auto}}
+@media (max-width:640px){.home-head{padding:16px}}
