@@ -8,7 +8,7 @@ Tento repozitář je společné místo pro vše, co se týká Alidade.
 
 | složka | co |
 | --- | --- |
-| [`web/`](web/) | webové stránky (Cloudflare Workers) |
+| [`web/`](web/) | webové stránky (Cloudflare Workers): `dev` → náhled, `main` → alidade.info |
 
 ## Obrazy systému
 

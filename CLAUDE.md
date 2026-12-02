@@ -1,0 +1,45 @@
+# Alidade — instrukce pro Clauda
+
+Repozitář `JanF709/Alidade` je společné místo pro **vše, co se týká Alidade** (sada programů pro řízení astrofotografické sestavy na Rock Pi 4 / Raspberry Pi, Armbian, INDI). Nové části patří do vlastní složky v kořeni (např. `web/`, později další) a doplní se do tabulky v `README.md`.
+
+Komunikace s Honzou: česky, tykat, stručně. Práci s kódem dělat pořádně.
+
+## Web (`web/`)
+
+Statický web na Cloudflare Workers (Static Assets) + malý Worker `web/src/index.js`, který jen přesměruje `/` na `/en/` nebo `/cs/` podle jazyka prohlížeče.
+
+```
+web/public/en/…      anglické stránky (výchozí jazyk)
+web/public/cs/…      české stránky (stejná struktura jako en)
+web/public/404.html  stránka „nenalezeno“ (dvojjazyčná)
+web/public/style.css barvy, písma (@font-face), rozložení, hvězdy
+web/public/stars.js  třpytivé hvězdy + občasná padající hvězda
+web/public/logo.svg  vektorové logo (znak), barva #eef2f9
+web/public/fonts/    písma uložená u webu (Montserrat 500/600, Inter 400/600, JetBrains Mono 400; latin + latin-ext; SIL OFL)
+web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
+```
+
+### Pravidla obsahu
+- Každá stránka existuje **v obou jazycích** se stejnou strukturou: `public/en/<stránka>/index.html` a `public/cs/<stránka>/index.html`. Odkazy mezi jazyky přes přepínač EN/CZ vpravo nahoře (`aria-current="page"` u aktivního). Nastavit `lang`, `<link rel="alternate" hreflang=…>`.
+- Angličtina je výchozí. Texty věcné, krátké, bez emoji, nadpisy velkým písmenem jen na začátku (kromě wordmarku ALIDADE).
+- Názvy programů a zařízení přesně (INDI, PHD2, EQMod, Rock Pi 4A, Armbian).
+
+### Vizuální styl (závazný)
+Zdroj pravdy je design systém **„Alidade – vizuální styl webu“**: https://claude.ai/artifact/25oeM6NGYopX9bJ9KpUdKd (README + tokens.json). Před větší změnou vzhledu ho přečti. Shrnutí:
+- Tmavé téma „Night“: pozadí `#0a0f1e` (radiální přechod `#121a2e` → `#05070f`), text `#eef2f9`, vedlejší text `#a7b0c4`, akcent `#6aa6ff`, hlavní tlačítko `#2563eb`, okraje ovládacích prvků `#5f6d96`, oddělovače `#2a3555`, stav „ve vývoji“ `#f5b544`. Barvy jsou jako CSS proměnné v `style.css` — používat je, nevymýšlet nové.
+- Písma: nadpisy a wordmark Montserrat, text Inter, kód JetBrains Mono. **Nikdy nenačítat z Google Fonts** (GDPR), jen `/fonts/`. Nová váha/písmo = přidat soubory woff2 (latin + latin-ext) a `@font-face` do `style.css`.
+- Velikosti: H1 44 / H2 30 / H3 21 px, text 16 px, úvodní odstavec 20 px; mobil (< 640 px) H1 32, H2 24. Řádek textu max. 68ch.
+- Logo: na úvodní stránce znak **nad** nápisem ALIDADE (vystředěno); v hlavičce vnitřních stránek malý znak 32 px vlevo + wordmark vedle. Wordmark se sází textem (Montserrat 500, verzálky, prostrkání .18em).
+- Karty: plocha `#121a2e`, okraj 1 px `#2a3555`, zaoblení 12 px, bez stínů. Tlačítka 44 px, zaoblení 6 px. Štítky zaoblené do pilulky.
+- Hvězdy: jen pomalé třpytění + padající hvězda jednou za 6–16 s; při `prefers-reduced-motion` žádný pohyb. Pod textem žádné jasné hvězdy.
+- Kontrast textu min. 4,5:1, viditelný fokus (2 px `#6aa6ff`).
+
+### Vývoj a nasazení
+- **Větev `dev` → náhled** https://alidade-preview.jan-filip77.workers.dev (Cloudflare Workers Builds, `npx wrangler deploy --env preview`, kořen `/web`).
+- **Větev `main` → ostrý web** https://alidade.info (Worker `alidade`, `npx wrangler deploy`).
+- Postup: změny dělat a pushovat do `dev`, Honza si je prohlédne na náhledu. **Do `main` slučovat jen po jeho výslovném odsouhlasení.**
+- Před pushem ověřit: `cd web && npx wrangler deploy --dry-run --env preview` projde; stránku vyrenderovat (např. `python3 -m http.server` ve `web/public` + headless Chrome) a podívat se na desktop i mobil (390 px) v obou jazycích.
+- Stav sestavení lze zkontrolovat přes Cloudflare API (Workers Builds) nebo na náhledu.
+
+## Obrazy systému
+Velké soubory nepatří do gitu. Ověřené obrazy OS jsou ve **Releases** (`OS_Armbian`: Armbian Xfce pro Rock Pi 4, `SHA256SUMS.txt`, `PUVOD-A-LICENCE.txt`). Obraz pro Raspberry Pi 5 se doplní později; při jeho přidání aktualizovat i oba textové soubory.

@@ -26,5 +26,7 @@ wrangler.jsonc     nastavení pro Cloudflare
 
 ## Nasazení
 
-Cloudflare Workers Builds je napojený na tento repozitář (kořenová složka buildu `web`): každý push do větve `main` web automaticky sestaví a nasadí.
-Ruční nasazení z počítače (ve složce `web/`): `npx wrangler deploy`.
+- Větev `dev` → náhled https://alidade-preview.jan-filip77.workers.dev
+- Větev `main` → ostrý web https://alidade.info
+- Obojí nasazuje Cloudflare Workers Builds automaticky po pushi (kořen buildu `web`). Do `main` jen odsouhlasené změny.
+- Ručně z počítače (ve složce `web/`): `npx wrangler deploy --env preview` (náhled), `npx wrangler deploy` (ostrý web).
