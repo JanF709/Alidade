@@ -200,3 +200,5 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .dia .ln-w{fill:none;stroke:var(--dusk);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .dia .box-w{fill:var(--space-900);stroke:var(--dusk);stroke-width:1.5}
 .dia .warn-t{fill:var(--dusk)}
+.fcard .shot.cutout{background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.16),rgba(18,26,46,0) 70%),var(--space-900)}
+.fcard .shot.cutout img{object-fit:contain;padding:16px 24px}

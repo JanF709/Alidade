@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC
 
 IMG = os.path.join(PUBLIC, "img", "hardware")
+CUTOUT = {"rockpi", "rpi5"}   # produktové fotky desek s průhledným pozadím (PNG)
 
 I = {  # 24px ikony, tah currentColor
  "board": '<rect x="4" y="5" width="16" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 2v3M12 2v3M17 2v3M7 19v3M12 19v3M17 19v3"/>',
@@ -161,8 +162,12 @@ def photo(key):
 def fcard(c, t):
     key, ic, h, txt, dev = c
     src = photo(key)
-    shot = (f'<a class="shot zoom photo" href="{src}"><img src="{src}" alt="{h}" loading="lazy"></a>' if src
-            else f'<div class="shot ph">{svg(ic)}</div>')
+    if src and key in CUTOUT:   # výřez desky bez pozadí: celý, na tmavé ploše karty, bez zvětšení (malý obrázek)
+        shot = f'<div class="shot cutout"><img src="{src}" alt="{h}" loading="lazy"></div>'
+    elif src:
+        shot = f'<a class="shot zoom photo" href="{src}"><img src="{src}" alt="{h}" loading="lazy"></a>'
+    else:
+        shot = f'<div class="shot ph">{svg(ic)}</div>'
     badge = f'<span class="dev">{t["dev"]}</span>' if dev else ''
     ps = "".join(f"<p>{x}</p>" for x in txt.split("\n\n"))
     return f'<article class="fcard">{shot}<div class="body">{badge}<h3>{h}</h3>{ps}</div></article>'
