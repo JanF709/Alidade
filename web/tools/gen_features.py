@@ -66,7 +66,7 @@ S = {
     ("focuser", "focus", "Motorové ostření", "Okno pro ostření s protokolem Moonlite: hrubý, normální a jemný krok, jízda na pozici, limity a STOP. Ovládat jde i gamepadem.", False),
     ("bahtinov", "mask", "Bahtinov asistent", "Ve snímači vyhodnotí hvězdu přes Bahtinovovu masku a ukáže odchylku v pixelech, zelená znamená zaostřeno. Nalezené paprsky jsou vidět přímo v náhledu.", False),
     ("autofokus", "auto", "Autofokus", "Zaostří sám podle Bahtinovovy masky nebo podle velikosti hvězd (HFR). Pro každý dalekohled si jednou udělá kalibraci.", True),
-    ("rosa", "drop", "Hlídání rosy", "Vlastní řídicí jednotka ostření s čidlem teploty a vlhkosti hlídá rosný bod a včas upozorní, že hrozí orosení.", True),
+    ("rosa", "drop", "Hlídání rosy", "Součást okna ostření: s naší řídicí jednotkou s čidlem ukazuje teplotu, vlhkost a rosný bod, sleduje jejich trend a včas upozorní, že hrozí orosení.", False),
   ]),
   ("guide", "04", "Pointace", "Pointace běží v osvědčeném PHD2. Programy Alidade se s ním domlouvají.", None, [
     ("phd2", "guide", "PHD2", "Centrování před přejezdem pointaci zastaví a po vycentrování ji znovu spustí. Nic nemusíte přepínat ručně.", False),
@@ -115,7 +115,7 @@ S = {
     ("focuser", "focus", "Motorised focuser", "A focuser window using the Moonlite protocol: coarse, normal and fine steps, go to position, limits and STOP. It also works from the gamepad.", False),
     ("bahtinov", "mask", "Bahtinov assistant", "Inside the capture program it evaluates a star through a Bahtinov mask and shows the offset in pixels; green means in focus. The detected spikes are drawn right in the preview.", False),
     ("autofokus", "auto", "Autofocus", "Focuses on its own using a Bahtinov mask or star size (HFR). It calibrates once for each telescope.", True),
-    ("rosa", "drop", "Dew watch", "Our own focuser controller with a temperature and humidity sensor tracks the dew point and warns you in time.", True),
+    ("rosa", "drop", "Dew watch", "Part of the focuser window: with our controller and its sensor it shows temperature, humidity and dew point, follows their trend and warns you in time when dew is coming.", False),
   ]),
   ("guide", "04", "Guiding", "Guiding runs in the proven PHD2. Alidade programs talk to it.", None, [
     ("phd2", "guide", "PHD2", "Centring pauses guiding before a slew and restarts it once the target is centred. Nothing to switch by hand.", False),
