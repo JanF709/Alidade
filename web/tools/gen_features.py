@@ -65,7 +65,7 @@ S = {
   ("focus", "03", "Ostření", "Ostření s okamžitou zpětnou vazbou, ručně i automaticky.", None, [
     ("focuser", "focus", "Motorové ostření", "Okno pro ostření s protokolem Moonlite: hrubý, normální a jemný krok, jízda na pozici, limity a STOP. Ovládat jde i gamepadem.", False),
     ("bahtinov", "mask", "Bahtinov asistent", "Ve snímači vyhodnotí hvězdu přes Bahtinovovu masku a ukáže odchylku v pixelech, zelená znamená zaostřeno. Nalezené paprsky jsou vidět přímo v náhledu.", False),
-    ("autofokus", "auto", "Autofokus", "Zaostří sám podle Bahtinovovy masky nebo podle velikosti hvězd (HFR). Pro každý dalekohled si jednou udělá kalibraci.", True),
+    ("autofokus", "auto", "Autofokus", "Zaostří sám podle Bahtinovovy masky nebo podle velikosti hvězd (HFR).\n\nPro každý dalekohled si udělá vlastní kalibraci.", True),
     ("rosa", "drop", "Hlídání rosy", "Součást okna ostření: s naší řídicí jednotkou s čidlem ukazuje teplotu, vlhkost a rosný bod, sleduje jejich trend a včas upozorní, že hrozí orosení.", False),
   ]),
   ("guide", "04", "Pointace", "Pointace běží v osvědčeném PHD2. Programy Alidade se s ním domlouvají.", None, [
@@ -114,7 +114,7 @@ S = {
   ("focus", "03", "Focusing", "Focusing with instant feedback, by hand or automatically.", None, [
     ("focuser", "focus", "Motorised focuser", "A focuser window using the Moonlite protocol: coarse, normal and fine steps, go to position, limits and STOP. It also works from the gamepad.", False),
     ("bahtinov", "mask", "Bahtinov assistant", "Inside the capture program it evaluates a star through a Bahtinov mask and shows the offset in pixels; green means in focus. The detected spikes are drawn right in the preview.", False),
-    ("autofokus", "auto", "Autofocus", "Focuses on its own using a Bahtinov mask or star size (HFR). It calibrates once for each telescope.", True),
+    ("autofokus", "auto", "Autofocus", "Focuses on its own using a Bahtinov mask or star size (HFR).\n\nIt creates its own calibration for each telescope.", True),
     ("rosa", "drop", "Dew watch", "Part of the focuser window: with our controller and its sensor it shows temperature, humidity and dew point, follows their trend and warns you in time when dew is coming.", False),
   ]),
   ("guide", "04", "Guiding", "Guiding runs in the proven PHD2. Alidade programs talk to it.", None, [
