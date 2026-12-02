@@ -2,7 +2,9 @@
 /* Vnitřní stránky webu Alidade — rozložení a komponenty.
    Načítá se až po style.css (barvy, písma, hvězdy). Hlavní stránka tento soubor nepoužívá. */
 
-:root{--space-700:#1a2440;--nebula-strong:#2563eb;--amber:#f5b544;--maxw:1120px}
+:root{--space-700:#1a2440;--nebula-strong:#2563eb;--amber:#f5b544;--maxw:1120px;
+  /* Porovnání „před / s Alidade“: cihlová = problém, zelená = řešení (liší se i jasem) */
+  --dusk:#e0876f;--dusk-soft:rgba(224,135,111,.12);--aurora:#6dd4a8;--aurora-soft:rgba(109,212,168,.12)}
 
 /* Hlavička: malý znak + wordmark vlevo, přepínač jazyka vpravo */
 .site-head{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
@@ -27,18 +29,21 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--star-50);ma
 /* Porovnání: řádek problém → odpověď */
 .compare{margin-top:48px;display:grid;gap:16px}
 .compare-row{display:grid;grid-template-columns:1fr 48px 1fr;align-items:stretch;gap:0}
-.cell{background:var(--space-800);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;gap:16px}
-.cell.ans{border-color:var(--line-strong)}
+.cell{background:var(--space-800);border:1.5px solid var(--line);border-radius:12px;padding:24px;display:flex;gap:16px}
+.cell.prob{background:linear-gradient(160deg,var(--dusk-soft),rgba(18,26,46,.92) 60%);border-color:rgba(224,135,111,.55)}
+.cell.ans{background:linear-gradient(160deg,var(--aurora-soft),rgba(18,26,46,.92) 60%);border-color:rgba(109,212,168,.6)}
 .cell h3{font-size:18px;line-height:26px;margin-bottom:6px}
 .cell p{margin:0;font-size:16px;line-height:26px;color:var(--star-300)}
-.ico{flex:none;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:rgba(167,176,196,.1);color:var(--star-300)}
-.ans .ico{background:var(--nebula-soft);color:var(--nebula)}
+.ico{flex:none;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:var(--dusk-soft);color:var(--dusk)}
+.ans .ico{background:var(--aurora-soft);color:var(--aurora)}
 .ico svg{width:22px;height:22px}
-.arrow{display:grid;place-items:center;color:var(--line-strong)}
+.arrow{display:grid;place-items:center;color:var(--aurora)}
 .arrow svg{width:22px;height:22px}
 .col-heads{display:grid;grid-template-columns:1fr 48px 1fr;margin-top:48px}
 .col-heads p{margin:0}
 .col-heads .label{margin:0}
+.col-heads .before{color:var(--dusk)}
+.col-heads .after{color:var(--aurora)}
 
 /* Schéma */
 .figure{margin:48px 0 0;background:var(--space-800);border:1px solid var(--line);border-radius:12px;padding:32px}
@@ -47,11 +52,15 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--star-50);ma
 .dia text{font-family:var(--font-sans);fill:var(--star-300);font-size:14px}
 .dia .t{font-family:var(--font-display);font-weight:600;fill:var(--star-50);font-size:16px;letter-spacing:.02em}
 .dia .ln{fill:none;stroke:var(--star-300);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.dia .ln-a{fill:none;stroke:var(--nebula);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dia .ln-a{fill:none;stroke:var(--aurora);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .dia .box{fill:var(--space-900);stroke:var(--line-strong);stroke-width:1.5}
-.dia .box-a{fill:var(--space-900);stroke:var(--nebula);stroke-width:1.5}
-.dia .warn{fill:var(--amber)}
-.dia .hl{fill:var(--nebula)}
+.dia .box-a{fill:var(--space-900);stroke:var(--aurora);stroke-width:1.5}
+.dia .warn{fill:var(--dusk)}
+.dia .hl{fill:var(--aurora)}
+.dia .t-before{fill:var(--dusk)}
+.dia .t-after{fill:var(--aurora)}
+.dia .bad{fill:var(--dusk)}
+.dia .good{fill:var(--aurora)}
 
 /* Závěr */
 .closing{margin-top:96px;padding:48px;border:1px solid var(--line);border-radius:12px;background:var(--space-800);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}

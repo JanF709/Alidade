@@ -26,7 +26,7 @@ web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
 
 ### Vizuální styl (závazný)
 Zdroj pravdy je design systém **„Alidade – vizuální styl webu“**: https://claude.ai/artifact/25oeM6NGYopX9bJ9KpUdKd (README + tokens.json). Před větší změnou vzhledu ho přečti. Shrnutí:
-- Tmavé téma „Night“: pozadí `#0a0f1e` (radiální přechod `#121a2e` → `#05070f`), text `#eef2f9`, vedlejší text `#a7b0c4`, akcent `#6aa6ff`, hlavní tlačítko `#2563eb`, okraje ovládacích prvků `#5f6d96`, oddělovače `#2a3555`, stav „ve vývoji“ `#f5b544`. Barvy jsou jako CSS proměnné v `style.css` — používat je, nevymýšlet nové.
+- Tmavé téma „Night“: pozadí `#0a0f1e` (radiální přechod `#121a2e` → `#05070f`), text `#eef2f9`, vedlejší text `#a7b0c4`, akcent `#6aa6ff`, hlavní tlačítko `#2563eb`, okraje ovládacích prvků `#5f6d96`, oddělovače `#2a3555`, stav „ve vývoji“ `#f5b544`. Porovnání „před / s Alidade“: problém cihlová `#e0876f` (`--dusk`), řešení zelená `#6dd4a8` (`--aurora`) — jen pro tento typ srovnání. Barvy jsou jako CSS proměnné v `style.css` — používat je, nevymýšlet nové.
 - Písma: nadpisy a wordmark Montserrat, text Inter, kód JetBrains Mono. **Nikdy nenačítat z Google Fonts** (GDPR), jen `/fonts/`. Nová váha/písmo = přidat soubory woff2 (latin + latin-ext) a `@font-face` do `style.css`.
 - Velikosti: H1 44 / H2 30 / H3 21 px, text 16 px, úvodní odstavec 20 px; mobil (< 640 px) H1 32, H2 24. Řádek textu max. 68ch.
 - Logo: na úvodní stránce znak **nad** nápisem ALIDADE (vystředěno); v hlavičce vnitřních stránek malý znak 32 px vlevo + wordmark vedle. Wordmark se sází textem (Montserrat 500, verzálky, prostrkání .18em).
