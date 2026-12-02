@@ -49,11 +49,12 @@ S = {
  label="Funkce", h1="Co Alidade umí",
  lead="Jedna sada programů pro celou noc pod oblohou: od přípravy sestavy přes najetí na cíl a ostření až po snímání a zálohu. Velká tlačítka, noční vzhled a ovládání z tabletu nebo telefonu.",
  dev="Ve vývoji", prev="Předchozí", next="Další",
+ shots="Snímky oken jsou z české verze programů. Anglickou verzi připravujeme.",
  secs=[
   ("setup", "01", "Příprava sestavy", "Od čisté desky po první snímek bez příkazové řádky.", None, [
     ("system-setup", "setup", "System Setup", "Připraví desku jedním průvodcem: nainstaluje INDI s ovladači, plate solving Watney, menu Alidade a ikony na ploše. Na konci ukáže souhrn a další kroky.", False),
     ("udev", "usb", "Průvodce připojením zařízení", "Montáž, ostření i kamery přiřadí podle sériového čísla nebo výrobce. Programy je pak najdou vždy pod stejným jménem, ať jsou zapojené do kteréhokoli USB portu.", False),
-    ("pruvodce-fotoaparatu", "camera", "Průvodce fotoaparátem", "Tři krátké testy: zjištění těla, zkušební snímek a dlouhá expozice. Výsledkem je profil fotoaparátu, se kterým počítají všechny programy.", False),
+    ("pruvodce-fotoaparatu", "camera", "Průvodce fotoaparátem", "Tři krátké testy: zjištění těla, zkušební snímek a dlouhá expozice. Výsledkem je profil fotoaparátu, se kterým počítají další programy.", False),
     ("vzhled", "moon", "Vzhled pro noc", "Všechna okna mají společný vzhled ve třech variantách: Noc, Světlý a Noční vidění. Přepíná se na jednom místě pro všechny programy.", False),
   ]),
   ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímá podpora montáží Sky-Watcher.", [
@@ -64,15 +65,15 @@ S = {
   ]),
   ("focus", "03", "Ostření", "Ostření s okamžitou zpětnou vazbou, ručně i automaticky.", None, [
     ("focuser", "focus", "Motorové ostření", "Okno pro ostření s protokolem Moonlite: hrubý, normální a jemný krok, jízda na pozici, limity a STOP. Ovládat jde i gamepadem.", False),
-    ("bahtinov", "mask", "Bahtinov asistent", "Ve snímači vyhodnotí hvězdu přes Bahtinovovu masku a ukáže odchylku v pixelech, zelená znamená zaostřeno. Nalezené paprsky jsou vidět přímo v náhledu.", False),
+    ("bahtinov", "mask", "Bahtinov asistent", "Ve snímači vyhodnotí snímek hvězdy přes Bahtinovovu masku a ukáže odchylku v pixelech. Nalezené paprsky jsou vidět přímo v náhledu.", False),
     ("autofokus", "auto", "Autofokus", "Zaostří sám podle Bahtinovovy masky nebo podle velikosti hvězd (HFR).\n\nPro každý dalekohled si udělá vlastní kalibraci.", True),
     ("rosa", "drop", "Hlídání rosy", "Součást okna ostření: s naší řídicí jednotkou s čidlem ukazuje teplotu, vlhkost a rosný bod, sleduje jejich trend a včas upozorní, že hrozí orosení.", False),
   ]),
   ("guide", "04", "Pointace", "Pointace běží v osvědčeném PHD2. Programy Alidade se s ním domlouvají.", None, [
     ("phd2", "guide", "PHD2", "Centrování před přejezdem pointaci zastaví a po vycentrování ji znovu spustí. Nic nemusíte přepínat ručně.", False),
     ("dithering", "dither", "Dithering", "Snímač po nastaveném počtu snímků posune pole o pár pixelů (dithering, pro čistší výsledek po složení) a počká na ustálení. Když posun selže, sekvence se zastaví.", False),
-    ("alarmy", "alarm", "Alarmy pointace", "Ztráta hvězdy, nepovedený dithering nebo výpadek spojení s PHD2 se rozsvítí na displeji. Alarm je aktivní, dokud ho nepotvrdíte.", False),
-    ("polemaster", "polar", "PoleMaster", "Volitelně nainstaluje program pro polární ustavení s kamerou PoleMaster.", False),
+    ("alarmy", "alarm", "Alarmy pointace", "Ztráta hvězdy, nepovedený dithering nebo výpadek spojení s PHD2 se zobrazí na displeji. Alarm je aktivní, dokud ho nepotvrdíte.", False),
+    ("polemaster", "polar", "PoleMaster", "Volitelně nainstaluje program pro polární ustavení s kamerou PoleMaster od firmy QHYCCD.", False),
   ]),
   ("capture", "05", "Snímání", "Snímač pro dlouhé noci: sekvence, profily, náhled a dithering na jednom místě.", "Podporovány fotoaparáty Canon EOS. Astrokamery CMOS připravujeme.", [
     ("snimac", "seq", "Snímač", "Expozice od zlomků sekundy po dlouhé časy v režimu BULB, nepřetržité snímání do STOP a odhad konce podle skutečných časů. Snímky ukládá v RAW do složek podle noci a cíle.", False),
@@ -98,11 +99,12 @@ S = {
  label="Features", h1="What Alidade does",
  lead="One set of programs for the whole night under the sky: from setting up the rig, slewing to the target and focusing to capturing and backing up. Large buttons, a night look and control from a tablet or phone.",
  dev="In development", prev="Previous", next="Next",
+ shots="Screenshots show the Czech version of the programs. The English version is in preparation.",
  secs=[
   ("setup", "01", "Setting up the rig", "From a blank board to the first frame without a command line.", None, [
     ("system-setup", "setup", "System Setup", "Prepares the board in one wizard: installs INDI with drivers, Watney plate solving, the Alidade menu and desktop icons. At the end it shows a summary and the next steps.", False),
     ("udev", "usb", "Device connection wizard", "Assigns the mount, focuser and cameras by serial number or manufacturer. Programs then always find them under the same name, whichever USB port they are plugged into.", False),
-    ("pruvodce-fotoaparatu", "camera", "Camera wizard", "Three short tests: detecting the body, a test frame and a long exposure. The result is a camera profile that every program relies on.", False),
+    ("pruvodce-fotoaparatu", "camera", "Camera wizard", "Three short tests: detecting the body, a test frame and a long exposure. The result is a camera profile that the other programs rely on.", False),
     ("vzhled", "moon", "Night look", "All windows share one look in three variants: Night, Light and Night vision. You switch it in one place for every program.", False),
   ]),
   ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct support for Sky-Watcher mounts.", [
@@ -113,15 +115,15 @@ S = {
   ]),
   ("focus", "03", "Focusing", "Focusing with instant feedback, by hand or automatically.", None, [
     ("focuser", "focus", "Motorised focuser", "A focuser window using the Moonlite protocol: coarse, normal and fine steps, go to position, limits and STOP. It also works from the gamepad.", False),
-    ("bahtinov", "mask", "Bahtinov assistant", "Inside the capture program it evaluates a star through a Bahtinov mask and shows the offset in pixels; green means in focus. The detected spikes are drawn right in the preview.", False),
+    ("bahtinov", "mask", "Bahtinov assistant", "Inside the capture program it evaluates a star frame taken through a Bahtinov mask and shows the offset in pixels. The detected spikes are drawn right in the preview.", False),
     ("autofokus", "auto", "Autofocus", "Focuses on its own using a Bahtinov mask or star size (HFR).\n\nIt creates its own calibration for each telescope.", True),
     ("rosa", "drop", "Dew watch", "Part of the focuser window: with our controller and its sensor it shows temperature, humidity and dew point, follows their trend and warns you in time when dew is coming.", False),
   ]),
   ("guide", "04", "Guiding", "Guiding runs in the proven PHD2. Alidade programs talk to it.", None, [
     ("phd2", "guide", "PHD2", "Centring pauses guiding before a slew and restarts it once the target is centred. Nothing to switch by hand.", False),
     ("dithering", "dither", "Dithering", "After a set number of frames the capture program shifts the field by a few pixels (dithering, for a cleaner stacked result) and waits for it to settle. If the shift fails, the sequence stops.", False),
-    ("alarmy", "alarm", "Guiding alarms", "A lost star, a failed dither or a dropped PHD2 connection lights up on the display. The alarm stays active until you acknowledge it.", False),
-    ("polemaster", "polar", "PoleMaster", "Optionally installs the polar alignment program for the PoleMaster camera.", False),
+    ("alarmy", "alarm", "Guiding alarms", "A lost star, a failed dither or a dropped PHD2 connection shows on the display. The alarm stays active until you acknowledge it.", False),
+    ("polemaster", "polar", "PoleMaster", "Optionally installs the polar alignment program for the PoleMaster camera from QHYCCD.", False),
   ]),
   ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Canon EOS cameras supported. CMOS astro cameras in preparation.", [
     ("snimac", "seq", "Capture", "Exposures from fractions of a second to long BULB times, continuous capture until STOP and an end-time estimate from real timings. Frames are saved as RAW into folders by night and target.", False),
@@ -177,6 +179,7 @@ def page(lang, t):
     <p class="label">{t["label"]}</p>
     <h1>{t["h1"]}</h1>
     <p class="lead">{t["lead"]}</p>
+    <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["shots"]}</p></div>
   </section>
 {"".join(section(s, t) for s in t["secs"])}
   <section class="closing">
