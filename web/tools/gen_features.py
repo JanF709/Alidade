@@ -56,9 +56,9 @@ S = {
     ("pruvodce-fotoaparatu", "camera", "Průvodce fotoaparátem", "Tři krátké testy: zjištění těla, zkušební snímek a dlouhá expozice. Výsledkem je profil fotoaparátu, se kterým počítají všechny programy.", False),
     ("vzhled", "moon", "Vzhled pro noc", "Všechna okna mají společný vzhled ve třech variantách: Noc, Světlý a Noční vidění. Přepíná se na jednom místě pro všechny programy.", False),
   ]),
-  ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímo zatím podporujeme montáže Sky-Watcher s ovladačem EQMod.", [
+  ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímá podpora montáží Sky-Watcher.", [
     ("montaz", "mount", "Ovládání montáže", "Velká tlačítka pro tablet i telefon: držíte a montáž jede, pustíte a stojí. Program montáž sám připojí, zjistí rychlost komunikace a nastaví polohu a čas, do INDI nemusíte.", False),
-    ("centrovani", "target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí krátký snímek a pomocí plate solvingu (určení polohy na obloze podle hvězd ve snímku) zjistí, kam skutečně míří. Odchylku opravuje, dokud není cíl uprostřed. Cíl zadáte souřadnicemi nebo starším snímkem.", False),
+    ("centrovani", "target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí krátký snímek a pomocí plate solvingu (určení polohy na obloze podle hvězd ve snímku) zjistí, kam skutečně míří. Odchylku opravuje, dokud není cíl uprostřed. Cíl zadáte souřadnicemi nebo starším snímkem.", True),
     ("watney", "star", "Watney", "Plate solving přímo na desce, bez internetu. Umí hlídat složku se snímky a vycentrovat mapu v Cartes du Ciel.", False),
     ("gamepad", "gamepad", "Gamepad", "Montáž i ostření ovládáte ovladačem 8BitDo Zero 2 přes Bluetooth. Po spuštění je zamčený, tlačítko STOP funguje vždy.", False),
   ]),
@@ -74,7 +74,7 @@ S = {
     ("alarmy", "alarm", "Alarmy pointace", "Ztráta hvězdy, nepovedený dithering nebo výpadek spojení s PHD2 se rozsvítí na displeji. Alarm svítí, dokud ho nezhasnete, takže ho uvidíte i ráno.", False),
     ("polemaster", "polar", "PoleMaster", "Volitelně nainstaluje program pro polární ustavení s kamerou PoleMaster.", False),
   ]),
-  ("capture", "05", "Snímání", "Snímač pro dlouhé noci: sekvence, profily, náhled a dithering na jednom místě.", "Zatím snímáme fotoaparáty Canon EOS. Astrokamery CMOS připravujeme.", [
+  ("capture", "05", "Snímání", "Snímač pro dlouhé noci: sekvence, profily, náhled a dithering na jednom místě.", "Podporovány fotoaparáty Canon EOS. Astrokamery CMOS připravujeme.", [
     ("snimac", "seq", "Snímač", "Expozice od zlomků sekundy po dlouhé časy v režimu BULB, nepřetržité snímání do STOP a odhad konce podle skutečných časů. Snímky ukládá v RAW do složek podle noci a cíle.", False),
     ("profily", "layers", "Profily a kombinace", "Šest pojmenovaných profilů snímání. Tlačítko Kombinace prokládá snímky z více profilů po kolech, třeba pro jádro mlhoviny s různými časy.", False),
     ("nahled", "preview", "Náhled a přepaly", "Náhled snímku s lupou, orientační barevný náhled a upozornění na přepálené hvězdy. Snímek z disku stačí přetáhnout do náhledu.", False),
@@ -105,9 +105,9 @@ S = {
     ("pruvodce-fotoaparatu", "camera", "Camera wizard", "Three short tests: detecting the body, a test frame and a long exposure. The result is a camera profile that every program relies on.", False),
     ("vzhled", "moon", "Night look", "All windows share one look in three variants: Night, Light and Night vision. You switch it in one place for every program.", False),
   ]),
-  ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct mount support currently covers Sky-Watcher mounts with the EQMod driver.", [
+  ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct support for Sky-Watcher mounts.", [
     ("montaz", "mount", "Mount control", "Large buttons for tablet and phone: hold and the mount moves, let go and it stops. The program connects the mount itself, detects the baud rate and sets location and time, so you never need to open INDI.", False),
-    ("centrovani", "target", "Slew and centre", "The mount slews to the target, takes a short frame and uses plate solving (finding the sky position from the stars in the frame) to see where it really points. It corrects the offset until the target is centred. Enter the target as coordinates or use an earlier frame.", False),
+    ("centrovani", "target", "Slew and centre", "The mount slews to the target, takes a short frame and uses plate solving (finding the sky position from the stars in the frame) to see where it really points. It corrects the offset until the target is centred. Enter the target as coordinates or use an earlier frame.", True),
     ("watney", "star", "Watney", "Plate solving right on the board, no internet needed. It can watch a folder of frames and centre the chart in Cartes du Ciel.", False),
     ("gamepad", "gamepad", "Gamepad", "Drive the mount and focuser with an 8BitDo Zero 2 controller over Bluetooth. It starts locked, and the STOP button always works.", False),
   ]),
@@ -123,7 +123,7 @@ S = {
     ("alarmy", "alarm", "Guiding alarms", "A lost star, a failed dither or a dropped PHD2 connection lights up on the display. The alarm stays on until you clear it, so you will see it in the morning.", False),
     ("polemaster", "polar", "PoleMaster", "Optionally installs the polar alignment program for the PoleMaster camera.", False),
   ]),
-  ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Capture currently works with Canon EOS cameras. Cooled CMOS astro cameras are in preparation.", [
+  ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Canon EOS cameras supported. CMOS astro cameras in preparation.", [
     ("snimac", "seq", "Capture", "Exposures from fractions of a second to long BULB times, continuous capture until STOP and an end-time estimate from real timings. Frames are saved as RAW into folders by night and target.", False),
     ("profily", "layers", "Profiles and combinations", "Six named capture profiles. The Combination button interleaves frames from several profiles round by round, for example for a nebula core at different exposures.", False),
     ("nahled", "preview", "Preview and clipping", "Frame preview with a loupe, an indicative colour preview and a warning about saturated stars. Drag a frame from disk onto the preview to check it.", False),
