@@ -9,7 +9,7 @@
 /* Hlavička: malý znak + wordmark vlevo, přepínač jazyka vpravo */
 .site-head{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;color:var(--star-50);text-decoration:none}
-.brand img{width:32px;height:32px;display:block}
+.brand img{width:36px;height:36px;display:block}
 .brand span{font-family:var(--font-display);font-weight:500;font-size:18px;line-height:24px;letter-spacing:.18em}
 .site-head .lang{position:static}
 
@@ -91,3 +91,12 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--star-50);ma
   .figure svg{min-width:720px}
   .figure figcaption{position:sticky;left:0;max-width:calc(100vw - 66px)}
 }
+
+/* Zvýrazněná karta (modrá) — pro běžný obsah mimo srovnání „před / s Alidade“.
+   Použití: <div class="card card-accent"><span class="ico">…</span><div><h3>…</h3><p>…</p></div></div> */
+.card{background:var(--space-800);border:1.5px solid var(--line);border-radius:12px;padding:24px;display:flex;gap:16px}
+.card h3{font-size:18px;line-height:26px;margin-bottom:6px}
+.card p{margin:0;color:var(--star-300)}
+.card-accent{background:linear-gradient(160deg,var(--nebula-soft),rgba(18,26,46,.92) 60%);border-color:rgba(106,166,255,.6)}
+.card .ico{background:rgba(167,176,196,.1);color:var(--star-300)}
+.card-accent .ico{background:var(--nebula-soft);color:var(--nebula)}
