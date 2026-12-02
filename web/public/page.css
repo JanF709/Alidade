@@ -100,3 +100,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--star-50);ma
 .card-accent{background:linear-gradient(160deg,var(--nebula-soft),rgba(18,26,46,.92) 60%);border-color:rgba(106,166,255,.6)}
 .card .ico{background:rgba(167,176,196,.1);color:var(--star-300)}
 .card-accent .ico{background:var(--nebula-soft);color:var(--nebula)}
+
+/* nezalomitelný úsek textu (např. Wi-Fi) */
+.nw { white-space: nowrap; }
