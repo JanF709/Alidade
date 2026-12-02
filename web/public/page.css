@@ -1,0 +1,84 @@
+@charset "UTF-8";
+/* Vnitřní stránky webu Alidade — rozložení a komponenty.
+   Načítá se až po style.css (barvy, písma, hvězdy). Hlavní stránka tento soubor nepoužívá. */
+
+:root{--space-700:#1a2440;--nebula-strong:#2563eb;--amber:#f5b544;--maxw:1120px}
+
+/* Hlavička: malý znak + wordmark vlevo, přepínač jazyka vpravo */
+.site-head{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:var(--star-50);text-decoration:none}
+.brand img{width:32px;height:32px;display:block}
+.brand span{font-family:var(--font-display);font-weight:500;font-size:18px;line-height:24px;letter-spacing:.18em}
+.site-head .lang{position:static}
+
+/* Obsah */
+.page{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 24px 96px}
+.section{padding-top:96px}
+.section:first-child{padding-top:72px}
+.label{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--nebula);margin:0 0 16px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--star-50);margin:0}
+.page h1{font-size:44px;line-height:52px;letter-spacing:-.01em;max-width:24ch}
+.page h2{font-size:30px;line-height:38px;max-width:28ch}
+.page h3{font-size:21px;line-height:28px}
+.lead{font-size:20px;line-height:30px;color:var(--star-300);max-width:62ch;margin:24px 0 0}
+.page p{max-width:68ch}
+.muted{color:var(--star-300)}
+
+/* Porovnání: řádek problém → odpověď */
+.compare{margin-top:48px;display:grid;gap:16px}
+.compare-row{display:grid;grid-template-columns:1fr 48px 1fr;align-items:stretch;gap:0}
+.cell{background:var(--space-800);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;gap:16px}
+.cell.ans{border-color:var(--line-strong)}
+.cell h3{font-size:18px;line-height:26px;margin-bottom:6px}
+.cell p{margin:0;font-size:16px;line-height:26px;color:var(--star-300)}
+.ico{flex:none;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:rgba(167,176,196,.1);color:var(--star-300)}
+.ans .ico{background:var(--nebula-soft);color:var(--nebula)}
+.ico svg{width:22px;height:22px}
+.arrow{display:grid;place-items:center;color:var(--line-strong)}
+.arrow svg{width:22px;height:22px}
+.col-heads{display:grid;grid-template-columns:1fr 48px 1fr;margin-top:48px}
+.col-heads p{margin:0}
+.col-heads .label{margin:0}
+
+/* Schéma */
+.figure{margin:48px 0 0;background:var(--space-800);border:1px solid var(--line);border-radius:12px;padding:32px}
+.figure svg{display:block;width:100%;height:auto}
+.figure figcaption{margin-top:16px;font-size:14px;line-height:22px;color:var(--star-300)}
+.dia text{font-family:var(--font-sans);fill:var(--star-300);font-size:14px}
+.dia .t{font-family:var(--font-display);font-weight:600;fill:var(--star-50);font-size:16px;letter-spacing:.02em}
+.dia .ln{fill:none;stroke:var(--star-300);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dia .ln-a{fill:none;stroke:var(--nebula);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dia .box{fill:var(--space-900);stroke:var(--line-strong);stroke-width:1.5}
+.dia .box-a{fill:var(--space-900);stroke:var(--nebula);stroke-width:1.5}
+.dia .warn{fill:var(--amber)}
+.dia .hl{fill:var(--nebula)}
+
+/* Závěr */
+.closing{margin-top:96px;padding:48px;border:1px solid var(--line);border-radius:12px;background:var(--space-800);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.closing h2{font-size:26px;line-height:34px}
+.closing p{margin:8px 0 0;color:var(--star-300)}
+.closing .badge{margin-top:0}
+
+@media (max-width:860px){
+  .compare-row,.col-heads{grid-template-columns:1fr}
+  .col-heads{display:none}
+  .arrow{height:32px;transform:rotate(90deg)}
+  .compare{gap:32px}
+}
+@media (max-width:640px){
+  .site-head{padding:16px}
+  .brand span{font-size:16px}
+  .page{padding:0 16px 64px}
+  .section{padding-top:64px}
+  .section:first-child{padding-top:40px}
+  .page h1{font-size:32px;line-height:40px}
+  .page h2{font-size:24px;line-height:32px}
+  .lead{font-size:18px;line-height:28px}
+  .figure{padding:16px}
+  .closing{padding:24px}
+}
+@media (max-width:760px){
+  .figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .figure svg{min-width:720px}
+  .figure figcaption{position:sticky;left:0;max-width:calc(100vw - 66px)}
+}

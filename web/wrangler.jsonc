@@ -21,7 +21,16 @@
     "preview": {
       "name": "alidade-preview",
       "workers_dev": true,
-      "routes": []
+      "routes": [],
+      "vars": { "SITE_ENV": "preview" },
+      // Na náhledu běží Worker pro všechny adresy (kvůli hlavičce noindex).
+      "assets": {
+        "directory": "./public",
+        "binding": "ASSETS",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": true
+      }
     }
   }
 }

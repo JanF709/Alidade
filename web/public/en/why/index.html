@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Alidade – Alidade</title>
+<meta name="description" content="Why we started building Alidade: what made existing astrophotography control setups hard to use, and what Alidade does differently.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/en/why/"><link rel="alternate" hreflang="cs" href="/cs/why/"><link rel="alternate" hreflang="x-default" href="/en/why/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo.svg" alt="" width="32" height="32"><span>ALIDADE</span></a>
+  <nav class="lang" aria-label="Language"><a href="/en/why/" aria-current="page">EN</a><a href="/cs/why/">CZ</a></nav>
+</header>
+<main class="page">
+  <section class="section">
+    <p class="label">Why Alidade</p>
+    <h1>Why build another astrophotography program?</h1>
+    <p class="lead">Alidade started in the field, not on a drawing board. After many nights spent fighting cables, drivers and tiny buttons instead of taking pictures, it was clear the setup itself had become the hardest part of astrophotography.</p>
+  </section>
+  <section class="section">
+    <h2>What kept getting in the way</h2>
+    <p class="muted">Common control setups can do a lot. But for many people, especially at the start, the price is complexity.</p>
+    <div class="col-heads" aria-hidden="true"><p class="label" style="color:var(--star-300)">The usual setup</p><span></span><p class="label">The Alidade way</p></div>
+    <div class="compare" style="margin-top:16px">
+      <div class="compare-row">
+        <div class="cell prob"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><h3>Complicated to set up</h3><p>Several programs, profiles and drivers have to fit together before the first frame. One wrong setting and the evening is gone.</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="cell ans"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><div><h3>Simple by default</h3><p>One system with sensible defaults. You set up the rig once and on the next night you just connect and start.</p></div></div>
+      </div>
+      <div class="compare-row">
+        <div class="cell prob"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><path d="M13 21l-2-6 6 2-2 1 3 3-1 1-3-3z"/></svg></span><div><h3>Confusing controls</h3><p>Dense windows and small buttons are hard to use in the dark, in the cold or on a tablet next to the telescope.</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="cell ans"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></svg></span><div><h3>Made for the field</h3><p>Large touch-friendly controls and a night-friendly look. Works from a tablet or phone over Wi-Fi.</p></div></div>
+      </div>
+      <div class="compare-row">
+        <div class="cell prob"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><div><h3>Adding devices is a puzzle</h3><p>A new camera, focuser or mount often means hunting for the right driver, port and profile.</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="cell ans"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L15 9M15 9l2-2M13 5V3M19 11h2M17.5 5.5l1.5-1.5M13 9l2 2"/></svg></span><div><h3>Guided device setup</h3><p>Wizards find connected devices and remember them, so a new camera or focuser is a few clicks away.</p></div></div>
+      </div>
+      <div class="compare-row">
+        <div class="cell prob"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Windows licence adds cost</h3><p>A Windows PC and its licence make the rig noticeably more expensive, before any software is bought.</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="cell ans"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/><path d="M12 15v2"/></svg></span><div><h3>Free system</h3><p>Alidade runs on Linux (Armbian) with INDI drivers. No operating system licence to pay for.</p></div></div>
+      </div>
+      <div class="compare-row">
+        <div class="cell prob"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><path d="M12 7l-2 4h4l-2 4"/></svg></span><div><h3>Heavy on hardware</h3><p>A laptop or mini PC needs space, cooling and a lot of power, which is a problem on battery in the field.</p></div></div>
+        <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="cell ans"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Runs on a small board</h3><p>A single-board computer such as Rock Pi 4 or Raspberry Pi 5 mounted on the telescope, powered from 12 V.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>A smaller, simpler rig</h2>
+    <p class="muted">The goal is a control computer that sits on the mount, uses little power and gets out of the way.</p>
+    <figure class="figure">
+      <svg class="dia" viewBox="0 0 960 345" role="img" aria-label="Typical setup / With Alidade"><text class="t" x="24" y="32">Typical setup</text><rect class="box" x="24" y="110" width="170" height="110" rx="10"/><path class="ln" d="M44 130h130v62H44zM34 206h150"/><text x="109" y="246" text-anchor="middle">Laptop / mini PC</text><text x="109" y="266" text-anchor="middle" style="fill:var(--amber)">+ Windows licence</text><path class="ln" d="M109 276v14"/><rect class="box" x="29" y="290" width="160" height="32" rx="8"/><path class="warn" d="M48 298l-6 11h5l-2 7 9-11h-5l2-7z"/><text x="116" y="311" text-anchor="middle" style="font-size:13px">Power hungry</text><path class="ln" d="M194 165 C 260 165, 260 70, 330 70"/><rect class="box" x="330" y="53" width="126" height="34" rx="8"/><text x="393" y="75" text-anchor="middle">Camera</text><path class="ln" d="M194 165 C 260 165, 260 140, 330 140"/><rect class="box" x="330" y="123" width="126" height="34" rx="8"/><text x="393" y="145" text-anchor="middle">Guide camera</text><path class="ln" d="M194 165 C 260 165, 260 210, 330 210"/><rect class="box" x="330" y="193" width="126" height="34" rx="8"/><text x="393" y="215" text-anchor="middle">Focuser</text><path class="ln" d="M194 165 C 260 165, 260 280, 330 280"/><rect class="box" x="330" y="263" width="126" height="34" rx="8"/><text x="393" y="285" text-anchor="middle">Mount</text><text class="t" x="520" y="32">With Alidade</text><rect class="box-a" x="672" y="128" width="112" height="70" rx="8"/><rect class="hl" x="714" y="149" width="28" height="28" rx="4" opacity=".35"/><path class="ln-a" d="M684 128v-6M700 128v-6M756 128v-6M772 128v-6M684 198v6M700 198v6M756 198v6M772 198v6"/><text x="728" y="232" text-anchor="middle">Rock Pi / Raspberry Pi</text><text x="728" y="252" text-anchor="middle" style="fill:var(--nebula)">12 V, low power</text><rect class="box" x="512" y="68" width="124" height="32" rx="8"/><text x="574" y="89" text-anchor="middle" style="font-size:13px">Camera</text><path class="ln-a" d="M636 84 C 654 84, 654 142, 672 142"/><rect class="box" x="512" y="120" width="124" height="32" rx="8"/><text x="574" y="141" text-anchor="middle" style="font-size:13px">Guide camera</text><path class="ln-a" d="M636 136 C 654 136, 654 156, 672 156"/><rect class="box" x="512" y="172" width="124" height="32" rx="8"/><text x="574" y="193" text-anchor="middle" style="font-size:13px">Focuser</text><path class="ln-a" d="M636 188 C 654 188, 654 170, 672 170"/><rect class="box" x="512" y="224" width="124" height="32" rx="8"/><text x="574" y="245" text-anchor="middle" style="font-size:13px">Mount</text><path class="ln-a" d="M636 240 C 654 240, 654 184, 672 184"/><path class="ln-a" d="M792 152c7 7 7 19 0 26M806 142c13 13 13 33 0 46M820 132c19 19 19 47 0 66"/><text x="812" y="116" text-anchor="middle" style="fill:var(--nebula)">Wi-Fi</text><rect class="box-a" x="852" y="90" width="96" height="146" rx="12"/><rect class="hl" x="866" y="110" width="68" height="32" rx="6" opacity=".9"/><rect class="hl" x="866" y="152" width="68" height="32" rx="6" opacity=".45"/><rect class="hl" x="866" y="194" width="68" height="24" rx="6" opacity=".25"/><text x="900" y="262" text-anchor="middle">Tablet / phone</text><path d="M490 40v290" stroke="var(--line)" stroke-width="1"/></svg>
+      <figcaption>Left: a laptop with long cables to every device. Right: a small board on the telescope, controlled wirelessly.</figcaption>
+    </figure>
+  </section>
+  <section class="closing">
+    <div><h2>Alidade is in development</h2><p>The first release is being prepared and tested under real skies.</p></div>
+    <span class="badge">In development</span>
+  </section>
+</main>
+<script src="/stars.js"></script>
+</body>
+</html>
