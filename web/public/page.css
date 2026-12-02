@@ -173,3 +173,4 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .fcard .shot{position:relative}
 .fcard .shot img{position:absolute;inset:0}
 .fcard p+p{margin-top:12px}
+.fcard .shot.photo img{object-fit:cover;padding:0}
