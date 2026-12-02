@@ -1,4 +1,6 @@
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import head, header, foot, nbsp, write
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
 I = {  # 24px stroke icons, currentColor
@@ -125,27 +127,7 @@ def page(lang, t):
       </div>''')
     cur_en = ' aria-current="page"' if lang=="en" else ''
     cur_cs = ' aria-current="page"' if lang=="cs" else ''
-    return f'''<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t["title"]}</title>
-<meta name="description" content="{t["desc"]}">
-<link rel="icon" href="/logo-small.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="/en/why/"><link rel="alternate" hreflang="cs" href="/cs/why/"><link rel="alternate" hreflang="x-default" href="/en/why/">
-<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/page.css">
-</head>
-<body>
-<div class="sky" id="sky" aria-hidden="true"></div>
-<header class="site-head">
-  <a class="brand" href="{t["home"]}"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
-  <nav class="lang" aria-label="Language"><a href="/en/why/"{cur_en}>EN</a><a href="/cs/why/"{cur_cs}>CZ</a></nav>
-</header>
-<main class="page">
+    return head(lang, "why", t["title"], t["desc"]) + header(lang, "why") + f'''<main class="page">
   <section class="section">
     <p class="label">{t["label"]}</p>
     <h1>{t["h1"]}</h1>
@@ -172,18 +154,8 @@ def page(lang, t):
     <span class="badge">{t["badge"]}</span>
   </section>
 </main>
-<script src="/stars.js"></script>
-</body>
-</html>
-'''
+''' + foot()
 
-import re
-def nbsp(x):
-    # české typografické pravidlo: jednopísmenné předložky a spojky nenechávat na konci řádku
-    if isinstance(x, str): return re.sub(r'(?<![\w])([vskzouaiVSKZOUAI]) ', '\\1\u00a0', x)
-    if isinstance(x, (list, tuple)): return type(x)(nbsp(i) for i in x)
-    if isinstance(x, dict): return {k: nbsp(v) for k, v in x.items()}
-    return x
 T["cs"] = nbsp(T["cs"])
 
 for lang, t in T.items():

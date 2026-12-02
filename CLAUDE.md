@@ -34,12 +34,13 @@ web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/
 |---|---|---|
 | Úvod | `public/{en,cs}/index.html` | ostrý web |
 | Proč Alidade | `public/{en,cs}/why/`, texty a schéma v `web/tools/gen_why.py` | ostrý web (2.12.2026), z úvodu zatím neodkazováno (jen přímý odkaz) |
+| Funkce | `public/{en,cs}/features/`, texty v `web/tools/gen_features.py`, obrázky `public/img/features/<klíč>.png` (chybí-li, karta ukáže ikonu), OLED `web/tools/gen_oled.py` | rozpracováno na `dev` (2.12.2026), čeká na snímky oken |
 
-Plánované stránky (zatím nezačaté): Funkce, Hardware, Ke stažení, Instalace, Stav vývoje, Podpora. Později **Registrace desky** (odeslání kódu z desky, případně s objednávkou; zdarma / mírný poplatek zatím nerozhodnuto, zatím nenavrhovat): samostatné výrazné tlačítko vpravo v hlavičce, na mobilu první položka menu.
+Plánované stránky (zatím nezačaté): Hardware, Ke stažení, Instalace, Stav vývoje, Podpora. Později **Registrace desky** (odeslání kódu z desky, případně s objednávkou; zdarma / mírný poplatek zatím nerozhodnuto, zatím nenavrhovat): samostatné výrazné tlačítko vpravo v hlavičce, na mobilu první položka menu.
 
 Navigace (odsouhlasený návrh, zapnout až s druhou hotovou stránkou): úvod max. 3 tlačítka (Ke stažení plné modré, ostatní obrysová `.btn-ghost`); vnitřní stránky menu v hlavičce, pod ~1100 px tlačítko „Menu“ s rozbalovací kartou – umístěné **vlevo** a stejně vysoké jako tlačítka EN/CZ. Návrh úvodu do budoucna: hlavička (menu, „Registrace desky“, EN/CZ) → pruh novinky (jen když je co hlásit) → úvodní blok → karta s výzvou k registraci → patička (kontakt, zpracování údajů, GitHub). Pod štítkem „Ve vývoji“ na úvodu zatím žádná tlačítka. Rozhoduje šířka okna, ne detekce zařízení. Nové stránky stavět po jedné, s vlastním kódem; na úvod je neodkazovat, dokud je Honza neodsouhlasí.
 
-Stránky generované skriptem se upravují **v generátoru** (texty CS/EN v jednom slovníku), pak `python3 web/tools/gen_why.py`. Ruční úpravy vygenerovaného HTML by se přepsaly.
+Stránky generované skriptem se upravují **v generátoru** (texty CS/EN v jednom slovníku), pak `python3 web/tools/gen_<stránka>.py`. Ruční úpravy vygenerovaného HTML by se přepsaly. Hlava, hlavička s menu a patička jsou společné ve `web/tools/common.py`; nová hotová stránka se přidá do `PAGES` (pořadí = menu) a znovu se vygenerují všechny stránky. Menu v hlavičce vnitřních stránek je zapnuté (od druhé stránky), skript `public/menu.js` (menu + šipky galerií).
 
 ### Úprava textů (postup)
 Když Honza dodá nebo chce upravit text stránky, postupuj jako zkušený editor webových textů o astrofotografii, vždy ve 3 krocích:
