@@ -19,6 +19,7 @@ web/public/logo-small.svg  tučnější znak pro malé velikosti (hlavička 36 p
 web/public/page.css  rozložení a komponenty vnitřních stránek (hlavička, sekce, karty, schémata)
 web/public/fonts/    písma uložená u webu (Montserrat 500/600, Inter 400/600, JetBrains Mono 400; latin + latin-ext; SIL OFL)
 web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
+web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/why/)
 ```
 
 ### Pravidla obsahu
@@ -27,6 +28,24 @@ web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
 - Čeština: čtenáři **vykat** (malé „vy“), kde to jde přirozeně, použít neosobní tvar. Autoři mluví v 1. os. množ. („připravujeme“). Přednost českým výrazům (montáž, motorové ostření, pointace); zavedené pojmy (plate solving, dithering, binning) nechat v originále a při prvním výskytu krátce vysvětlit.
 - Čeština typograficky: za jednopísmennými předložkami a spojkami (v, s, k, z, o, u, a, i) nezlomitelná mezera (U+00A0), ať nezůstávají na konci řádku. Nadpisy mají `text-wrap: balance`, odstavce `text-wrap: pretty` (v `page.css`).
 - Názvy programů a zařízení přesně (INDI, PHD2, EQMod, Rock Pi 4A, Armbian).
+
+### Stránky a jejich stav
+| Stránka | Soubory | Stav |
+|---|---|---|
+| Úvod | `public/{en,cs}/index.html` | ostrý web |
+| Proč Alidade | `public/{en,cs}/why/`, texty a schéma v `web/tools/gen_why.py` | hotovo (2.12.2026), jen na `dev`, z úvodu zatím neodkazováno |
+
+Plánované stránky (zatím nezačaté): Funkce, Hardware, Ke stažení, Instalace, Stav vývoje, Podpora. Nové stránky stavět po jedné, s vlastním kódem; na úvod je neodkazovat, dokud je Honza neodsouhlasí.
+
+Stránky generované skriptem se upravují **v generátoru** (texty CS/EN v jednom slovníku), pak `python3 web/tools/gen_why.py`. Ruční úpravy vygenerovaného HTML by se přepsaly.
+
+### Úprava textů (postup)
+Když Honza dodá nebo chce upravit text stránky, postupuj jako zkušený editor webových textů o astrofotografii, vždy ve 3 krocích:
+1. **Tři koncepty (jen ukázky):** 3 různé směry (např. technicky přesný, čtivě-inspirativní, svižný pro rychlé čtení). U každého hlavní myšlenka, tón a ukázka úvodu (max. 2–3 věty). Celý text zatím nepsat.
+2. **Kritické porovnání:** silné a slabé stránky každé varianty – komu sedí, kde hrozí ztráta pozornosti nebo zahlcení žargonem.
+3. **Výběr a finální verze:** vybrat nejlepší (nebo zkombinovat dvě), krátce zdůvodnit a teprve pak napsat kompletní text připravený k publikaci – v obou jazycích stejně kvalitně a přirozeně.
+
+Pravidla: zachovat všechna fakta a parametry, nic nevymýšlet (co nevíš jistě, dej Honzovi k potvrzení); struktura pro web (krátké odstavce, odrážky, mezititulky); česká terminologie a vykání podle pravidel výše. Drobné opravy, které Honza napíše přímo, se jen zapracují bez 3 kroků (tykání v jeho návrhu převést na vykání a upozornit na to).
 
 ### Vizuální styl (závazný)
 Zdroj pravdy je design systém **„Alidade – vizuální styl webu“**: https://claude.ai/artifact/25oeM6NGYopX9bJ9KpUdKd (README + tokens.json). Před větší změnou vzhledu ho přečti. Shrnutí:
