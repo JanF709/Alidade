@@ -33,11 +33,11 @@ web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/
 | Stránka | Soubory | Stav |
 |---|---|---|
 | Úvod | `public/{en,cs}/index.html` | ostrý web |
-| Proč Alidade | `public/{en,cs}/why/`, texty a schéma v `web/tools/gen_why.py` | hotovo (2.12.2026), jen na `dev`, z úvodu zatím neodkazováno |
+| Proč Alidade | `public/{en,cs}/why/`, texty a schéma v `web/tools/gen_why.py` | ostrý web (2.12.2026), z úvodu zatím neodkazováno (jen přímý odkaz) |
 
 Plánované stránky (zatím nezačaté): Funkce, Hardware, Ke stažení, Instalace, Stav vývoje, Podpora. Později **Registrace desky** (odeslání kódu z desky, případně s objednávkou; zdarma / mírný poplatek zatím nerozhodnuto, zatím nenavrhovat): samostatné výrazné tlačítko vpravo v hlavičce, na mobilu první položka menu.
 
-Navigace (odsouhlasený návrh, zapnout až s druhou hotovou stránkou): úvod max. 3 tlačítka (Ke stažení plné modré, ostatní obrysová `.btn-ghost`); vnitřní stránky menu v hlavičce, pod ~1100 px tlačítko „Menu“ s rozbalovací kartou. Rozhoduje šířka okna, ne detekce zařízení. Nové stránky stavět po jedné, s vlastním kódem; na úvod je neodkazovat, dokud je Honza neodsouhlasí.
+Navigace (odsouhlasený návrh, zapnout až s druhou hotovou stránkou): úvod max. 3 tlačítka (Ke stažení plné modré, ostatní obrysová `.btn-ghost`); vnitřní stránky menu v hlavičce, pod ~1100 px tlačítko „Menu“ s rozbalovací kartou – umístěné **vlevo** a stejně vysoké jako tlačítka EN/CZ. Návrh úvodu do budoucna: hlavička (menu, „Registrace desky“, EN/CZ) → pruh novinky (jen když je co hlásit) → úvodní blok → karta s výzvou k registraci → patička (kontakt, zpracování údajů, GitHub). Pod štítkem „Ve vývoji“ na úvodu zatím žádná tlačítka. Rozhoduje šířka okna, ne detekce zařízení. Nové stránky stavět po jedné, s vlastním kódem; na úvod je neodkazovat, dokud je Honza neodsouhlasí.
 
 Stránky generované skriptem se upravují **v generátoru** (texty CS/EN v jednom slovníku), pak `python3 web/tools/gen_why.py`. Ruční úpravy vygenerovaného HTML by se přepsaly.
 
