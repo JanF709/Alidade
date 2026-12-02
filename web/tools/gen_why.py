@@ -39,7 +39,7 @@ T = {
    ("drop","Laptops suffer outdoors","An ordinary laptop copes badly with damp and frost: on a cold, humid night the keyboard can fail. Rugged laptops built to the MIL-STD-810 military standard are expensive and heavy.",
     "box","Cheap and easy to protect","A small board fits into a closed case. And if it does fail, replacing it costs a fraction of a laptop."),
   ],
-  h2b="A smaller, simpler rig", pb="The goal: a compact control computer with low power draw and no needlessly long cables.",
+  h2b="A smaller, simpler rig", pb="The goal: a compact, low-power control computer without long cables.",
   dia=dict(l="Typical setup", r="With Alidade", pc="Laptop / mini PC", lic="+ Windows licence", cam="Camera", mount="Mount", foc="Focuser", guide="Guide camera",
            pwr="Power hungry", board="Rock Pi / Raspberry Pi", w12=["Low power","Free operating system","Right on the telescope"], tab="Tablet / phone", wifi="Wi-Fi"),
   cap="Left: a laptop with long cables to every device. Right: a small board on the telescope, controlled wirelessly.",
