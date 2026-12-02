@@ -56,7 +56,7 @@ Zdroj pravdy je design systém **„Alidade – vizuální styl webu“**: https
 - Velikosti: H1 44 / H2 30 / H3 21 px, text 16 px, úvodní odstavec 20 px; mobil (< 640 px) H1 32, H2 24. Řádek textu max. 68ch.
 - Logo: na úvodní stránce znak **nad** nápisem ALIDADE (vystředěno); v hlavičce vnitřních stránek tučnější znak `logo-small.svg` 36 px vlevo + wordmark vedle. Wordmark se sází textem (Montserrat 500, verzálky, prostrkání .18em).
 - Karty (`.card`): plocha `#121a2e`, okraj 1,5 px `#2a3555`, zaoblení 12 px, bez stínů. Zvýrazněná karta pro běžný obsah: `.card.card-accent` (modrý okraj, nádech a ikona). Srovnání před/po: `.cell.prob` (cihlová) / `.cell.ans` (zelená). Tlačítka 44 px, zaoblení 6 px. Štítky zaoblené do pilulky.
-- Hvězdy: jen pomalé třpytění + padající hvězda jednou za 6–16 s; při `prefers-reduced-motion` žádný pohyb. Pod textem žádné jasné hvězdy.
+- Hvězdy (`stars.js`, canvas): velmi pomalý „let“ – hvězdy se rozjíždějí od středu ke krajům (rychlost 0,3× pokusu, `SPEED = 0.035 * 0.3`), nové vznikají rozházeně, nikdy přímo ve středu; k tomu třpytění + padající hvězda jednou za 6–16 s. Při `prefers-reduced-motion` hvězdy stojí. Na úvodu pod textem žádné jasné hvězdy.
 - Kontrast textu min. 4,5:1, viditelný fokus (2 px `#6aa6ff`).
 
 ### Vývoj a nasazení
