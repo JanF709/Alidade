@@ -23,7 +23,7 @@ T = {
   title="Why Alidade – Alidade", desc="Why we started building Alidade: what made existing astrophotography control setups hard to use, and what Alidade does differently.",
   label="Why Alidade", h1="Why build another astrophotography program?",
   lead="Alidade was born in the field, not at a desk. After many nights spent fighting cables, drivers and tiny buttons instead of taking pictures, one thing was clear: the rig itself had become the hardest part of astrophotography.",
-  h2a="What kept getting in the way", pa="Common control setups can do a lot. But many beginners pay for it with needless complexity.",
+  h2a="What kept getting in the way", pa="Common control setups can do a lot. But needless complexity puts many beginners off.",
   head_p="The usual setup", head_a="The Alidade way",
   rows=[
    ("sliders","Complicated to set up","Before the first frame, several programs, profiles and drivers have to fit together. One wrong setting and the evening is gone.",
@@ -49,7 +49,7 @@ T = {
   title="Proč Alidade – Alidade", desc="Proč vznikla Alidade: co komplikuje běžné astrofotografické sestavy a co Alidade dělá jinak.",
   label="Proč Alidade", h1="Proč vlastně další astrofotografický program?",
   lead="Alidade nevznikla u stolu, ale pod oblohou. Po mnoha nocích, kdy jsme místo focení bojovali s kabely, ovladači a drobnými tlačítky, bylo jasné: nejtěžší částí astrofotografie se stala samotná sestava.",
-  h2a="Co nás pořád brzdilo", pa="Běžné řídicí sestavy toho umí hodně. Mnoho začátečníků na to ale doplácí zbytečnou složitostí.",
+  h2a="Co nás pořád brzdilo", pa="Běžné řídicí sestavy toho umí hodně. Mnoho začátečníků ale odradí zbytečná složitost.",
   head_p="Běžná sestava", head_a="Jak to řeší Alidade",
   rows=[
    ("sliders","Složité nastavení","Před prvním snímkem musí do sebe zapadnout několik programů, profilů a ovladačů. Stačí jedno špatné nastavení a večer je pryč.",
