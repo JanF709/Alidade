@@ -81,7 +81,7 @@ S = {
    ("tag", "Port si vybíráte sami", "Průvodce připojením zařízení pozná montáž, ostření i kamery podle sériového čísla nebo výrobce, ne podle portu. Programy je najdou pod stejným jménem, ať je zapojíte kamkoli.", False),
    ("usb3", "Fotoaparát a montáž do USB3", "Fotoaparát v USB3 rychleji přenáší snímky. Montáž doporučujeme zapojit přímo do desky.", False),
    ("hub", "Ostatní do napájeného hubu", "Pointační kamera, ostření, PoleMaster a Bluetooth adaptér pro gamepad. Hub bez vlastního napájení nestačí: napětí na USB klesne a zařízení vypadávají.", False),
-   ("nowifi", "Výjimka: WiFi modul přímo do USB2", "Tady na portu opravdu záleží. V USB3 ho ruší provoz na sběrnici a spojení slábne v pásmu 2,4 i 5\u00a0GHz. Do hubu ho nedávejte, aby se k desce šlo připojit, i když hub nenaběhne.", True),
+   ("nowifi", "Výjimka: WiFi modul přímo do USB2", "Tady na portu opravdu záleží. V USB3 ho ruší provoz na sběrnici a spojení slábne v pásmu 2,4 i 5\u00a0GHz. Do hubu ho nedávejte, aby se k desce šlo připojit, i když hub nenaběhne.", "warn"),
  ],
  s4=("not-needed", "04", "Co nepotřebujete", "Sestava s Alidade je menší a levnější, než možná čekáte."),
  nots=[
@@ -135,7 +135,7 @@ S = {
    ("tag", "You choose the port", "The device connection wizard recognises the mount, focuser and cameras by serial number or manufacturer, not by port. Programs find them under the same name wherever you plug them in.", False),
    ("usb3", "Camera and mount into USB3", "In USB3 the camera transfers frames faster. We recommend plugging the mount straight into the board.", False),
    ("hub", "Everything else into a powered hub", "The guide camera, focuser, PoleMaster and the Bluetooth adapter for the gamepad. A hub without its own power supply is not enough: the USB voltage drops and devices disconnect.", False),
-   ("nowifi", "Exception: Wi-Fi adapter straight into USB2", "Here the port really matters. In USB3, bus traffic interferes and the link weakens on both 2.4 and 5\u00a0GHz. Keep it out of the hub, so you can still reach the board if the hub fails to start.", True),
+   ("nowifi", "Exception: Wi-Fi adapter straight into USB2", "Here the port really matters. In USB3, bus traffic interferes and the link weakens on both 2.4 and 5\u00a0GHz. Keep it out of the hub, so you can still reach the board if the hub fails to start.", "warn"),
  ],
  s4=("not-needed", "04", "What you don't need", "A rig with Alidade is smaller and cheaper than you might expect."),
  nots=[
@@ -169,7 +169,7 @@ def fcard(c, t):
 
 def scard(c):
     ic, h, txt, acc = c
-    cls = "card card-accent" if acc else "card"
+    cls = {True: "card card-accent", "warn": "card card-warn"}.get(acc, "card")
     return f'<div class="{cls}"><span class="ico">{svg(ic)}</span><div><h3>{h}</h3><p>{txt}</p></div></div>'
 
 def top(sec, t, nav):
@@ -232,9 +232,9 @@ def diagram(d):
     o.append('<path class="ln" d="M790 145C803 145 803 208 816 208"/>')
     o.append(box(816, 185, 136, 46, d["bt"], "box", d["gp"]))
     # vpravo USB2: WiFi
-    o.append('<path class="ln-a" d="M580 245H715V300"/>')
-    o.append(port(610, 237, "USB2"))
-    o.append(box(640, 300, 150, 40, d["wifi"]))
+    o.append('<path class="ln-w" d="M580 245H715V300"/>')
+    o.append(port(610, 237, "USB2").replace('class="port"', 'class="port warn-t"'))
+    o.append(box(640, 300, 150, 40, d["wifi"], "box-w"))
     o.append('<path class="ln-a" d="M812 312c6 6 6 16 0 22M824 304c11 11 11 27 0 38M836 296c16 16 16 38 0 54"/>')
     o.append(box(860, 290, 90, 60, d["tab"].split(" / ")[0], "box", d["tab"].split(" / ")[1] if " / " in d["tab"] else None))
     # dole I2C a M.2

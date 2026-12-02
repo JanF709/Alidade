@@ -193,3 +193,10 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .dia .dash{stroke-dasharray:4 5}
 .hw-grid.cols-2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:760px){.hw-grid,.hw-grid.cols-2{grid-template-columns:1fr}}
+/* Kritické upozornění (Hardware: WiFi modul) — cihlová z palety (--dusk) */
+.card-warn{background:linear-gradient(160deg,var(--dusk-soft),rgba(18,26,46,.92) 60%);border-color:rgba(224,135,111,.7)}
+.card-warn .ico{background:var(--dusk-soft);color:var(--dusk)}
+.card-warn h3{color:var(--dusk)}
+.dia .ln-w{fill:none;stroke:var(--dusk);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dia .box-w{fill:var(--space-900);stroke:var(--dusk);stroke-width:1.5}
+.dia .warn-t{fill:var(--dusk)}
