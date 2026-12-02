@@ -183,3 +183,13 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 
 /* úvod: logo v hlavičce není, Menu je vlevo */
 .home-head .menu-btn{order:-1}
+
+/* Stránka Hardware: mřížka menších karet a popisky schématu zapojení */
+.hw-grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.hw-grid .card p{font-size:15px;line-height:24px}
+.feat .figure{margin-top:32px}
+.dia .port{fill:var(--nebula);font-size:12px;font-weight:600;letter-spacing:.04em}
+.dia .sub{font-size:12px;fill:var(--star-300)}
+.dia .dash{stroke-dasharray:4 5}
+.hw-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.hw-grid,.hw-grid.cols-2{grid-template-columns:1fr}}

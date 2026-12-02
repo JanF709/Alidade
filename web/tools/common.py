@@ -8,6 +8,7 @@ PUBLIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public"
 PAGES = [
     ("why", "Proč Alidade", "Why Alidade"),
     ("features", "Funkce", "Features"),
+    ("hardware", "Hardware", "Hardware"),
 ]
 
 def nbsp(x):

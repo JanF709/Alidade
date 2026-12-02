@@ -1,0 +1,281 @@
+"""Stránka Hardware (public/{en,cs}/hardware/). Texty CS/EN jsou tady, HTML se generuje:
+    python3 web/tools/gen_hardware.py
+Fotky: public/img/hardware/<klíč>.jpg nebo .png — vyplní celou plochu karty (režim „photo“).
+Když fotka chybí, karta ukáže ikonu. Na fotkách nezveřejňovat lidi ani osobní údaje."""
+import os, sys, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import head, header, foot, nbsp, write, PUBLIC
+
+IMG = os.path.join(PUBLIC, "img", "hardware")
+
+I = {  # 24px ikony, tah currentColor
+ "board": '<rect x="4" y="5" width="16" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 2v3M12 2v3M17 2v3M7 19v3M12 19v3M17 19v3"/>',
+ "rig": '<path d="M7 21l5-8 5 8M12 13V9"/><rect x="6" y="3" width="13" height="4" rx="2" transform="rotate(-20 12 5)"/><rect x="15" y="12" width="6" height="5" rx="1"/>',
+ "disk": '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h6M17 12h.01"/>',
+ "ram": '<rect x="3" y="7" width="18" height="9" rx="1.5"/><path d="M7 16v3M11 16v3M15 16v3M7 10.5h2M11 10.5h2M15 10.5h2"/>',
+ "power": '<rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V6M17 8V6M7 13.5h3M15 12v3M13.5 13.5h3"/>',
+ "clock": '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ "mount": '<path d="M7 21l5-8 5 8M12 13V9"/><rect x="6" y="3" width="13" height="4" rx="2" transform="rotate(-20 12 5)"/>',
+ "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ "raw": '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h4"/>',
+ "guide": '<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="1"/>',
+ "focus": '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><circle cx="12" cy="12" r="3"/>',
+ "drop": '<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/>',
+ "motor": '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2"/>',
+ "polar": '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16"/><circle cx="12" cy="9" r="1.3"/>',
+ "gamepad": '<path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14 13h-4l-1.6 1.8A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/>',
+ "oled": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6 10h3M10 10h3M14 10h3M6 14h8"/>',
+ "wifi": '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',
+ "cmos": '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3"/>',
+ "usb3": '<path d="M12 21V5M12 5l-3 3M12 5l3 3M12 16l-5-3V10M12 14l5-3V8"/><circle cx="12" cy="21" r="1"/>',
+ "hub": '<rect x="3" y="9" width="18" height="7" rx="2"/><path d="M7 9V6M12 9V6M17 9V6M12 16v4"/>',
+ "nowifi": '<path d="M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/>',
+ "tag": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+ "no": '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+ "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ "prev": '<path d="M15 5l-7 7 7 7"/>', "next": '<path d="M9 5l7 7-7 7"/>',
+}
+def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
+
+# Karta galerie: (klíč fotky, ikona, nadpis, text, ve_vyvoji)
+# Malá karta: (ikona, nadpis, text, zvýrazněná)
+S = {
+"cs": dict(
+ title="Hardware – Alidade",
+ desc="Co Alidade potřebuje: malý řídicí počítač přímo na dalekohledu, podporovaná zařízení a jejich zapojení.",
+ label="Hardware", h1="Co Alidade potřebuje",
+ lead="Místo notebooku na stolku stačí malý počítač připevněný přímo na dalekohledu. Zařízení k němu vedou krátké kabely a celou sestavu ovládáte z tabletu nebo telefonu.",
+ note="Vše na této stránce jsme ověřili na vlastní sestavě. Co teprve zkoušíme, má štítek Ve vývoji. Stránku průběžně doplňujeme.",
+ dev="Ve vývoji", prev="Předchozí", next="Další", n="04",
+ s1=("pc", "01", "Řídicí počítač", "Jednodeskový počítač s Linuxem, uložený v krabičce na montáži.", [
+   ("rockpi", "board", "Rock Pi 4A", "Doporučená a ověřená deska. Systém Armbian Xfce běží z modulu eMMC, snímky se ukládají na disk NVMe.\n\nRock Pi 4A nemá vestavěnou WiFi ani Bluetooth, obojí řeší malé USB moduly.", False),
+   ("rpi5", "board", "Raspberry Pi 5", "Systém Raspberry Pi OS (64bit). Instalace i programy Alidade už fungují, zapojení v krabičce, displej a napájení teprve ověřujeme.\n\nVestavěná WiFi v kovové krabičce slábne, pak pomůže USB modul.", True),
+   ("sestava", "rig", "Naše sestava", "Deska v krabičce s rozvodem napájení a topením proti orosení optiky, připevněná přímo na montáži.", False),
+ ]),
+ small=[
+   ("disk", "Systémový disk a paměť", "Rock Pi 4A: modul eMMC, Raspberry Pi 5: SD karta nebo SSD. Nejméně 32 GB, raději značková karta. Paměť 4 GB stačí s rezervou.", False),
+   ("disk", "Disk na snímky", "Doporučujeme disk NVMe. Rock Pi 4A má slot M.2 přímo na desce, Raspberry Pi 5 potřebuje rozšiřující desku (HAT).", False),
+   ("power", "Napájení", "Sestavu napájíme přímo z autobaterie. Deska potřebuje stabilní napájení, běžná USB nabíječka pro Rock Pi nestačí.", False),
+   ("clock", "Hodiny s baterií (RTC)", "Bez internetu drží správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032, Raspberry Pi 5: jen nabíjecí článek.", False),
+ ],
+ s2=("devices", "02", "Podporovaná zařízení", "Co jsme vyzkoušeli pod oblohou a co připravujeme.", [
+   ("montaz", "mount", "Montáže Sky-Watcher", "Ovladač EQMod a USB kabel přímo do hlavy montáže, bez ručního ovladače. Rychlost komunikace program zjistí sám.\n\nOvěřeno na AZ-EQ5 GT, na EQ6 to vyzkoušíme.", False),
+   ("canon", "camera", "Fotoaparáty Canon EOS", "Snímač Alidade ovládá fotoaparát přímo, bez INDI. Ověřeno na EOS 600D a 1000D.\n\nPro jiné tělo vytvoří profil Průvodce fotoaparátem.", False),
+   ("cr3", "raw", "Novější Canony (CR3)", "Programy umí soubory CR3 novějších těl včetně řady R. Vyzkoušeli jsme je na vzorových snímcích, se skutečným tělem to teprve ověříme.", True),
+   ("pointace", "guide", "Pointační kamera a PHD2", "Pointace běží v PHD2. Ověřená je QHY5-II-M, další kamery s ovladačem INDI spouštěč INDI pozná sám.\n\nKorekce jdou do montáže přes INDI, kabel ST4 není potřeba.", False),
+   ("moonlite", "focus", "Motorové ostření (Moonlite)", "Ostření s protokolem Moonlite, ovládané z okna ostření nebo gamepadem. Ověřeno s naší jednotkou ostření a s Ardufocusem (Arduino Nano).", False),
+   ("focuser", "drop", "Naše jednotka ostření", "Řídicí jednotka s ESP32, krokovým motorem 28BYJ-48 a čidlem teploty a vlhkosti SHT40. Pozici si pamatuje i po vypnutí a hlídá rosný bod.", False),
+   ("nema17", "motor", "Jednotka ostření pro NEMA17", "Varianta naší jednotky pro silnější krokový motor NEMA17.", True),
+   ("polemaster", "polar", "PoleMaster", "Kamera pro polární ustavení od firmy QHYCCD. Program pro ni nainstaluje System Setup jako volitelnou součást.", False),
+   ("gamepad", "gamepad", "Gamepad 8BitDo Zero 2", "Malý ovladač pro montáž i ostření, připojený přes Bluetooth. K Rock Pi 4A přes USB Bluetooth adaptér.", False),
+   ("oled", "oled", "Stavový displej OLED", "Displej SSD1306 s rozlišením 128 × 64 bodů na sběrnici I2C, připojený na konektor desky. Ukazuje stav sestavy, i když se nikdo nedívá na tablet.", False),
+   ("wifi", "wifi", "USB WiFi modul", "Ověřený je TP-Link Archer T3U: umí pásmo 5 GHz i vlastní síť desky. Modul musí mít ovladač přímo v systému, nic se neinstaluje.", False),
+   ("cmos", "cmos", "Astrokamery CMOS", "Podporu chlazených astrokamer přes INDI připravujeme.", True),
+ ]),
+ s3=("wiring", "03", "Zapojení", "Na pořadí portů záleží. Tahle pravidla vycházejí z nocí pod oblohou."),
+ dia=dict(bat="Autobaterie", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Fotoaparát", mount="Montáž", hub="Napájený USB hub",
+          guide="Pointační kamera", foc="Ostření", pm="PoleMaster", wifi="WiFi modul", tab="Tablet / telefon", oled="Displej OLED",
+          nvme="Disk NVMe", gp="Gamepad", bt="Bluetooth", pwr="napájení"),
+ cap="Fotoaparát a montáž jdou do USB3, hub a WiFi modul do USB2. Displej je na sběrnici I2C, disk NVMe ve slotu M.2.",
+ rules=[
+   ("usb3", "USB3: fotoaparát a montáž", "Fotoaparát potřebuje rychlý přenos snímků. Montáž zapojte přímo do desky, ne přes hub.", False),
+   ("hub", "USB2: napájený hub", "Pointační kamera, ostření a PoleMaster patří do hubu s vlastním napájením. Bez něj napětí na USB klesne a zařízení vypadávají.", False),
+   ("nowifi", "WiFi modul přímo do USB2", "Nikdy do USB3: rušení zhorší spojení v pásmu 2,4 i 5 GHz. A ne do hubu, aby se k desce šlo připojit, i když hub nenaběhne.", True),
+   ("tag", "Deska si zařízení pamatuje", "Průvodce připojením zařízení pozná montáž, ostření i kamery podle sériového čísla nebo výrobce. Programy je pak vždy najdou pod stejným jménem.", False),
+ ],
+ s4=("not-needed", "04", "Co nepotřebujete", "Sestava s Alidade je menší a levnější, než možná čekáte."),
+ nots=[
+   ("no", "Notebook ani licenci Windows", "Řídicí počítač je malá deska se svobodným systémem Linux.", False),
+   ("no", "Dlouhé kabely", "Deska je přímo na dalekohledu. Ovládáte ji z tabletu nebo telefonu přes WiFi.", False),
+   ("no", "Kabel ST4", "Pointační korekce posílá PHD2 do montáže přes INDI.", False),
+   ("no", "Ruční ovladač ani kabel EQDIR", "Montáž Sky-Watcher s portem USB v hlavě se připojí přímo.", False),
+   ("no", "Internet v terénu", "Plate solving (určení polohy na obloze podle hvězd ve snímku) i vzdálená plocha fungují v místní síti bez internetu.", False),
+   ("no", "Monitor a klávesnici", "Jen při instalaci. Potom desku ovládáte přes vzdálenou plochu (VNC).", False),
+ ],
+ ch="Stránka je v přípravě", cp="Seznam zařízení doplňujeme podle toho, co ověříme pod oblohou.", badge="Ve vývoji",
+),
+"en": dict(
+ title="Hardware – Alidade",
+ desc="What Alidade needs: a small control computer right on the telescope, supported devices and how to connect them.",
+ label="Hardware", h1="What Alidade needs",
+ lead="Instead of a laptop on a table, a small computer mounted right on the telescope is all it takes. Short cables run to the devices, and you control the whole rig from a tablet or phone.",
+ note="Everything on this page has been tested on our own rig. Anything still being tried carries an In development label. We keep adding to this page.",
+ dev="In development", prev="Previous", next="Next", n="04",
+ s1=("pc", "01", "Control computer", "A single-board computer running Linux, in a case on the mount.", [
+   ("rockpi", "board", "Rock Pi 4A", "The recommended and tested board. Armbian Xfce runs from an eMMC module, and frames are saved to an NVMe drive.\n\nRock Pi 4A has no built-in Wi-Fi or Bluetooth; small USB adapters handle both.", False),
+   ("rpi5", "board", "Raspberry Pi 5", "Raspberry Pi OS (64-bit). Installation and the Alidade programs already work; mounting in a case, the display and power are still being tested.\n\nBuilt-in Wi-Fi gets weak in a metal case; a USB adapter helps.", True),
+   ("sestava", "rig", "Our rig", "The board in a case with power distribution and dew heaters for the optics, mounted right on the mount.", False),
+ ]),
+ small=[
+   ("disk", "System drive and memory", "Rock Pi 4A: eMMC module, Raspberry Pi 5: SD card or SSD. At least 32 GB, preferably a brand-name card. 4 GB of memory is plenty.", False),
+   ("disk", "Drive for frames", "We recommend an NVMe drive. Rock Pi 4A has an M.2 slot on the board; Raspberry Pi 5 needs an expansion board (HAT).", False),
+   ("power", "Power", "We power the rig straight from a car battery. The board needs a stable supply; an ordinary USB charger is not enough for Rock Pi.", False),
+   ("clock", "Battery-backed clock (RTC)", "Without internet, only the clock battery keeps the time right. With the wrong time, the mount misses the target. Rock Pi 4A: CR2032 cell, Raspberry Pi 5: rechargeable cell only.", False),
+ ],
+ s2=("devices", "02", "Supported devices", "What we have tested under the sky and what is in preparation.", [
+   ("montaz", "mount", "Sky-Watcher mounts", "The EQMod driver and a USB cable straight into the mount head, no hand controller. The program detects the baud rate itself.\n\nTested on the AZ-EQ5 GT; the EQ6 is next.", False),
+   ("canon", "camera", "Canon EOS cameras", "The Alidade capture program drives the camera directly, without INDI. Tested on the EOS 600D and 1000D.\n\nFor another body, the camera wizard creates a profile.", False),
+   ("cr3", "raw", "Newer Canons (CR3)", "The programs handle CR3 files from newer bodies, including the R series. We have tested them on sample frames; a real body is still to come.", True),
+   ("pointace", "guide", "Guide camera and PHD2", "Guiding runs in PHD2. The QHY5-II-M is tested, and the INDI launcher recognises other cameras with an INDI driver on its own.\n\nCorrections go to the mount via INDI, so no ST4 cable is needed.", False),
+   ("moonlite", "focus", "Motorised focuser (Moonlite)", "Focusers using the Moonlite protocol, driven from the focuser window or the gamepad. Tested with our own focuser controller and with Ardufocus (Arduino Nano).", False),
+   ("focuser", "drop", "Our focuser controller", "A controller with an ESP32, a 28BYJ-48 stepper motor and an SHT40 temperature and humidity sensor. It remembers its position after power-off and watches the dew point.", False),
+   ("nema17", "motor", "Focuser controller for NEMA17", "A version of our controller for the stronger NEMA17 stepper motor.", True),
+   ("polemaster", "polar", "PoleMaster", "The polar alignment camera from QHYCCD. System Setup installs its program as an optional component.", False),
+   ("gamepad", "gamepad", "8BitDo Zero 2 gamepad", "A small controller for the mount and focuser, connected over Bluetooth. On Rock Pi 4A via a USB Bluetooth adapter.", False),
+   ("oled", "oled", "OLED status display", "An SSD1306 display, 128 × 64 pixels, on the I2C bus, connected to the board header. It shows the rig status even when nobody is looking at the tablet.", False),
+   ("wifi", "wifi", "USB Wi-Fi adapter", "The TP-Link Archer T3U is tested: it supports 5 GHz and the board's own network. The adapter must have its driver built into the system; nothing gets installed.", False),
+   ("cmos", "cmos", "CMOS astro cameras", "Support for cooled astro cameras via INDI is in preparation.", True),
+ ]),
+ s3=("wiring", "03", "Connections", "Which port you use matters. These rules come from nights under the sky."),
+ dia=dict(bat="Car battery", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Camera", mount="Mount", hub="Powered USB hub",
+          guide="Guide camera", foc="Focuser", pm="PoleMaster", wifi="Wi-Fi adapter", tab="Tablet / phone", oled="OLED display",
+          nvme="NVMe drive", gp="Gamepad", bt="Bluetooth", pwr="power"),
+ cap="The camera and mount go into USB3, the hub and Wi-Fi adapter into USB2. The display is on the I2C bus, the NVMe drive in the M.2 slot.",
+ rules=[
+   ("usb3", "USB3: camera and mount", "The camera needs fast frame transfer. Plug the mount straight into the board, not through the hub.", False),
+   ("hub", "USB2: powered hub", "The guide camera, focuser and PoleMaster go into a hub with its own power supply. Without it the USB voltage drops and devices disconnect.", False),
+   ("nowifi", "Wi-Fi adapter straight into USB2", "Never into USB3: interference degrades the link on both 2.4 and 5 GHz. And not into the hub, so you can still reach the board if the hub fails to start.", True),
+   ("tag", "The board remembers your devices", "The device connection wizard recognises the mount, focuser and cameras by serial number or manufacturer. Programs then always find them under the same name.", False),
+ ],
+ s4=("not-needed", "04", "What you don't need", "A rig with Alidade is smaller and cheaper than you might expect."),
+ nots=[
+   ("no", "A laptop or a Windows licence", "The control computer is a small board running free Linux.", False),
+   ("no", "Long cables", "The board sits right on the telescope. You control it from a tablet or phone over Wi-Fi.", False),
+   ("no", "An ST4 cable", "PHD2 sends guiding corrections to the mount via INDI.", False),
+   ("no", "A hand controller or EQDIR cable", "A Sky-Watcher mount with a USB port in the head connects directly.", False),
+   ("no", "Internet in the field", "Plate solving (finding the sky position from the stars in a frame) and the remote desktop work on the local network without internet.", False),
+   ("no", "A monitor and keyboard", "Only for installation. After that you use the board over remote desktop (VNC).", False),
+ ],
+ ch="This page is in preparation", cp="We add devices to the list as we test them under the sky.", badge="In development",
+),
+}
+
+def photo(key):
+    for ext in ("jpg", "png", "webp"):
+        p = os.path.join(IMG, f"{key}.{ext}")
+        if os.path.exists(p):
+            v = hashlib.md5(open(p, "rb").read()).hexdigest()[:8]   # nová fotka = nová adresa
+            return f"/img/hardware/{key}.{ext}?v={v}"
+    return None
+
+def fcard(c, t):
+    key, ic, h, txt, dev = c
+    src = photo(key)
+    shot = (f'<a class="shot zoom photo" href="{src}"><img src="{src}" alt="{h}" loading="lazy"></a>' if src
+            else f'<div class="shot ph">{svg(ic)}</div>')
+    badge = f'<span class="dev">{t["dev"]}</span>' if dev else ''
+    ps = "".join(f"<p>{x}</p>" for x in txt.split("\n\n"))
+    return f'<article class="fcard">{shot}<div class="body">{badge}<h3>{h}</h3>{ps}</div></article>'
+
+def scard(c):
+    ic, h, txt, acc = c
+    cls = "card card-accent" if acc else "card"
+    return f'<div class="{cls}"><span class="ico">{svg(ic)}</span><div><h3>{h}</h3><p>{txt}</p></div></div>'
+
+def top(sec, t, nav):
+    key, num, h, intro = sec[:4]
+    g = (f'<div class="g-nav"><button class="g-prev" type="button" aria-label="{t["prev"]}">{svg("prev")}</button>'
+         f'<button class="g-next" type="button" aria-label="{t["next"]}">{svg("next")}</button></div>') if nav else ''
+    return f'''<div class="feat-top">
+      <div><p class="label">{num} / {t["n"]}</p><h2 id="h-{key}">{h}</h2><p class="muted">{intro}</p></div>
+      {g}
+    </div>'''
+
+def gallery(sec, t, after=""):
+    key, cards = sec[0], sec[4]
+    return f'''  <section class="feat gallery" id="{key}" aria-labelledby="h-{key}">
+    {top(sec, t, True)}
+    <div class="track" tabindex="0" aria-label="{sec[2]}">
+      {"".join(fcard(c, t) for c in cards)}
+    </div>{after}
+  </section>
+'''
+
+def grid(cards):
+    return f'<div class="hw-grid cols-2">{"".join(scard(c) for c in cards)}</div>'
+
+def diagram(d):
+    """Schéma zapojení 960 × 430: deska uprostřed, vlevo USB3, vpravo USB2 (hub, WiFi), dole I2C a M.2."""
+    def box(x, y, w, h, txt, cls="box", sub=None):
+        s = f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>'
+        if sub:
+            s += f'<text x="{x+w/2}" y="{y+h/2-3}" text-anchor="middle">{txt}</text><text x="{x+w/2}" y="{y+h/2+15}" text-anchor="middle" class="sub">{sub}</text>'
+        else:
+            s += f'<text x="{x+w/2}" y="{y+h/2+5}" text-anchor="middle">{txt}</text>'
+        return s
+    def port(x, y, txt, anchor="middle"):
+        return f'<text class="port" x="{x}" y="{y}" text-anchor="{anchor}">{txt}</text>'
+    o = []
+    # napájení
+    o.append(box(400, 20, 160, 40, d["bat"]))
+    o.append('<path class="ln" d="M480 60v70"/>')
+    o.append('<path class="ln" d="M560 40h155v80"/>')
+    o.append(port(488, 100, d["pwr"], "start"))
+    # deska
+    o.append('<rect class="box-a" x="380" y="130" width="200" height="150" rx="10"/>')
+    o.append('<rect class="hl" x="456" y="168" width="48" height="48" rx="6" opacity=".3"/>')
+    o.append(f'<text class="t" x="480" y="244" text-anchor="middle">{d["board1"]}</text>')
+    o.append(f'<text x="480" y="266" text-anchor="middle" class="sub">{d["board2"]}</text>')
+    # vlevo USB3
+    for i, (name, y) in enumerate([(d["cam"], 165), (d["mount"], 235)]):
+        o.append(f'<path class="ln-a" d="M380 {y}H210"/>')
+        o.append(port(295, y - 8, f"USB3 · {i+1}"))
+        o.append(box(40, y - 20, 170, 40, name))
+    # gamepad přes Bluetooth
+    o.append(box(40, 320, 170, 40, d["gp"]))
+    o.append('<path class="ln dash" d="M210 340H380V280"/>')
+    o.append(port(295, 332, d["bt"]))
+    # vpravo USB2: hub
+    o.append('<path class="ln-a" d="M580 165H640"/>')
+    o.append(port(610, 157, "USB2"))
+    o.append(box(640, 120, 150, 50, d["hub"]))
+    for name, y in [(d["guide"], 70), (d["foc"], 145), (d["pm"], 220)]:
+        o.append(f'<path class="ln" d="M790 145C803 145 803 {y} 816 {y}"/>')
+        o.append(box(816, y - 18, 136, 36, name))
+    # vpravo USB2: WiFi
+    o.append('<path class="ln-a" d="M580 245H715V300"/>')
+    o.append(port(610, 237, "USB2"))
+    o.append(box(640, 300, 150, 40, d["wifi"]))
+    o.append('<path class="ln-a" d="M812 312c6 6 6 16 0 22M824 304c11 11 11 27 0 38M836 296c16 16 16 38 0 54"/>')
+    o.append(box(860, 290, 90, 60, d["tab"].split(" / ")[0], "box", d["tab"].split(" / ")[1] if " / " in d["tab"] else None))
+    # dole I2C a M.2
+    o.append('<path class="ln-a" d="M440 280v70M520 280v70"/>')
+    o.append(port(434, 320, "I2C", "end"))
+    o.append(port(526, 320, "M.2", "start"))
+    o.append(box(360, 350, 120, 40, d["oled"]))
+    o.append(box(490, 350, 120, 40, d["nvme"]))
+    return f'<svg class="dia" viewBox="0 0 960 410" role="img" aria-label="{d["board1"]}: USB3, USB2, I2C, M.2">{"".join(o)}</svg>'
+
+def page(lang, t):
+    s3, s4 = t["s3"], t["s4"]
+    return head(lang, "hardware", t["title"], t["desc"]) + header(lang, "hardware") + f'''<main class="page">
+  <section class="section">
+    <p class="label">{t["label"]}</p>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{t["lead"]}</p>
+    <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["note"]}</p></div>
+  </section>
+{gallery(t["s1"], t, chr(10) + "    " + grid(t["small"]))}{gallery(t["s2"], t)}  <section class="feat" id="{s3[0]}" aria-labelledby="h-{s3[0]}">
+    {top(s3, t, False)}
+    <figure class="figure">
+      {diagram(t["dia"])}
+      <figcaption>{t["cap"]}</figcaption>
+    </figure>
+    {grid(t["rules"])}
+  </section>
+  <section class="feat" id="{s4[0]}" aria-labelledby="h-{s4[0]}">
+    {top(s4, t, False)}
+    {grid(t["nots"])}
+  </section>
+  <section class="closing">
+    <div><h2>{t["ch"]}</h2><p>{t["cp"]}</p></div>
+    <span class="badge">{t["badge"]}</span>
+  </section>
+</main>
+''' + foot()
+
+if __name__ == "__main__":
+    S["cs"] = nbsp(S["cs"])
+    for lang, t in S.items():
+        write(lang, "hardware", page(lang, t))
+    print("ok")
