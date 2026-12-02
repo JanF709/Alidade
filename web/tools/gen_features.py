@@ -58,8 +58,8 @@ S = {
   ]),
   ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímá podpora montáží Sky-Watcher.", [
     ("montaz", "mount", "Ovládání montáže", "Velká tlačítka pro tablet i telefon: držíte a montáž jede, pustíte a stojí. Vypadlo spojení při přejezdu? Bezpečnostní pojistka montáž zastaví.\n\nProgram montáž sám připojí, zjistí rychlost komunikace a nastaví polohu a čas, do nastavení INDI nemusíte.", False),
-    ("centrovani", "target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí krátký snímek a pomocí plate solvingu (určení polohy na obloze podle hvězd ve snímku) zjistí, kam skutečně míří. Odchylku opravuje, dokud není cíl uprostřed. Cíl zadáte souřadnicemi nebo starším snímkem.", True),
-    ("watney", "star", "Watney", "Plate solving přímo na desce, bez připojení k internetu. Umí hlídat složku se snímky a vycentrovat mapu v Cartes du Ciel.\n\nK dispozici jsou katalogy hvězd pro různá zorná pole: základní nainstaluje System Setup, další podle ohniska přidáte v Součástech. Samotný solver Watney není dílem Alidade, jeho autorem je Jussi Saarivirta. Alidade ho nainstaluje a uživatelské rozhraní je naše práce.", False),
+    ("centrovani", "target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí krátký snímek a pomocí plate solvingu (určení polohy na obloze podle hvězd ve snímku) zjistí, kam skutečně míří.\n\nOdchylku opravuje, dokud není cíl uprostřed. Cíl zadáte souřadnicemi nebo starším snímkem.", True),
+    ("watney", "star", "Watney", "Plate solving přímo na desce, bez připojení k internetu. Umí hlídat složku se snímky a vycentrovat mapu v Cartes du Ciel.\n\nK dispozici jsou katalogy hvězd pro různá zorná pole: základní nainstaluje System Setup, další podle ohniska přidáte v Součástech. Samotný solver Watney není dílem Alidade, jeho autorem je Jussi Saarivirta. Alidade ho pouze nainstaluje, ale uživatelské rozhraní je naše práce.", False),
     ("gamepad", "gamepad", "Gamepad", "Montáž i ostření ovládáte ovladačem 8BitDo Zero 2 přes Bluetooth. Po spuštění je zamčený, tlačítko STOP funguje vždy.", False),
   ]),
   ("focus", "03", "Ostření", "Ostření s okamžitou zpětnou vazbou, ručně i automaticky.", None, [
@@ -71,7 +71,7 @@ S = {
   ("guide", "04", "Pointace", "Pointace běží v osvědčeném PHD2. Programy Alidade se s ním domlouvají.", None, [
     ("phd2", "guide", "PHD2", "Centrování před přejezdem pointaci zastaví a po vycentrování ji znovu spustí. Nic nemusíte přepínat ručně.", False),
     ("dithering", "dither", "Dithering", "Snímač po nastaveném počtu snímků posune pole o pár pixelů (dithering, pro čistší výsledek po složení) a počká na ustálení. Když posun selže, sekvence se zastaví.", False),
-    ("alarmy", "alarm", "Alarmy pointace", "Ztráta hvězdy, nepovedený dithering nebo výpadek spojení s PHD2 se rozsvítí na displeji. Alarm svítí, dokud ho nezhasnete, takže ho uvidíte i ráno.", False),
+    ("alarmy", "alarm", "Alarmy pointace", "Ztráta hvězdy, nepovedený dithering nebo výpadek spojení s PHD2 se rozsvítí na displeji. Alarm je aktivní, dokud ho nepotvrdíte.", False),
     ("polemaster", "polar", "PoleMaster", "Volitelně nainstaluje program pro polární ustavení s kamerou PoleMaster.", False),
   ]),
   ("capture", "05", "Snímání", "Snímač pro dlouhé noci: sekvence, profily, náhled a dithering na jednom místě.", "Podporovány fotoaparáty Canon EOS. Astrokamery CMOS připravujeme.", [
@@ -107,8 +107,8 @@ S = {
   ]),
   ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct support for Sky-Watcher mounts.", [
     ("montaz", "mount", "Mount control", "Large buttons for tablet and phone: hold and the mount moves, let go and it stops. Connection lost during a slew? A safety guard stops the mount.\n\nThe program connects the mount itself, detects the baud rate and sets location and time, so you never need to touch the INDI settings.", False),
-    ("centrovani", "target", "Slew and centre", "The mount slews to the target, takes a short frame and uses plate solving (finding the sky position from the stars in the frame) to see where it really points. It corrects the offset until the target is centred. Enter the target as coordinates or use an earlier frame.", True),
-    ("watney", "star", "Watney", "Plate solving right on the board, no internet connection needed. It can watch a folder of frames and centre the chart in Cartes du Ciel.\n\nStar catalogues for different fields of view are available: System Setup installs the basic one, and you add more to match your focal length under Components. The Watney solver itself is not part of Alidade; its author is Jussi Saarivirta. Alidade installs it, and the user interface is our own work.", False),
+    ("centrovani", "target", "Slew and centre", "The mount slews to the target, takes a short frame and uses plate solving (finding the sky position from the stars in the frame) to see where it really points.\n\nIt corrects the offset until the target is centred. Enter the target as coordinates or use an earlier frame.", True),
+    ("watney", "star", "Watney", "Plate solving right on the board, no internet connection needed. It can watch a folder of frames and centre the chart in Cartes du Ciel.\n\nStar catalogues for different fields of view are available: System Setup installs the basic one, and you add more to match your focal length under Components. The Watney solver itself is not part of Alidade; its author is Jussi Saarivirta. Alidade only installs it, but the user interface is our own work.", False),
     ("gamepad", "gamepad", "Gamepad", "Drive the mount and focuser with an 8BitDo Zero 2 controller over Bluetooth. It starts locked, and the STOP button always works.", False),
   ]),
   ("focus", "03", "Focusing", "Focusing with instant feedback, by hand or automatically.", None, [
@@ -120,7 +120,7 @@ S = {
   ("guide", "04", "Guiding", "Guiding runs in the proven PHD2. Alidade programs talk to it.", None, [
     ("phd2", "guide", "PHD2", "Centring pauses guiding before a slew and restarts it once the target is centred. Nothing to switch by hand.", False),
     ("dithering", "dither", "Dithering", "After a set number of frames the capture program shifts the field by a few pixels (dithering, for a cleaner stacked result) and waits for it to settle. If the shift fails, the sequence stops.", False),
-    ("alarmy", "alarm", "Guiding alarms", "A lost star, a failed dither or a dropped PHD2 connection lights up on the display. The alarm stays on until you clear it, so you will see it in the morning.", False),
+    ("alarmy", "alarm", "Guiding alarms", "A lost star, a failed dither or a dropped PHD2 connection lights up on the display. The alarm stays active until you acknowledge it.", False),
     ("polemaster", "polar", "PoleMaster", "Optionally installs the polar alignment program for the PoleMaster camera.", False),
   ]),
   ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Canon EOS cameras supported. CMOS astro cameras in preparation.", [
