@@ -67,7 +67,7 @@ S = {
    ("focuser", "drop", "Naše jednotka ostření", "Řídicí jednotka s ESP32, krokovým motorem 28BYJ-48 a čidlem teploty a vlhkosti SHT40. Pozici si pamatuje i po vypnutí a hlídá rosný bod.", False),
    ("nema17", "motor", "Jednotka ostření pro NEMA17", "Varianta naší jednotky pro silnější krokový motor NEMA17.", True),
    ("polemaster", "polar", "PoleMaster", "Kamera pro polární ustavení od firmy QHYCCD. Program pro ni nainstaluje System Setup jako volitelnou součást.", False),
-   ("gamepad", "gamepad", "Gamepad 8BitDo Zero 2", "Malý ovladač pro montáž i ostření, připojený přes Bluetooth. K Rock Pi 4A přes USB Bluetooth adaptér.", False),
+   ("gamepad", "gamepad", "Gamepad 8BitDo Zero 2", "Malý ovladač pro montáž i ostření, připojený přes Bluetooth. K Rock Pi 4A přes USB Bluetooth adaptér zapojený v hubu.", False),
    ("oled", "oled", "Stavový displej OLED", "Displej SSD1306 s rozlišením 128 × 64 bodů na sběrnici I2C, připojený na konektor desky. Ukazuje stav sestavy, i když se nikdo nedívá na tablet.", False),
    ("wifi", "wifi", "USB WiFi modul", "Ověřený je TP-Link Archer T3U: umí pásmo 5 GHz i vlastní síť desky. Modul musí mít ovladač přímo v systému, nic se neinstaluje.", False),
    ("cmos", "cmos", "Astrokamery CMOS", "Podporu chlazených astrokamer přes INDI připravujeme.", True),
@@ -75,11 +75,11 @@ S = {
  s3=("wiring", "03", "Zapojení", "Na pořadí portů záleží. Tahle pravidla vycházejí z nocí pod oblohou."),
  dia=dict(bat="Autobaterie", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Fotoaparát", mount="Montáž", hub="Napájený USB hub",
           guide="Pointační kamera", foc="Ostření", pm="PoleMaster", wifi="WiFi modul", tab="Tablet / telefon", oled="Displej OLED",
-          nvme="Disk NVMe", gp="Gamepad", bt="Bluetooth", pwr="napájení"),
+          nvme="Disk NVMe", gp="pro gamepad", bt="Bluetooth adaptér", pwr="napájení"),
  cap="Fotoaparát a montáž jdou do USB3, hub a WiFi modul do USB2. Displej je na sběrnici I2C, disk NVMe ve slotu M.2.",
  rules=[
    ("usb3", "USB3: fotoaparát a montáž", "Fotoaparát potřebuje rychlý přenos snímků. Montáž zapojte přímo do desky, ne přes hub.", False),
-   ("hub", "USB2: napájený hub", "Pointační kamera, ostření a PoleMaster patří do hubu s vlastním napájením. Bez něj napětí na USB klesne a zařízení vypadávají.", False),
+   ("hub", "USB2: napájený hub", "Pointační kamera, ostření, PoleMaster a Bluetooth adaptér pro gamepad patří do hubu s vlastním napájením. Bez něj napětí na USB klesne a zařízení vypadávají.", False),
    ("nowifi", "WiFi modul přímo do USB2", "Nikdy do USB3: rušení zhorší spojení v pásmu 2,4 i 5 GHz. A ne do hubu, aby se k desce šlo připojit, i když hub nenaběhne.", True),
    ("tag", "Deska si zařízení pamatuje", "Průvodce připojením zařízení pozná montáž, ostření i kamery podle sériového čísla nebo výrobce. Programy je pak vždy najdou pod stejným jménem.", False),
  ],
@@ -121,7 +121,7 @@ S = {
    ("focuser", "drop", "Our focuser controller", "A controller with an ESP32, a 28BYJ-48 stepper motor and an SHT40 temperature and humidity sensor. It remembers its position after power-off and watches the dew point.", False),
    ("nema17", "motor", "Focuser controller for NEMA17", "A version of our controller for the stronger NEMA17 stepper motor.", True),
    ("polemaster", "polar", "PoleMaster", "The polar alignment camera from QHYCCD. System Setup installs its program as an optional component.", False),
-   ("gamepad", "gamepad", "8BitDo Zero 2 gamepad", "A small controller for the mount and focuser, connected over Bluetooth. On Rock Pi 4A via a USB Bluetooth adapter.", False),
+   ("gamepad", "gamepad", "8BitDo Zero 2 gamepad", "A small controller for the mount and focuser, connected over Bluetooth. On Rock Pi 4A via a USB Bluetooth adapter plugged into the hub.", False),
    ("oled", "oled", "OLED status display", "An SSD1306 display, 128 × 64 pixels, on the I2C bus, connected to the board header. It shows the rig status even when nobody is looking at the tablet.", False),
    ("wifi", "wifi", "USB Wi-Fi adapter", "The TP-Link Archer T3U is tested: it supports 5 GHz and the board's own network. The adapter must have its driver built into the system; nothing gets installed.", False),
    ("cmos", "cmos", "CMOS astro cameras", "Support for cooled astro cameras via INDI is in preparation.", True),
@@ -129,11 +129,11 @@ S = {
  s3=("wiring", "03", "Connections", "Which port you use matters. These rules come from nights under the sky."),
  dia=dict(bat="Car battery", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Camera", mount="Mount", hub="Powered USB hub",
           guide="Guide camera", foc="Focuser", pm="PoleMaster", wifi="Wi-Fi adapter", tab="Tablet / phone", oled="OLED display",
-          nvme="NVMe drive", gp="Gamepad", bt="Bluetooth", pwr="power"),
+          nvme="NVMe drive", gp="for the gamepad", bt="Bluetooth adapter", pwr="power"),
  cap="The camera and mount go into USB3, the hub and Wi-Fi adapter into USB2. The display is on the I2C bus, the NVMe drive in the M.2 slot.",
  rules=[
    ("usb3", "USB3: camera and mount", "The camera needs fast frame transfer. Plug the mount straight into the board, not through the hub.", False),
-   ("hub", "USB2: powered hub", "The guide camera, focuser and PoleMaster go into a hub with its own power supply. Without it the USB voltage drops and devices disconnect.", False),
+   ("hub", "USB2: powered hub", "The guide camera, focuser, PoleMaster and the Bluetooth adapter for the gamepad go into a hub with its own power supply. Without it the USB voltage drops and devices disconnect.", False),
    ("nowifi", "Wi-Fi adapter straight into USB2", "Never into USB3: interference degrades the link on both 2.4 and 5 GHz. And not into the hub, so you can still reach the board if the hub fails to start.", True),
    ("tag", "The board remembers your devices", "The device connection wizard recognises the mount, focuser and cameras by serial number or manufacturer. Programs then always find them under the same name.", False),
  ],
@@ -222,16 +222,15 @@ def diagram(d):
         o.append(port(295, y - 8, f"USB3 · {i+1}"))
         o.append(box(40, y - 20, 170, 40, name))
     # gamepad přes Bluetooth
-    o.append(box(40, 320, 170, 40, d["gp"]))
-    o.append('<path class="ln dash" d="M210 340H380V280"/>')
-    o.append(port(295, 332, d["bt"]))
     # vpravo USB2: hub
     o.append('<path class="ln-a" d="M580 165H640"/>')
     o.append(port(610, 157, "USB2"))
     o.append(box(640, 120, 150, 50, d["hub"]))
-    for name, y in [(d["guide"], 70), (d["foc"], 145), (d["pm"], 220)]:
+    for name, y in [(d["guide"], 50), (d["foc"], 100), (d["pm"], 150)]:
         o.append(f'<path class="ln" d="M790 145C803 145 803 {y} 816 {y}"/>')
         o.append(box(816, y - 18, 136, 36, name))
+    o.append('<path class="ln" d="M790 145C803 145 803 208 816 208"/>')
+    o.append(box(816, 185, 136, 46, d["bt"], "box", d["gp"]))
     # vpravo USB2: WiFi
     o.append('<path class="ln-a" d="M580 245H715V300"/>')
     o.append(port(610, 237, "USB2"))
