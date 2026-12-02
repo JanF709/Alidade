@@ -25,7 +25,7 @@ def head(lang, key, title, desc):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="/logo-small.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="/en/{key}/"><link rel="alternate" hreflang="cs" href="/cs/{key}/"><link rel="alternate" hreflang="x-default" href="/en/{key}/">
 <link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,8 +45,8 @@ def header(lang, key):
     cur_cs = ' aria-current="page"' if lang == "cs" else ''
     lbl = "Hlavní menu" if lang == "cs" else "Main menu"
     return f'''<header class="site-head">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   <a class="brand" href="/{lang}/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   <nav class="mainnav" id="mainnav" aria-label="{lbl}">{items}</nav>
   <nav class="lang" aria-label="Language"><a href="/en/{key}/"{cur_en}>EN</a><a href="/cs/{key}/"{cur_cs}>CZ</a></nav>
 </header>

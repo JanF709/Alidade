@@ -15,7 +15,8 @@ web/public/404.html  stránka „nenalezeno“ (dvojjazyčná)
 web/public/style.css barvy, písma (@font-face), rozložení, hvězdy
 web/public/stars.js  třpytivé hvězdy + občasná padající hvězda
 web/public/logo.svg  vektorové logo (znak), barva #eef2f9 — pro velké velikosti (úvodní stránka)
-web/public/logo-small.svg  tučnější znak pro malé velikosti (hlavička 36 px, ikona záložky)
+web/public/logo-small.svg  tučnější znak pro malé velikosti (hlavička 36 px)
+web/public/favicon.svg     ikona záložky: znak na tmavém kruhu (čitelná na světlé i tmavé liště) + favicon-32.png, apple-touch-icon.png
 web/public/page.css  rozložení a komponenty vnitřních stránek (hlavička, sekce, karty, schémata)
 web/public/fonts/    písma uložená u webu (Montserrat 500/600, Inter 400/600, JetBrains Mono 400; latin + latin-ext; SIL OFL)
 web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
@@ -38,7 +39,7 @@ web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/
 
 Plánované stránky (zatím nezačaté): Hardware, Ke stažení, Instalace, Stav vývoje, Podpora. Později **Registrace desky** (odeslání kódu z desky, případně s objednávkou; zdarma / mírný poplatek zatím nerozhodnuto, zatím nenavrhovat): samostatné výrazné tlačítko vpravo v hlavičce, na mobilu první položka menu.
 
-Navigace (odsouhlasený návrh, zapnout až s druhou hotovou stránkou): úvod max. 3 tlačítka (Ke stažení plné modré, ostatní obrysová `.btn-ghost`); vnitřní stránky menu v hlavičce, pod ~1100 px tlačítko „Menu“ s rozbalovací kartou – umístěné **vlevo** a stejně vysoké jako tlačítka EN/CZ. Návrh úvodu do budoucna: hlavička (menu, „Registrace desky“, EN/CZ) → pruh novinky (jen když je co hlásit) → úvodní blok → karta s výzvou k registraci → patička (kontakt, zpracování údajů, GitHub). Pod štítkem „Ve vývoji“ na úvodu zatím jen tlačítko „Začít tady“ (obrysové). Při nové stránce doplnit odkaz i do menu na úvodu (`public/{en,cs}/index.html`), nejen do `PAGES`. Rozhoduje šířka okna, ne detekce zařízení. Nové stránky stavět po jedné, s vlastním kódem; na úvod je neodkazovat, dokud je Honza neodsouhlasí.
+Navigace (odsouhlasený návrh, zapnout až s druhou hotovou stránkou): úvod max. 3 tlačítka (Ke stažení plné modré, ostatní obrysová `.btn-ghost`); vnitřní stránky menu v hlavičce, pod ~1100 px tlačítko „Menu“ s rozbalovací kartou, stejně vysoké jako tlačítka EN/CZ. Na vnitřních stránkách je **vždy vlevo logo ALIDADE** a Menu hned za ním; jen na úvodu (bez malého loga) je Menu úplně vlevo. Návrh úvodu do budoucna: hlavička (menu, „Registrace desky“, EN/CZ) → pruh novinky (jen když je co hlásit) → úvodní blok → karta s výzvou k registraci → patička (kontakt, zpracování údajů, GitHub). Pod štítkem „Ve vývoji“ na úvodu zatím jen tlačítko „Začít tady“ (obrysové). Při nové stránce doplnit odkaz i do menu na úvodu (`public/{en,cs}/index.html`), nejen do `PAGES`. Rozhoduje šířka okna, ne detekce zařízení. Nové stránky stavět po jedné, s vlastním kódem; na úvod je neodkazovat, dokud je Honza neodsouhlasí.
 
 Stránky generované skriptem se upravují **v generátoru** (texty CS/EN v jednom slovníku), pak `python3 web/tools/gen_<stránka>.py`. Ruční úpravy vygenerovaného HTML by se přepsaly. Hlava, hlavička s menu a patička jsou společné ve `web/tools/common.py`; nová hotová stránka se přidá do `PAGES` (pořadí = menu) a znovu se vygenerují všechny stránky. Menu v hlavičce vnitřních stránek je zapnuté (od druhé stránky), skript `public/menu.js` (menu + šipky galerií).
 

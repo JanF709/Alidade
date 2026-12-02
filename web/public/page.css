@@ -116,19 +116,19 @@ p,figcaption{text-wrap:pretty}
 .mainnav a:hover{color:var(--star-50);background:var(--nebula-soft)}
 .mainnav a[aria-current]{color:var(--star-50);box-shadow:inset 0 -2px 0 var(--nebula);border-radius:0}
 .mainnav a:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--nebula);outline-offset:2px}
-.menu-btn{display:none;order:-1;align-items:center;gap:6px;height:33px;padding:0 12px;border:1px solid var(--line-strong);border-radius:6px;background:none;color:var(--star-50);font:600 13px/1 var(--font-sans);cursor:pointer}
+.menu-btn{display:none;align-items:center;gap:6px;height:33px;padding:0 12px;border:1px solid var(--line-strong);border-radius:6px;background:none;color:var(--star-50);font:600 13px/1 var(--font-sans);cursor:pointer}
 .menu-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .site-head.open .menu-btn{border-color:var(--nebula)}
 @media (max-width:1099px){
   .site-head{gap:12px}
   .menu-btn{display:inline-flex}
-  .brand{margin-right:auto}
+  .menu-btn{margin-right:auto}   /* vnitřní stránky: logo vlevo, hned za ním Menu */
   .mainnav{display:none;position:absolute;top:100%;left:16px;right:16px;margin:0;flex-direction:column;gap:2px;padding:8px;background:var(--space-800);border:1.5px solid var(--line);border-radius:12px;z-index:5}
   .site-head.open .mainnav{display:flex}
   .mainnav a{font-size:17px;padding:14px 16px;border-radius:8px}
   .mainnav a[aria-current]{box-shadow:none;border-radius:8px;background:var(--nebula-soft);color:var(--nebula)}
 }
-@media (max-width:420px){.brand span{display:none}}
+@media (max-width:374px){.brand span{display:none}}
 
 /* Stránka Funkce: oddíly s galerií karet, posun vlevo / vpravo */
 .feat{padding-top:96px}
@@ -180,3 +180,6 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .home-head .mainnav{margin-right:auto}
 @media (max-width:1099px){.home-head .lang{margin-left:auto}}
 @media (max-width:640px){.home-head{padding:16px}}
+
+/* úvod: logo v hlavičce není, Menu je vlevo */
+.home-head .menu-btn{order:-1}
