@@ -162,3 +162,13 @@ p,figcaption{text-wrap:pretty}
   .track{grid-auto-columns:86%;gap:16px;margin-right:-16px;padding-right:16px}
   .g-nav{display:none}
 }
+.fcard a.shot{cursor:zoom-in}
+.fcard a.shot:focus-visible{outline:2px solid var(--nebula);outline-offset:-4px}
+.fcard a.shot img{transition:transform .25s}
+.fcard a.shot:hover img{transform:scale(1.02)}
+dialog.lb{padding:0;border:1.5px solid var(--line);border-radius:12px;background:var(--space-900);max-width:94vw;max-height:92vh;cursor:zoom-out}
+dialog.lb img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto}
+dialog.lb::backdrop{background:rgba(5,7,15,.85)}
+@media (prefers-reduced-motion:reduce){.fcard a.shot img{transition:none}}
+.fcard .shot{position:relative}
+.fcard .shot img{position:absolute;inset:0}

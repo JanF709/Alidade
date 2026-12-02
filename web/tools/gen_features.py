@@ -147,7 +147,7 @@ def card(c, t):
     img, ic, h, txt, dev = c
     path = os.path.join(IMG, img + ".png")
     if os.path.exists(path):
-        shot = f'<div class="shot"><img src="/img/features/{img}.png" alt="{h}" loading="lazy"></div>'
+        shot = f'<a class="shot zoom" href="/img/features/{img}.png"><img src="/img/features/{img}.png" alt="{h}" loading="lazy"></a>'
     else:
         shot = f'<div class="shot ph">{svg(ic)}</div>'
     badge = f'<span class="dev">{t["dev"]}</span>' if dev else ''

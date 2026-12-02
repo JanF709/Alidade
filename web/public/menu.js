@@ -22,3 +22,15 @@
     t.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   });
 })();
+/* Zvětšení snímku okna (karty na stránce Funkce): klik otevře snímek přes celou obrazovku, Esc / klik zavře. */
+(function () {
+  var links = document.querySelectorAll('a.zoom'); if (!links.length || !window.HTMLDialogElement) return;
+  var d = document.createElement('dialog'); d.className = 'lb'; d.innerHTML = '<img alt="">';
+  document.body.appendChild(d); var im = d.querySelector('img');
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); im.src = a.getAttribute('href'); im.alt = (a.querySelector('img') || {}).alt || ''; d.showModal();
+    });
+  });
+  d.addEventListener('click', function () { d.close(); });
+})();

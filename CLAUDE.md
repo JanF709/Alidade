@@ -34,7 +34,7 @@ web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/
 |---|---|---|
 | Úvod | `public/{en,cs}/index.html` | ostrý web |
 | Proč Alidade | `public/{en,cs}/why/`, texty a schéma v `web/tools/gen_why.py` | ostrý web (2.12.2026), z úvodu zatím neodkazováno (jen přímý odkaz) |
-| Funkce | `public/{en,cs}/features/`, texty v `web/tools/gen_features.py`, obrázky `public/img/features/<klíč>.png` (chybí-li, karta ukáže ikonu), OLED `web/tools/gen_oled.py` | rozpracováno na `dev` (2.12.2026), čeká na snímky oken |
+| Funkce | `public/{en,cs}/features/`, texty v `web/tools/gen_features.py`, obrázky `public/img/features/<klíč>.png` (chybí-li, karta ukáže ikonu), OLED `web/tools/gen_oled.py` | na `dev` (2.12.2026); snímky oken vyfoceny z balíku 2026.12.02 pod Xvfb (falešný HOME, téma Noc), bez připojených zařízení; System Setup, focuser, záloha eMMC a pointace zatím ikonou |
 
 Plánované stránky (zatím nezačaté): Hardware, Ke stažení, Instalace, Stav vývoje, Podpora. Později **Registrace desky** (odeslání kódu z desky, případně s objednávkou; zdarma / mírný poplatek zatím nerozhodnuto, zatím nenavrhovat): samostatné výrazné tlačítko vpravo v hlavičce, na mobilu první položka menu.
 
