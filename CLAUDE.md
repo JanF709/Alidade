@@ -25,6 +25,7 @@ web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
 - Každá stránka existuje **v obou jazycích** se stejnou strukturou: `public/en/<stránka>/index.html` a `public/cs/<stránka>/index.html`. Odkazy mezi jazyky přes přepínač EN/CZ vpravo nahoře (`aria-current="page"` u aktivního). Nastavit `lang`, `<link rel="alternate" hreflang=…>`.
 - Angličtina je výchozí. Texty věcné, krátké, bez emoji, nadpisy velkým písmenem jen na začátku (kromě wordmarku ALIDADE).
 - Čeština: čtenáři **vykat** (malé „vy“), kde to jde přirozeně, použít neosobní tvar. Autoři mluví v 1. os. množ. („připravujeme“). Přednost českým výrazům (montáž, motorové ostření, pointace); zavedené pojmy (plate solving, dithering, binning) nechat v originále a při prvním výskytu krátce vysvětlit.
+- Čeština typograficky: za jednopísmennými předložkami a spojkami (v, s, k, z, o, u, a, i) nezlomitelná mezera (U+00A0), ať nezůstávají na konci řádku. Nadpisy mají `text-wrap: balance`, odstavce `text-wrap: pretty` (v `page.css`).
 - Názvy programů a zařízení přesně (INDI, PHD2, EQMod, Rock Pi 4A, Armbian).
 
 ### Vizuální styl (závazný)

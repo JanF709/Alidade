@@ -103,3 +103,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--star-50);ma
 
 /* nezalomitelný úsek textu (např. Wi-Fi) */
 .nw { white-space: nowrap; }
+
+/* zalamování: vyvážené nadpisy, bez osamocených slov na konci odstavce */
+h1,h2,h3{text-wrap:balance}
+p,figcaption{text-wrap:pretty}
