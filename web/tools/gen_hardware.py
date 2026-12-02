@@ -49,14 +49,14 @@ S = {
  dev="Ve vývoji", prev="Předchozí", next="Další", n="04",
  s1=("pc", "01", "Řídicí počítač", "Jednodeskový počítač s Linuxem, uložený v krabičce na montáži.", [
    ("rockpi", "board", "Rock Pi 4A", "Doporučená a ověřená deska. Systém Armbian Xfce běží z modulu eMMC, snímky se ukládají na disk NVMe.\n\nRock Pi 4A nemá vestavěnou WiFi ani Bluetooth, obojí řeší malé USB moduly.", False),
-   ("rpi5", "board", "Raspberry Pi 5", "Systém Raspberry Pi OS (64bit). Instalace i programy Alidade už fungují, zapojení v krabičce, displej a napájení teprve ověřujeme.\n\nVestavěná WiFi v kovové krabičce slábne, pak pomůže USB modul.", True),
-   ("sestava", "rig", "Naše sestava", "Deska v krabičce s rozvodem napájení a topením proti orosení optiky, připevněná přímo na montáži.", False),
+   ("rpi5", "board", "Raspberry Pi 5", "Systém Raspberry Pi OS (64bit). Instalace i programy Alidade už fungují, zapojení v krabičce, displej a napájení teprve ověřujeme.\n\nVestavěná WiFi může být v kovové krabičce stíněná, pak pomůže USB modul.", True),
+   ("sestava", "rig", "Naše sestava", "Deska v boxu s rozvodem napájení a topením proti orosení optiky, připevněná přímo na montáži.", False),
  ]),
  small=[
    ("disk", "Systémový disk a paměť", "Rock Pi 4A: modul eMMC, Raspberry Pi 5: SD karta nebo SSD. Nejméně 32\u00a0GB, raději značková karta. Paměť 4\u00a0GB stačí s rezervou.", False),
    ("disk", "Disk na snímky", "Doporučujeme disk NVMe. Rock Pi 4A má slot M.2 přímo na desce, Raspberry Pi 5 potřebuje rozšiřující desku (HAT).", False),
-   ("power", "Napájení", "Sestavu napájíme přímo z autobaterie. Deska potřebuje stabilní napájení, běžná USB nabíječka pro Rock Pi nestačí.", False),
-   ("clock", "Hodiny s baterií (RTC)", "Bez internetu drží správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032, Raspberry Pi 5: jen nabíjecí článek.", False),
+   ("power", "Napájení", "Rock Pi napájíme přímo z autobaterie. Raspberry Pi potřebuje vhodný měnič, třeba ve formě rozšiřující desky (HAT).", False),
+   ("clock", "Hodiny s baterií (RTC)", "Bez internetu drží správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032. Raspberry Pi 5: s nabíjecím článkem jde zapnout nabíjení, s běžným ho nechte vypnuté (program RTC kontrola).", False),
  ],
  s2=("devices", "02", "Podporovaná zařízení", "Co jsme vyzkoušeli pod oblohou a co připravujeme.", [
    ("montaz", "mount", "Montáže Sky-Watcher", "Ovladač EQMod, připojení USB kabelem do hlavy montáže nebo kabelem EQMOD, bez ručního ovladače. Rychlost komunikace program zjistí sám.\n\nOvěřeno na AZ-EQ5 GT.", False),
@@ -103,14 +103,14 @@ S = {
  dev="In development", prev="Previous", next="Next", n="04",
  s1=("pc", "01", "Control computer", "A single-board computer running Linux, in a case on the mount.", [
    ("rockpi", "board", "Rock Pi 4A", "The recommended and tested board. Armbian Xfce runs from an eMMC module, and frames are saved to an NVMe drive.\n\nRock Pi 4A has no built-in Wi-Fi or Bluetooth; small USB adapters handle both.", False),
-   ("rpi5", "board", "Raspberry Pi 5", "Raspberry Pi OS (64-bit). Installation and the Alidade programs already work; mounting in a case, the display and power are still being tested.\n\nBuilt-in Wi-Fi gets weak in a metal case; a USB adapter helps.", True),
-   ("sestava", "rig", "Our rig", "The board in a case with power distribution and dew heaters for the optics, mounted right on the mount.", False),
+   ("rpi5", "board", "Raspberry Pi 5", "Raspberry Pi OS (64-bit). Installation and the Alidade programs already work; mounting in a case, the display and power are still being tested.\n\nBuilt-in Wi-Fi can be shielded by a metal case; a USB adapter then helps.", True),
+   ("sestava", "rig", "Our rig", "The board in a box with power distribution and dew heaters for the optics, mounted right on the mount.", False),
  ]),
  small=[
    ("disk", "System drive and memory", "Rock Pi 4A: eMMC module, Raspberry Pi 5: SD card or SSD. At least 32\u00a0GB, preferably a brand-name card. 4\u00a0GB of memory is plenty.", False),
    ("disk", "Drive for frames", "We recommend an NVMe drive. Rock Pi 4A has an M.2 slot on the board; Raspberry Pi 5 needs an expansion board (HAT).", False),
-   ("power", "Power", "We power the rig straight from a car battery. The board needs a stable supply; an ordinary USB charger is not enough for Rock Pi.", False),
-   ("clock", "Battery-backed clock (RTC)", "Without internet, only the clock battery keeps the time right. With the wrong time, the mount misses the target. Rock Pi 4A: CR2032 cell, Raspberry Pi 5: rechargeable cell only.", False),
+   ("power", "Power", "We power the Rock Pi straight from a car battery. Raspberry Pi needs a suitable converter, for example as an expansion board (HAT).", False),
+   ("clock", "Battery-backed clock (RTC)", "Without internet, only the clock battery keeps the time right. With the wrong time, the mount misses the target. Rock Pi 4A: CR2032 cell. Raspberry Pi 5: with a rechargeable cell you can turn charging on, with an ordinary one keep it off (RTC check program).", False),
  ],
  s2=("devices", "02", "Supported devices", "What we have tested under the sky and what is in preparation.", [
    ("montaz", "mount", "Sky-Watcher mounts", "The EQMod driver, connected by a USB cable into the mount head or by an EQMOD cable, no hand controller. The program detects the baud rate itself.\n\nTested on the AZ-EQ5 GT.", False),
@@ -273,8 +273,16 @@ def page(lang, t):
 </main>
 ''' + foot()
 
+def keep(x):
+    """Názvy desek nelámat (Raspberry Pi 5, Rock Pi 4A)."""
+    if isinstance(x, str): return x.replace("Pi 5", "Pi\u00a05").replace("Pi 4A", "Pi\u00a04A")
+    if isinstance(x, (list, tuple)): return type(x)(keep(i) for i in x)
+    if isinstance(x, dict): return {k: keep(v) for k, v in x.items()}
+    return x
+
 if __name__ == "__main__":
     S["cs"] = nbsp(S["cs"])
+    S = {k: keep(v) for k, v in S.items()}
     for lang, t in S.items():
         write(lang, "hardware", page(lang, t))
     print("ok")
