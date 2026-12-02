@@ -47,3 +47,11 @@ a.badge:hover{color:var(--star-50)}
 .btn-ghost .arr{transition:transform .2s}
 .btn-ghost:hover .arr{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.btn-ghost,.btn-ghost .arr{transition:none}}
+
+/* hlavní tlačítko (plné modré): 44 px, zaoblení 6 px */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:40px;padding:0 22px;border:1.5px solid #2563eb;border-radius:6px;background:#2563eb;color:#fff;font-family:var(--font-sans);font-weight:600;font-size:16px;text-decoration:none;transition:filter .2s}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-primary:focus-visible{outline:2px solid var(--nebula);outline-offset:2px}
+.btn-primary .arr{transition:transform .2s}
+.btn-primary:hover .arr{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.btn-primary,.btn-primary .arr{transition:none}}
