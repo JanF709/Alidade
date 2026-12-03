@@ -35,24 +35,21 @@ S = {
  n="03", tag={"ok": "Ověřeno", "dev": "Ve vývoji", "plan": "Připravujeme"},
  secs=[
   ("works", "01", "Funguje", "Vyzkoušeno na vlastní sestavě s deskou Rock Pi 4A a systémem Armbian Xfce. Podrobnosti najdete na stránkách {feat} a {hw}.", "ok", [
-   ("Pod oblohou", [
+   (None, [
     ("board", "Rock Pi 4A s Armbianem Xfce", "Celou noc řídí sestavu s velkou rezervou výkonu: montáž, pointaci, snímání i vzdálenou plochu."),
     ("mount", "Montáž Sky-Watcher přes EQMod", "Ověřeno na AZ-EQ5 GT připojené USB kabelem do hlavy montáže."),
     ("guide", "Pointace v PHD2", "Korekce jdou do montáže přes INDI, kabel ST4 není potřeba. Pointační kamera QHY5-II-M."),
     ("dither", "Dithering", "Snímač po nastaveném počtu snímků posune pole o pár pixelů a počká, až se pointace ustálí."),
     ("alarm", "Alarmy pointace", "Ztrátu hvězdy ukáže stavový displej na sestavě."),
-    ("seq", "Snímání s Canon EOS 600D", "Expozice v režimu BULB do 900 s, darky a nepřetržité snímání do STOP."),
+    ("seq", "Fotoaparáty Canon EOS 600D a 1000D", "Obě těla se soubory CR2. Expozice v režimu BULB, darky a nepřetržité snímání do STOP. Profil pro každé tělo vytvoří Průvodce fotoaparátem."),
     ("mask", "Bahtinov asistent", "Vyhodnotí snímek hvězdy přes Bahtinovovu masku a ukáže odchylku od ohniska."),
     ("star", "Watney", "Plate solving (určení polohy na obloze podle hvězd ve snímku) přímo na desce, bez internetu."),
     ("focus", "Motorové ostření s Ardufocusem", "Ovládání z okna ostření s protokolem Moonlite."),
     ("polar", "PoleMaster", "Polární ustavení kamerou PoleMaster od firmy QHYCCD."),
-   ]),
-   ("Na sestavě a u stolu", [
     ("motor", "Naše jednotka ostření s ESP32", "Krokový motor 28BYJ-48 s driverem ULN2003 a čidlo teploty a vlhkosti SHT40, které hlídá rosný bod."),
     ("mount", "Ovládání montáže", "Program montáž sám připojí, zjistí rychlost komunikace a nastaví polohu a čas."),
     ("vnc", "Ovládání z tabletu", "Vzdálená plocha přes VNC a hotspot tabletu vydržela celou noc bez výpadku."),
     ("gamepad", "Gamepad 8BitDo Zero 2", "Montáž i ostření ovládané přes Bluetooth."),
-    ("camera", "Canon EOS 1000D", "Druhé vyzkoušené tělo: Průvodce fotoaparátem vytvořil profil a snímač s ním fotí."),
    ]),
   ]),
   ("tuning", "02", "Ladíme", "Funguje, ale než to označíme za hotové, ještě to ověřujeme.", "dev", [
@@ -88,24 +85,21 @@ S = {
  n="03", tag={"ok": "Tested", "dev": "In development", "plan": "Planned"},
  secs=[
   ("works", "01", "Works", "Tested on our own rig with a Rock Pi 4A board and Armbian Xfce. See the {feat} and {hw} pages for details.", "ok", [
-   ("Under the sky", [
+   (None, [
     ("board", "Rock Pi 4A with Armbian Xfce", "Runs the rig all night with plenty of performance to spare: mount, guiding, capture and remote desktop."),
     ("mount", "Sky-Watcher mount via EQMod", "Tested on an AZ-EQ5 GT connected by USB cable to the mount head."),
     ("guide", "Guiding in PHD2", "Corrections go to the mount over INDI; no ST4 cable needed. Guide camera QHY5-II-M."),
     ("dither", "Dithering", "After a set number of frames the capture program shifts the field by a few pixels and waits for guiding to settle."),
     ("alarm", "Guiding alarms", "A lost star is shown on the status display on the rig."),
-    ("seq", "Capture with a Canon EOS 600D", "BULB exposures up to 900 s, darks and continuous capture until STOP."),
+    ("seq", "Canon EOS 600D and 1000D cameras", "Both bodies with CR2 files. BULB exposures, darks and continuous capture until STOP. The camera wizard creates a profile for each body."),
     ("mask", "Bahtinov assistant", "Analyses a star frame taken through a Bahtinov mask and shows how far it is from focus."),
     ("star", "Watney", "Plate solving (working out where the telescope points from the stars in a frame) right on the board, without internet."),
     ("focus", "Motor focuser with Ardufocus", "Controlled from the focuser window using the Moonlite protocol."),
     ("polar", "PoleMaster", "Polar alignment with the PoleMaster camera from QHYCCD."),
-   ]),
-   ("On the rig and on the bench", [
     ("motor", "Our ESP32 focuser unit", "A 28BYJ-48 stepper motor with a ULN2003 driver and an SHT40 temperature and humidity sensor that watches the dew point."),
     ("mount", "Mount control", "The program connects the mount itself, detects the communication speed and sets location and time."),
     ("vnc", "Control from a tablet", "Remote desktop over VNC and the tablet's hotspot ran all night without dropping out."),
     ("gamepad", "8BitDo Zero 2 gamepad", "Mount and focuser controlled over Bluetooth."),
-    ("camera", "Canon EOS 1000D", "A second tested body: the camera wizard created a profile and the capture program shoots with it."),
    ]),
   ]),
   ("tuning", "02", "Fine-tuning", "It works, but we are still testing it before we call it done.", "dev", [
