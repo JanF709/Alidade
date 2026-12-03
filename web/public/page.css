@@ -200,15 +200,6 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .dia .ln-w{fill:none;stroke:var(--dusk);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .dia .box-w{fill:var(--space-900);stroke:var(--dusk);stroke-width:1.5}
 .dia .warn-t{fill:var(--dusk)}
-.fcard .shot.cutout{background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.16),rgba(18,26,46,0) 70%),var(--space-900)}
-.fcard .shot.cutout img{object-fit:contain;padding:16px 24px}
-/* Zdroje fotografií (Hardware) — drobný text pod obsahem */
-.credits{margin-top:72px;max-width:68ch}
-.credits h2{font-size:16px;line-height:24px;margin:0 0 8px;color:var(--star-50)}
-.credits p,.credits li{font-size:13px;line-height:20px;color:var(--star-300)}
-.credits ul{margin:8px 0 0;padding-left:18px}
-.credits a{color:var(--star-300);text-decoration:underline;text-underline-offset:2px}
-.credits a:hover{color:var(--nebula)}
 /* Hardware: ilustrace zařízení v kartách (tools/hw_illus.py) */
 .fcard .shot.ill{background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.14),rgba(18,26,46,0) 70%),var(--space-900)}
 .fcard .shot.ill svg{width:82%;height:86%}

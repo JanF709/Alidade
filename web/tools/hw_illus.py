@@ -126,4 +126,43 @@ ILL = {
 <rect class="a" x="73" y="70" width="6" height="12" rx="1"/>
 <circle class="t" cx="104" cy="50" r="1.8"/>
 <path class="s" d="M180 92 C196 112 204 124 222 126"/>''',
+# Desky (schematicky, shora): stejný obrys, otvory a 40pin konektor; liší se rozložením konektorů.
+# Rock Pi 4A: modul eMMC vlevo, Ethernet vpravo nahoře, dole USB-C, plné HDMI a audio. USB3 modrým nádechem.
+"rockpi": '''
+<rect class="f" x="26" y="20" width="172" height="112" rx="6"/>
+<circle class="g" cx="34" cy="28" r="3"/><circle class="g" cx="150" cy="28" r="3"/>
+<circle class="g" cx="34" cy="124" r="3"/><circle class="g" cx="150" cy="124" r="3"/>
+<rect class="a" x="44" y="24" width="98" height="10" rx="1.5"/>
+<path class="g" d="M49 29 H137" stroke-dasharray="1.5 3.4"/>
+
+<rect class="a" x="74" y="56" width="30" height="30" rx="2"/>
+<rect class="s" x="110" y="58" width="16" height="26" rx="1.5"/>
+<rect class="d" x="44" y="52" width="20" height="38" rx="2"/>
+<rect class="f" x="166" y="36" width="40" height="26" rx="2"/>
+<rect class="f" x="170" y="68" width="36" height="22" rx="2"/><path class="s" d="M176 79 H200"/>
+<rect class="f" x="170" y="96" width="36" height="22" rx="2"/><rect class="a" x="170" y="96" width="36" height="22" rx="2"/><path class="s" d="M176 107 H200"/>
+<rect class="f" x="52" y="120" width="16" height="16" rx="3"/>
+<rect class="f" x="90" y="120" width="26" height="16" rx="2"/>
+<circle class="f" cx="134" cy="128" r="6"/>
+''',
+# Raspberry Pi 5: konektor PCIe vlevo, čip RP1, Ethernet vpravo dole, dole USB-C, 2× micro HDMI a tlačítko.
+"rpi5": '''
+<rect class="f" x="26" y="20" width="172" height="112" rx="6"/>
+<circle class="g" cx="34" cy="28" r="3"/><circle class="g" cx="150" cy="28" r="3"/>
+<circle class="g" cx="34" cy="124" r="3"/><circle class="g" cx="150" cy="124" r="3"/>
+<rect class="a" x="44" y="24" width="98" height="10" rx="1.5"/>
+<path class="g" d="M49 29 H137" stroke-dasharray="1.5 3.4"/>
+
+<rect class="a" x="78" y="54" width="34" height="34" rx="3"/>
+<rect class="s" x="118" y="60" width="16" height="22" rx="1.5"/>
+<rect class="s" x="56" y="96" width="14" height="14" rx="1.5"/>
+<rect class="d" x="26" y="50" width="8" height="40" rx="1"/>
+<rect class="f" x="170" y="36" width="36" height="22" rx="2"/><path class="s" d="M176 47 H200"/>
+<rect class="f" x="170" y="64" width="36" height="22" rx="2"/><rect class="a" x="170" y="64" width="36" height="22" rx="2"/><path class="s" d="M176 75 H200"/>
+<rect class="f" x="166" y="92" width="40" height="26" rx="2"/>
+<rect class="f" x="46" y="120" width="16" height="16" rx="3"/>
+<rect class="f" x="74" y="122" width="14" height="12" rx="2"/>
+<rect class="f" x="96" y="122" width="14" height="12" rx="2"/>
+<circle class="s" cx="124" cy="126" r="3.5"/>
+''',
 }
