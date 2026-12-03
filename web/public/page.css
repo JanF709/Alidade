@@ -222,13 +222,14 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .avail{color:var(--nebula);background:var(--nebula-soft);border:1px solid rgba(106,166,255,.45)}
 .dl-grid{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .dl-card .os{margin:0 0 12px;color:var(--star-50);font-weight:600}
-.dl-card .btn-primary{margin-top:20px}
+.dl-card .body{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.dl-card .btn-primary{margin-top:auto}
 .dl .btn-primary svg{width:20px;height:20px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;font-size:14px;line-height:22px}
 .meta dt{color:var(--star-300)}
 .meta dd{margin:0;color:var(--star-50);min-width:0}
 .hash,.fname code{font-family:var(--font-mono);font-size:13px;line-height:20px;word-break:break-all;font-variant-ligatures:none}
-.dl-card .fname{margin:8px 0 0;color:var(--star-300)}
+.dl-card .fname{margin:8px 0 20px;color:var(--star-300)}
 .files{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:20px 0 0;font-size:15px}
 .files svg{width:18px;height:18px;color:var(--star-300)}
 .dl a:not([class]){color:var(--nebula);text-underline-offset:3px}
@@ -242,8 +243,8 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 pre.code{margin:12px 0 0;padding:14px 16px;background:var(--space-950);border:1.5px solid var(--line);border-radius:8px;overflow-x:auto;font:400 14px/22px var(--font-mono);color:var(--star-50);white-space:pre;font-variant-ligatures:none}
 pre.code code{font:inherit}
 .after{margin:20px 0 0;color:var(--star-300)}
-.dl-write{margin-top:32px;display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:32px;align-items:start}
-.ill-box{margin:0;aspect-ratio:16/10;border:1.5px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.14),rgba(18,26,46,0) 70%),var(--space-900);display:grid;place-items:center}
+.dl-write{margin-top:32px;display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:32px;align-items:stretch}
+.ill-box{margin:0;min-height:180px;border:1.5px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.14),rgba(18,26,46,0) 70%),var(--space-900);display:grid;place-items:center}
 .ill-box svg{width:86%;height:86%}
 .dl-list{margin:0;padding-left:22px;display:grid;gap:8px}
 .dl-list li::marker{color:var(--nebula);font-weight:600}

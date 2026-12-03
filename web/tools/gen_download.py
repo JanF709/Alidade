@@ -201,7 +201,7 @@ def page(lang, t):
     s3 = (f'<div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">{ILL["sdkarta"]}</svg></figure>'
           f'<div><ol class="dl-list">{li}</ol>'
           f'<div class="card card-accent tight"><span class="ico">{svg("disk")}</span><div><h3>{t["card_h"]}</h3><p>{t["card_p"]}</p></div></div>'
-          f'<p class="after">{t["first"]}</p></div></div>')
+          f'</div></div><p class="after">{t["first"]}</p>')
     apps = "".join(f'<div class="card"><span class="ico">{svg(ic)}</span><div><span class="dev">{t["prep"]}</span><h3>{h}</h3><p>{p}</p></div></div>'
                    for ic, h, p in t["apps"])
     s4 = f'<div class="hw-grid cols-2">{apps}</div><p class="after">{t["reg"]}</p>'
