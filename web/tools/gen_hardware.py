@@ -90,7 +90,6 @@ S = {
    ("no", "Internet v terénu", "Plate solving (určení polohy na obloze podle hvězd ve snímku) i vzdálená plocha fungují v místní síti bez internetu. Když nejste v dosahu žádné známé sítě, deska spustí vlastní WiFi síť a tablet se připojí k ní. Stačí ve WiFi profilech zapnout hlídač WiFi.", False),
    ("no", "Monitor a klávesnici", "Jen při instalaci. Potom desku ovládáte přes vzdálenou plochu (VNC).", False),
  ],
- ch="Stránka je v přípravě", cp="Seznam zařízení doplňujeme podle toho, co ověříme pod oblohou.", badge="Ve vývoji",
 ),
 "en": dict(
  title="Hardware – Alidade",
@@ -140,7 +139,6 @@ S = {
    ("no", "Internet in the field", "Plate solving (finding the sky position from the stars in a frame) and the remote desktop work on the local network without internet. When no known network is in range, the board starts its own Wi-Fi network and the tablet connects to it. Just turn on the Wi-Fi watchdog in the Wi-Fi profiles.", False),
    ("no", "A monitor and keyboard", "Only for installation. After that you use the board over remote desktop (VNC).", False),
  ],
- ch="This page is in preparation", cp="We add devices to the list as we test them under the sky.", badge="In development",
 ),
 }
 
@@ -263,10 +261,6 @@ def page(lang, t):
   <section class="feat" id="{s4[0]}" aria-labelledby="h-{s4[0]}">
     {top(s4, t, False)}
     {grid(t["nots"])}
-  </section>
-  <section class="closing">
-    <div><h2>{t["ch"]}</h2><p>{t["cp"]}</p></div>
-    <span class="badge">{t["badge"]}</span>
   </section>
 </main>
 ''' + foot()

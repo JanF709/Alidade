@@ -1,0 +1,203 @@
+"""Stránka Ke stažení / Download (public/{en,cs}/download/). Texty CS/EN jsou tady, HTML se generuje:
+    python3 web/tools/gen_download.py
+Obrazy systému jsou v GitHub Releases (tag OS_Armbian). Názvy souborů, velikosti a SHA-256
+se berou jen odtud (OBRAZY níže) — při novém obrazu upravit OBRAZY i SHA256SUMS.txt a oba
+soubory o původu v Release (PUVOD-A-LICENCE.txt, ORIGIN-AND-LICENSE.txt).
+Ilustrace desek a SD karty jsou z hw_illus.py."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import head, header, foot, nbsp, write
+from hw_illus import ILL
+
+REL = "https://github.com/JanF709/Alidade/releases/download/OS_Armbian/"
+
+# Ověřené obrazy (z Release OS_Armbian, 3. 12. 2026)
+OBRAZY = {
+ "rockpi": dict(file="Armbian_community_26.11.0-trunk.130_Rockpi-4b_resolute_current_6.18.63_xfce_desktop.img.xz",
+                sha="3661551b499b2010d7d83885f2caf923e9b33c7e6a0b92ba348addbf696e8bd2", mb=754),
+ "rpi5":   dict(file="2026-10-06-raspios-trixie-arm64.img.xz",
+                sha="976766570bee2aaf3047dd78649cfe82abb8fe9687b7f15030cd533ba4e9f7a9", mb=1301),
+}
+
+I = {  # 24px ikony, tah currentColor
+ "down": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ "file": '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>',
+ "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ "gear": '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+ "box": '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/>',
+ "disk": '<path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/>',
+}
+def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
+
+S = {
+"cs": dict(
+ title="Ke stažení – Alidade",
+ desc="Ověřené obrazy systému pro Rock Pi 4A a Raspberry Pi 5, kontrola otisku SHA-256 a zápis na kartu.",
+ label="Ke stažení", h1="Ke stažení",
+ lead="Alidade se instaluje ve třech krocích. Začněte obrazem systému pro svou desku.",
+ n="05", avail="K dispozici", prep="Připravujeme", dev="Ve vývoji",
+ steps=[("disk", "Obraz systému", "Vyzkoušený systém pro vaši desku.", True),
+        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", False),
+        ("box", "Balík programů Alidade", "Samotné programy.", False)],
+ s1=("system", "01", "Obraz systému",
+     "Pro každou podporovanou desku nabízíme jeden obraz, který jsme vyzkoušeli s Alidade System Setupem. Obrazy jsou beze změny, tak jak je vydali jejich autoři."),
+ boards=[
+  ("rockpi", "Rock Pi 4A", "Armbian (Xfce), Ubuntu 26.04", False,
+   "Obraz je sestavený pro Rock Pi 4B, na Rock Pi 4A funguje stejně. Systém se nahraje na SD kartu a pak přenese na eMMC, postup popíšeme na stránce Instalace."),
+  ("rpi5", "Raspberry Pi 5", "Raspberry Pi OS (64 bit), Debian 13 Trixie", True,
+   "Podporu Raspberry Pi 5 dokončujeme."),
+ ],
+ dl="Stáhnout obraz", size="Velikost", origin_file="PUVOD-A-LICENCE.txt", origin_lbl="Původ a licence",
+ why_h="Proč ne z Armbian Imageru nebo z webu Armbianu",
+ why="Armbian starší obrazy ze serveru maže a nový obraz pro Rock Pi (26.11.0) má grafického průvodce prvním spuštěním, který nereaguje na myš ani klávesnici. Proto stahujte jen obraz odsud.",
+ s2=("verify", "02", "Ověření staženého souboru",
+     "Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny. Do stejné složky stáhněte i soubor SHA256SUMS.txt."),
+ lin="Linux", lin_note="U obrazu se má objevit OK.",
+ win="Windows (PowerShell)", win_cmd=r"Get-FileHash .\<soubor>.img.xz -Algorithm SHA256",
+ win_note="Výsledek porovnejte s otiskem SHA-256 u obrazu výše.",
+ bad="Když otisk nesedí, stáhněte soubor znovu.",
+ s3=("write", "03", "Zápis na kartu", "Obraz zapište programem Raspberry Pi Imager."),
+ write_steps=["Choose OS → Use custom.",
+              "Vyberte stažený soubor .img.xz, není potřeba ho rozbalovat.",
+              "Zvolte kartu a zapište."],
+ card_h="Karta", card_p="Značková (SanDisk, Samsung), aspoň 32 GB.",
+ first="Co dělat při prvním spuštění, popíšeme na stránce Instalace.",
+ s4=("alidade", "04", "Alidade: System Setup a balík programů", "Obojí připravujeme. Až bude hotové, najdete to tady."),
+ apps=[("gear", "Alidade System Setup",
+        "Připraví čistý systém: doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC."),
+       ("box", "Balík programů Alidade",
+        "Samotné programy Alidade. Nainstaluje je program Aktualizace programů, který na desku dá System Setup.")],
+ reg="Registraci desky připravujeme.",
+ s5=("licence", "05", "Licence", None),
+ lic=["Obrazy systému nejsou součástí Alidade. Jsou to nezměněné obrazy projektů Armbian a Raspberry Pi se svobodným softwarem pod licencí GNU GPL a dalšími.",
+      "Zdrojový kód k obrazu Armbianu vám na požádání poskytneme (nabídka platí 3\u00a0roky). Podrobnosti jsou v souboru {origin}.",
+      "Alidade má svoji licenci."],
+),
+"en": dict(
+ title="Download – Alidade",
+ desc="Verified system images for Rock Pi 4A and Raspberry Pi 5, SHA-256 check and writing to a card.",
+ label="Download", h1="Download",
+ lead="Alidade is installed in three steps. Start with the system image for your board.",
+ n="05", avail="Available", prep="In preparation", dev="In development",
+ steps=[("disk", "System image", "A tested system for your board.", True),
+        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", False),
+        ("box", "Alidade program package", "The programs themselves.", False)],
+ s1=("system", "01", "System image",
+     "For each supported board we offer one image that we have tested with Alidade System Setup. The images are unmodified, exactly as their authors released them."),
+ boards=[
+  ("rockpi", "Rock Pi 4A", "Armbian (Xfce), Ubuntu 26.04", False,
+   "The image is built for the Rock Pi 4B and works the same on the Rock Pi 4A. The system goes onto an SD card first and is then moved to the eMMC; the Installation page will describe how."),
+  ("rpi5", "Raspberry Pi 5", "Raspberry Pi OS (64-bit), Debian 13 Trixie", True,
+   "Raspberry Pi 5 support is being finalised."),
+ ],
+ dl="Download image", size="Size", origin_file="ORIGIN-AND-LICENSE.txt", origin_lbl="Origin and licence",
+ why_h="Why not Armbian Imager or the Armbian website",
+ why="Armbian removes older images from its servers, and the new Rock Pi image (26.11.0) has a graphical first-start wizard that does not respond to the mouse or keyboard. Please download the image only from here.",
+ s2=("verify", "02", "Verify the download",
+     "Before writing, check that the file downloaded completely and unchanged. Put the SHA256SUMS.txt file in the same folder."),
+ lin="Linux", lin_note="The image should show OK.",
+ win="Windows (PowerShell)", win_cmd=r"Get-FileHash .\<file>.img.xz -Algorithm SHA256",
+ win_note="Compare the result with the SHA-256 checksum of the image above.",
+ bad="If the checksum does not match, download the file again.",
+ s3=("write", "03", "Write to a card", "Write the image with Raspberry Pi Imager."),
+ write_steps=["Choose OS → Use custom.",
+              "Select the downloaded .img.xz file; there is no need to unpack it.",
+              "Choose the card and write."],
+ card_h="Card", card_p="Brand-name (SanDisk, Samsung), at least 32 GB.",
+ first="The first start will be described on the Installation page.",
+ s4=("alidade", "04", "Alidade: System Setup and program package", "Both are in preparation and will be available here."),
+ apps=[("gear", "Alidade System Setup",
+        "Prepares a clean system: installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC."),
+       ("box", "Alidade program package",
+        "The Alidade programs themselves. They are installed by the Program updates tool, which System Setup puts on the board.")],
+ reg="Board registration is in preparation.",
+ s5=("licence", "05", "Licence", None),
+ lic=["The system images are not part of Alidade. They are unmodified images from the Armbian and Raspberry Pi projects, containing free software under the GNU GPL and other licences.",
+      "We will provide the source code for the Armbian image on request (the offer is valid for 3 years). Details are in the {origin} file.",
+      "Alidade has its own licence."],
+),
+}
+
+def size(mb, lang):
+    s = f"{mb/1024:.1f} GB" if mb >= 1000 else f"{mb} MB"
+    return s.replace(".", ",") if lang == "cs" else s
+
+def top(sec, t):
+    key, num, h, intro = sec
+    p = f'<p class="muted">{intro}</p>' if intro else ''
+    return f'<div class="feat-top"><div><p class="label">{num} / {t["n"]}</p><h2 id="h-{key}">{h}</h2>{p}</div></div>'
+
+def section(sec, t, body):
+    return f'''  <section class="feat" id="{sec[0]}" aria-labelledby="h-{sec[0]}">
+    {top(sec, t)}
+    {body}
+  </section>
+'''
+
+def steps(t):
+    o = []
+    for i, (ic, h, p, ok) in enumerate(t["steps"], 1):
+        st = f'<span class="avail">{t["avail"]}</span>' if ok else f'<span class="dev">{t["prep"]}</span>'
+        cls = "card card-accent" if ok else "card"
+        o.append(f'<li class="{cls}"><span class="ico">{svg(ic)}</span><div><p class="num">{i}</p><h3>{h}</h3><p>{p}</p>{st}</div></li>')
+    return f'<ol class="dl-steps">{"".join(o)}</ol>'
+
+def board(b, t, lang):
+    key, name, os_, dev, txt = b
+    im = OBRAZY[key]
+    badge = f'<span class="dev">{t["dev"]}</span>' if dev else ''
+    return f'''<article class="fcard dl-card">
+      <div class="shot ill"><svg viewBox="0 0 240 150" aria-hidden="true">{ILL[key]}</svg></div>
+      <div class="body">{badge}<h3>{name}</h3><p class="os">{os_}</p><p>{txt}</p>
+        <dl class="meta"><dt>{t["size"]}</dt><dd>{size(im["mb"], lang)}</dd>
+          <dt>SHA-256</dt><dd><code class="hash">{im["sha"]}</code></dd></dl>
+        <p class="fname"><code>{im["file"]}</code></p>
+        <a class="btn-primary" href="{REL}{im["file"]}">{svg("down")}{t["dl"]}</a>
+      </div>
+    </article>'''
+
+def code(cmd):
+    return f'<pre class="code"><code>{cmd}</code></pre>'
+
+def page(lang, t):
+    o = t["origin_file"]
+    files = (f'<p class="files">{svg("file")}<a href="{REL}SHA256SUMS.txt">SHA256SUMS.txt</a>'
+             f'<span aria-hidden="true">·</span><a href="{REL}{o}">{o}</a></p>')
+    s1 = (f'<div class="dl-grid">{"".join(board(b, t, lang) for b in t["boards"])}</div>{files}'
+          f'<div class="card note-c"><span class="ico">{svg("info")}</span><div><h3>{t["why_h"]}</h3><p>{t["why"]}</p></div></div>')
+    s2 = (f'<div class="dl-grid"><div class="card col"><h3>{t["lin"]}</h3>{code("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p>{t["lin_note"]}</p></div>'
+          f'<div class="card col"><h3>{t["win"]}</h3>{code(t["win_cmd"].replace("<", "&lt;").replace(">", "&gt;"))}<p>{t["win_note"]}</p></div></div>'
+          f'<p class="after">{t["bad"]}</p>')
+    li = "".join(f"<li>{x}</li>" for x in t["write_steps"])
+    s3 = (f'<div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">{ILL["sdkarta"]}</svg></figure>'
+          f'<div><ol class="dl-list">{li}</ol>'
+          f'<div class="card card-accent tight"><span class="ico">{svg("disk")}</span><div><h3>{t["card_h"]}</h3><p>{t["card_p"]}</p></div></div>'
+          f'<p class="after">{t["first"]}</p></div></div>')
+    apps = "".join(f'<div class="card"><span class="ico">{svg(ic)}</span><div><span class="dev">{t["prep"]}</span><h3>{h}</h3><p>{p}</p></div></div>'
+                   for ic, h, p in t["apps"])
+    s4 = f'<div class="hw-grid cols-2">{apps}</div><p class="after">{t["reg"]}</p>'
+    s5 = "".join(f'<p>{x.format(origin=f"<a href={chr(34)}{REL}{o}{chr(34)}>{o}</a>")}</p>' for x in t["lic"])
+    return head(lang, "download", t["title"], t["desc"]) + header(lang, "download") + f'''<main class="page dl">
+  <section class="section">
+    <p class="label">{t["label"]}</p>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{t["lead"]}</p>
+    {steps(t)}
+  </section>
+{section(t["s1"], t, s1)}{section(t["s2"], t, s2)}{section(t["s3"], t, s3)}{section(t["s4"], t, s4)}{section(t["s5"], t, '<div class="prose">' + s5 + '</div>')}</main>
+''' + foot()
+
+def keep(x):
+    """Názvy desek nelámat (Raspberry Pi 5, Rock Pi 4A)."""
+    if isinstance(x, str): return x.replace("Pi 5", "Pi 5").replace("Pi 4A", "Pi 4A").replace("Pi 4B", "Pi 4B")
+    if isinstance(x, (list, tuple)): return type(x)(keep(i) for i in x)
+    if isinstance(x, dict): return {k: keep(v) for k, v in x.items()}
+    return x
+
+if __name__ == "__main__":
+    S["cs"] = nbsp(S["cs"])
+    S = {k: keep(v) for k, v in S.items()}
+    for lang, t in S.items():
+        write(lang, "download", page(lang, t))
+    print("ok")

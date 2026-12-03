@@ -165,4 +165,14 @@ ILL = {
 <rect class="f" x="96" y="122" width="14" height="12" rx="2"/>
 <circle class="s" cx="124" cy="126" r="3.5"/>
 ''',
+
+# SD karta (stránka Ke stažení, zápis obrazu): karta se seříznutým rohem, kontakty, štítek; vedle obraz .img.xz a šipka.
+"sdkarta": '''
+<path class="f" d="M40 34 H78 L92 48 V118 Q92 124 86 124 H46 Q40 124 40 118 Z" transform="translate(96 0)"/>
+<g transform="translate(96 0)"><path class="g" d="M50 36 V48 M58 36 V48 M66 36 V48 M74 38 V48"/>
+<rect class="a" x="48" y="70" width="36" height="30" rx="3"/>
+<path class="s" d="M54 80 H78 M54 88 H70"/></g>
+<rect class="d" x="22" y="56" width="52" height="40" rx="4"/>
+<path class="g" d="M30 66 H62 M30 74 H54 M30 82 H58"/>
+<path class="s" d="M84 76 H122 M114 68 L122 76 L114 84"/>''',
 }

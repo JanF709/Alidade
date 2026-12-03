@@ -210,3 +210,48 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .ill .g{fill:none;stroke:var(--line-strong);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ill .t{fill:var(--nebula);stroke:none}
 @media (min-width:761px){.track.two{grid-auto-columns:calc((100% - 24px) / 2)}}
+
+/* Stránka Ke stažení (tools/gen_download.py) */
+.dl-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dl-steps .card{margin:0}
+.dl-steps .num{margin:0;font:600 12px/16px var(--font-sans);letter-spacing:.12em;color:var(--star-300)}
+.dl-steps h3{font-size:18px;line-height:26px}
+.dl-steps .card p{font-size:15px;line-height:24px}
+.dl-steps .dev,.dl-steps .avail{margin:10px 0 0}
+.avail{display:inline-block;font-size:12px;line-height:18px;font-weight:600;border-radius:999px;padding:2px 10px}
+.avail{color:var(--nebula);background:var(--nebula-soft);border:1px solid rgba(106,166,255,.45)}
+.dl-grid{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.dl-card .os{margin:0 0 12px;color:var(--star-50);font-weight:600}
+.dl-card .btn-primary{margin-top:20px}
+.dl .btn-primary svg{width:20px;height:20px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;font-size:14px;line-height:22px}
+.meta dt{color:var(--star-300)}
+.meta dd{margin:0;color:var(--star-50);min-width:0}
+.hash,.fname code{font-family:var(--font-mono);font-size:13px;line-height:20px;word-break:break-all;font-variant-ligatures:none}
+.dl-card .fname{margin:8px 0 0;color:var(--star-300)}
+.files{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:20px 0 0;font-size:15px}
+.files svg{width:18px;height:18px;color:var(--star-300)}
+.dl a:not([class]){color:var(--nebula);text-underline-offset:3px}
+.dl a:not([class]):hover{color:var(--star-50)}
+.dl a:not([class]):focus-visible{outline:2px solid var(--nebula);outline-offset:2px;border-radius:2px}
+.note-c{margin-top:24px}
+.note-c .ico{background:var(--nebula-soft);color:var(--nebula)}
+.card.col{display:block;min-width:0}
+.card.col h3{font-size:18px;line-height:26px}
+.card.col p{margin:12px 0 0;font-size:15px;line-height:24px}
+pre.code{margin:12px 0 0;padding:14px 16px;background:var(--space-950);border:1.5px solid var(--line);border-radius:8px;overflow-x:auto;font:400 14px/22px var(--font-mono);color:var(--star-50);white-space:pre;font-variant-ligatures:none}
+pre.code code{font:inherit}
+.after{margin:20px 0 0;color:var(--star-300)}
+.dl-write{margin-top:32px;display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:32px;align-items:start}
+.ill-box{margin:0;aspect-ratio:16/10;border:1.5px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.14),rgba(18,26,46,0) 70%),var(--space-900);display:grid;place-items:center}
+.ill-box svg{width:86%;height:86%}
+.dl-list{margin:0;padding-left:22px;display:grid;gap:8px}
+.dl-list li::marker{color:var(--nebula);font-weight:600}
+.card.tight{margin-top:20px}
+.card.tight h3{font-size:18px;line-height:26px}
+.card.tight p{font-size:15px;line-height:24px}
+.dl .hw-grid .card .dev{margin-bottom:6px}
+.prose{margin-top:24px}
+.prose p{margin:0 0 12px}
+@media (max-width:900px){.dl-steps{grid-template-columns:1fr}}
+@media (max-width:760px){.dl-grid,.dl-write{grid-template-columns:1fr}}

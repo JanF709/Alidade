@@ -9,6 +9,7 @@ PAGES = [
     ("why", "Proč Alidade", "Why Alidade"),
     ("features", "Funkce", "Features"),
     ("hardware", "Hardware", "Hardware"),
+    ("download", "Ke stažení", "Download"),
 ]
 
 def nbsp(x):
