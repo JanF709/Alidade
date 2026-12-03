@@ -1,0 +1,126 @@
+"""Ilustrace zařízení pro karty na stránce Hardware (gen_hardware.py).
+Kreslí se čárou ve stylu webu, barvy jen přes třídy v page.css (.ill …):
+  f = plocha těla, d = tmavá plocha (sklo, displej), a = modrý nádech, s = jen čára,
+  g = vedlejší čára (šedá), t = plná modrá (LED, pixely, text na displeji).
+viewBox 240 × 150, předmět zhruba uprostřed."""
+
+ILL = {
+# Paralaktická montáž (německý typ): trojnožka, hlava, osa RA šikmo k pólu, protizávaží, dalekohled.
+"montaz": '''
+<g transform="translate(-26 2)"><path class="g" d="M118 124 L86 148 M118 124 L150 148 M118 124 V148"/>
+<rect class="f" x="96" y="116" width="44" height="9" rx="2"/>
+<rect class="f" x="103" y="100" width="30" height="17" rx="3"/>
+<g transform="rotate(-40 132 86)">
+  <rect class="f" x="104" y="74" width="56" height="24" rx="5"/>
+  <circle class="a" cx="120" cy="86" r="7"/>
+</g>
+<g transform="rotate(50 158 68)">
+  <rect class="f" x="128" y="57" width="60" height="22" rx="5"/>
+  <circle class="a" cx="172" cy="68" r="6"/>
+</g>
+<g transform="rotate(-40 132 44)">
+  <rect class="a" x="110" y="40" width="44" height="8" rx="2"/>
+  <path class="g" d="M114 36 H150"/>
+</g>
+<path class="s" d="M178 92 L208 128"/>
+<g transform="rotate(50 199 117)"><rect class="a" x="194" y="103" width="11" height="30" rx="3"/></g></g>''',
+
+# Zrcadlovka Canon EOS zepředu: tělo s gripem, hledáčkový hrbol, bajonet, volič, spoušť.
+"canon": '''
+<path class="f" d="M58 58 Q58 50 66 50 H100 L108 34 H140 L148 50 H178 Q186 50 186 58 V114 Q186 122 178 122 H66 Q58 122 58 114 Z"/>
+<path class="s" d="M84 52 V120"/>
+<rect class="g" x="114" y="28" width="20" height="5" rx="1"/>
+<ellipse class="f" cx="73" cy="47" rx="11" ry="4"/>
+<ellipse class="a" cx="95" cy="48" rx="5" ry="2.5"/>
+<circle class="f" cx="126" cy="88" r="27"/>
+<circle class="d" cx="126" cy="88" r="20"/>
+<path class="g" d="M112 84 H140 V94 H112 Z"/>
+<circle class="t" cx="126" cy="64" r="1.8"/>
+<path class="g" d="M162 62 H174 M162 68 H170"/>''',
+
+# Pointační dalekohled s malou pointační kamerou vzadu a kabelem USB.
+"pointace": '''
+<rect class="f" x="40" y="62" width="104" height="24" rx="4"/>
+<rect class="f" x="28" y="57" width="26" height="34" rx="4"/>
+<ellipse class="d" cx="29" cy="74" rx="3" ry="13"/>
+<rect class="a" x="74" y="55" width="8" height="38" rx="2"/>
+<rect class="a" x="112" y="55" width="8" height="38" rx="2"/>
+<rect class="g" x="66" y="93" width="62" height="6" rx="1"/>
+<rect class="f" x="144" y="67" width="12" height="14" rx="2"/>
+<rect class="f" x="156" y="60" width="42" height="28" rx="7"/>
+<path class="s" d="M168 60 V88 M176 60 V88"/>
+<circle class="t" cx="190" cy="67" r="1.8"/>
+<path class="s" d="M198 76 C214 76 212 104 226 110"/>''',
+
+# Motorové ostření: konec tubusu, výtah s knoflíky a krokový motor na držáku.
+"focuser": '''
+<rect class="f" x="18" y="48" width="92" height="52" rx="4"/>
+<path class="g" d="M18 60 H110 M18 88 H110"/>
+<rect class="f" x="110" y="58" width="50" height="32" rx="3"/>
+<rect class="f" x="160" y="64" width="38" height="20" rx="2"/>
+<rect class="d" x="198" y="66" width="10" height="16" rx="2"/>
+<path class="s" d="M135 90 V100"/>
+<circle class="f" cx="135" cy="105" r="7"/>
+<rect class="a" x="119" y="112" width="32" height="30" rx="4"/>
+<path class="s" d="M127 122 H143 M127 130 H139"/>
+<path class="s" d="M151 127 C176 127 182 140 214 140"/>
+<circle class="f" cx="135" cy="46" r="7"/>
+<path class="s" d="M135 53 V58"/>''',
+
+# PoleMaster: kulatá kamera na boku montáže, objektiv, kabel USB.
+"polemaster": '''
+<path class="g" d="M70 30 Q120 10 170 30 V120 Q120 140 70 120 Z"/>
+<circle class="f" cx="124" cy="76" r="34"/>
+<circle class="a" cx="124" cy="76" r="25"/>
+<circle class="d" cx="124" cy="76" r="15"/>
+<circle class="s" cx="124" cy="76" r="8"/>
+<circle class="t" cx="118" cy="70" r="2"/>
+<rect class="f" x="80" y="68" width="14" height="16" rx="3"/>
+<path class="s" d="M80 76 C60 76 56 100 34 106"/>''',
+
+# Gamepad 8BitDo Zero 2: malý zaoblený ovladač, kříž vlevo, čtyři tlačítka vpravo.
+"gamepad": '''
+<path class="g" d="M84 50 Q92 42 104 46 M156 50 Q148 42 136 46"/>
+<rect class="f" x="66" y="48" width="108" height="62" rx="20"/>
+<path class="a" d="M88 72 H96 V64 H104 V72 H112 V80 H104 V88 H96 V80 H88 Z"/>
+<circle class="a" cx="150" cy="66" r="5.5"/>
+<circle class="a" cx="140" cy="76" r="5.5"/>
+<circle class="a" cx="160" cy="76" r="5.5"/>
+<circle class="a" cx="150" cy="86" r="5.5"/>
+<rect class="s" x="110" y="94" width="9" height="4" rx="2"/>
+<rect class="s" x="122" y="94" width="9" height="4" rx="2"/>
+<circle class="t" cx="120" cy="58" r="1.6"/>''',
+
+# Modul OLED SSD1306: deska s otvory, čtyři piny, displej s textem jako na sestavě.
+"oled": '''
+<rect class="f" x="62" y="34" width="116" height="88" rx="5"/>
+<circle class="g" cx="70" cy="42" r="3"/><circle class="g" cx="170" cy="42" r="3"/>
+<circle class="g" cx="70" cy="114" r="3"/><circle class="g" cx="170" cy="114" r="3"/>
+<circle class="s" cx="105" cy="41" r="2.5"/><circle class="s" cx="115" cy="41" r="2.5"/>
+<circle class="s" cx="125" cy="41" r="2.5"/><circle class="s" cx="135" cy="41" r="2.5"/>
+<rect class="d" x="74" y="52" width="92" height="58" rx="2"/>
+<rect class="s" x="80" y="58" width="9" height="9"/><rect class="s" x="92" y="58" width="9" height="9"/>
+<rect class="t" x="104" y="58" width="9" height="9"/><rect class="s" x="116" y="58" width="9" height="9"/>
+<rect class="t" x="80" y="74" width="46" height="4" rx="1"/>
+<rect class="t" x="80" y="84" width="30" height="4" rx="1"/><rect class="t" x="114" y="84" width="4" height="4"/>
+<rect class="s" x="80" y="96" width="70" height="6" rx="1"/><rect class="t" x="80" y="96" width="48" height="6" rx="1"/>''',
+
+# Malý USB WiFi modul (bez antény): kovový konektor USB a černé tělo s LED.
+"wifi": '''
+<rect class="g" x="58" y="64" width="44" height="26" rx="2"/>
+<rect class="s" x="68" y="71" width="8" height="5"/><rect class="s" x="84" y="71" width="8" height="5"/>
+<rect class="f" x="100" y="56" width="78" height="42" rx="8"/>
+<circle class="t" cx="166" cy="66" r="2"/>
+<path class="s" d="M126 72 a14 14 0 0 1 22 0 M131 78 a7 7 0 0 1 12 0"/>
+<circle class="t" cx="137" cy="84" r="1.8"/>''',
+
+# Chlazená astrokamera CMOS: závit vpředu, válcové tělo, žebra chladiče vzadu, kabel.
+"cmos": '''
+<rect class="f" x="40" y="60" width="16" height="34" rx="2"/>
+<path class="g" d="M44 60 V94 M50 60 V94"/>
+<rect class="f" x="56" y="46" width="104" height="62" rx="12"/>
+<circle class="t" cx="72" cy="58" r="1.8"/>
+<path class="s" d="M160 52 H190 M160 60 H194 M160 68 H196 M160 76 H196 M160 84 H196 M160 92 H194 M160 100 H190"/>
+<rect class="a" x="86" y="66" width="44" height="22" rx="3"/>
+<path class="s" d="M100 108 C100 128 120 134 150 136"/>''',
+}

@@ -5,6 +5,7 @@ Když fotka chybí, karta ukáže ikonu. Na fotkách nezveřejňovat lidi ani os
 import os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC
+from hw_illus import ILL   # ilustrace zařízení (mají přednost před fotkou)
 
 IMG = os.path.join(PUBLIC, "img", "hardware")
 CUTOUT = {"rockpi", "rpi5"}
@@ -58,7 +59,6 @@ S = {
  s1=("pc", "01", "Řídicí počítač", "Jednodeskový počítač s Linuxem, uložený v krabičce na montáži.", [
    ("rockpi", "board", "Rock Pi 4A", "Doporučená a ověřená deska. Systém Armbian Xfce běží z modulu eMMC, snímky se ukládají na disk NVMe.\n\nRock Pi 4A nemá vestavěnou WiFi ani Bluetooth, obojí řeší malé USB moduly.", False),
    ("rpi5", "board", "Raspberry Pi 5", "Systém Raspberry Pi OS (64bit). Instalace i programy Alidade už fungují, zapojení v krabičce, displej a napájení teprve ověřujeme.\n\nVestavěná WiFi může být v kovové krabičce stíněná, pak pomůže USB modul.", True),
-   ("sestava", "rig", "Naše sestava", "Deska v boxu s rozvodem napájení a topením proti orosení optiky, připevněná přímo na montáži.", False),
  ]),
  small=[
    ("disk", "Systémový disk a paměť", "Rock Pi 4A: modul eMMC, Raspberry Pi 5: SD karta nebo SSD. Nejméně 32\u00a0GB, raději značková karta. Paměť 4\u00a0GB stačí s rezervou.", False),
@@ -110,7 +110,6 @@ S = {
  s1=("pc", "01", "Control computer", "A single-board computer running Linux, in a case on the mount.", [
    ("rockpi", "board", "Rock Pi 4A", "The recommended and tested board. Armbian Xfce runs from an eMMC module, and frames are saved to an NVMe drive.\n\nRock Pi 4A has no built-in Wi-Fi or Bluetooth; small USB adapters handle both.", False),
    ("rpi5", "board", "Raspberry Pi 5", "Raspberry Pi OS (64-bit). Installation and the Alidade programs already work; mounting in a case, the display and power are still being tested.\n\nBuilt-in Wi-Fi can be shielded by a metal case; a USB adapter then helps.", True),
-   ("sestava", "rig", "Our rig", "The board in a box with power distribution and dew heaters for the optics, mounted right on the mount.", False),
  ]),
  small=[
    ("disk", "System drive and memory", "Rock Pi 4A: eMMC module, Raspberry Pi 5: SD card or SSD. At least 32\u00a0GB, preferably a brand-name card. 4\u00a0GB of memory is plenty.", False),
@@ -165,7 +164,9 @@ def photo(key):
 def fcard(c, t):
     key, ic, h, txt, dev = c
     src = photo(key)
-    if src and key in CUTOUT:   # výřez desky bez pozadí: celý, na tmavé ploše karty, bez zvětšení (malý obrázek)
+    if key in ILL:
+        shot = f'<div class="shot ill"><svg viewBox="0 0 240 150" aria-hidden="true">{ILL[key]}</svg></div>'
+    elif src and key in CUTOUT:   # výřez desky bez pozadí: celý, na tmavé ploše karty, bez zvětšení (malý obrázek)
         shot = f'<div class="shot cutout"><img src="{src}" alt="{h}" loading="lazy"></div>'
     elif src:
         pos = f' style="object-position:{POS[key]}"' if key in POS else ''
@@ -194,7 +195,7 @@ def gallery(sec, t, after=""):
     key, cards = sec[0], sec[4]
     return f'''  <section class="feat gallery" id="{key}" aria-labelledby="h-{key}">
     {top(sec, t, True)}
-    <div class="track" tabindex="0" aria-label="{sec[2]}">
+    <div class="track{' two' if len(cards) == 2 else ''}" tabindex="0" aria-label="{sec[2]}">
       {"".join(fcard(c, t) for c in cards)}
     </div>{after}
   </section>
@@ -258,7 +259,7 @@ def credits(t, cards):
     names = {c[0]: c[2] for c in cards}
     li = []
     for key, author, lic, licurl, src in CREDITS:
-        if not photo(key):
+        if not photo(key) or key in ILL:
             continue
         l = f'<a href="{licurl}" rel="license">{lic}</a>' if licurl else lic
         li.append(f'<li>{names.get(key, key)}: <a href="{src}">{author}, Wikimedia Commons</a>, {l}, {t["cr_crop"]}</li>')

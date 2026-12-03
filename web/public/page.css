@@ -209,3 +209,13 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .credits ul{margin:8px 0 0;padding-left:18px}
 .credits a{color:var(--star-300);text-decoration:underline;text-underline-offset:2px}
 .credits a:hover{color:var(--nebula)}
+/* Hardware: ilustrace zařízení v kartách (tools/hw_illus.py) */
+.fcard .shot.ill{background:radial-gradient(ellipse at 50% 45%,rgba(106,166,255,.14),rgba(18,26,46,0) 70%),var(--space-900)}
+.fcard .shot.ill svg{width:82%;height:86%}
+.ill .f{fill:var(--space-800);stroke:var(--nebula);stroke-width:1.6;stroke-linejoin:round}
+.ill .d{fill:var(--space-950);stroke:var(--nebula);stroke-width:1.6;stroke-linejoin:round}
+.ill .a{fill:var(--nebula-soft);stroke:var(--nebula);stroke-width:1.6;stroke-linejoin:round}
+.ill .s{fill:none;stroke:var(--nebula);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ill .g{fill:none;stroke:var(--line-strong);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ill .t{fill:var(--nebula);stroke:none}
+@media (min-width:761px){.track.two{grid-auto-columns:calc((100% - 24px) / 2)}}
