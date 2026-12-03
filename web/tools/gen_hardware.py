@@ -7,11 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC
 
 IMG = os.path.join(PUBLIC, "img", "hardware")
-CUTOUT = {"rockpi", "rpi5"}   # produktové fotky desek s průhledným pozadím (PNG)
+CUTOUT = {"rockpi", "rpi5", "canon", "cr3"}   # produktové fotky desek s průhledným pozadím (PNG)
 # Fotky z Wikimedia Commons (volné licence). U CC BY / BY-SA je uvedení autora, licence a úpravy povinné.
 CREDITS = [  # (klíč karty, autor, licence, odkaz na licenci nebo None, stránka souboru)
  ("montaz", "Giuseppe Donatiello", "CC0", None, "https://commons.wikimedia.org/wiki/File:2.2_astrograph_on_EQ5.jpg"),
- ("canon", "Lionel Allorge", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Canon_EOS_600D_1.jpg"),
  ("cr3", "Tycho (shansov.net)", "CC0", None, "https://commons.wikimedia.org/wiki/File:Canon_EOS_R.jpg"),
  ("polemaster", "Giuseppe Donatiello", "CC0", None, "https://commons.wikimedia.org/wiki/File:PoleMaster_2_(32161505463).jpg"),
  ("wifi", "RIGHTXD", "CC0", None, "https://commons.wikimedia.org/wiki/File:Wi-Fi_Dongle_By_TP-LINK.jpg"),
@@ -99,7 +98,7 @@ S = {
    ("no", "Internet v terénu", "Plate solving (určení polohy na obloze podle hvězd ve snímku) i vzdálená plocha fungují v místní síti bez internetu. Když nejste v dosahu žádné známé sítě, deska spustí vlastní WiFi síť a tablet se připojí k ní. Stačí ve WiFi profilech zapnout hlídač WiFi.", False),
    ("no", "Monitor a klávesnici", "Jen při instalaci. Potom desku ovládáte přes vzdálenou plochu (VNC).", False),
  ],
- cr_h="Zdroje fotografií", cr_t="Fotografie zařízení pocházejí z Wikimedia Commons a jsou oříznuté.", cr_crop="oříznuto",
+ cr_h="Zdroje fotografií", cr_t="Fotografie zařízení pocházejí z Wikimedia Commons a jsou upravené (ořez, odstranění pozadí).", cr_crop="upraveno",
  ch="Stránka je v přípravě", cp="Seznam zařízení doplňujeme podle toho, co ověříme pod oblohou.", badge="Ve vývoji",
 ),
 "en": dict(
@@ -152,7 +151,7 @@ S = {
    ("no", "Internet in the field", "Plate solving (finding the sky position from the stars in a frame) and the remote desktop work on the local network without internet. When no known network is in range, the board starts its own Wi-Fi network and the tablet connects to it. Just turn on the Wi-Fi watchdog in the Wi-Fi profiles.", False),
    ("no", "A monitor and keyboard", "Only for installation. After that you use the board over remote desktop (VNC).", False),
  ],
- cr_h="Photo credits", cr_t="Device photos come from Wikimedia Commons and have been cropped.", cr_crop="cropped",
+ cr_h="Photo credits", cr_t="Device photos come from Wikimedia Commons and have been modified (cropped, background removed).", cr_crop="modified",
  ch="This page is in preparation", cp="We add devices to the list as we test them under the sky.", badge="In development",
 ),
 }
