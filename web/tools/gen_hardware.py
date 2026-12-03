@@ -8,6 +8,14 @@ from common import head, header, foot, nbsp, write, PUBLIC
 
 IMG = os.path.join(PUBLIC, "img", "hardware")
 CUTOUT = {"rockpi", "rpi5"}   # produktové fotky desek s průhledným pozadím (PNG)
+# Fotky z Wikimedia Commons (volné licence). U CC BY / BY-SA je uvedení autora, licence a úpravy povinné.
+CREDITS = [  # (klíč karty, autor, licence, odkaz na licenci nebo None, stránka souboru)
+ ("montaz", "Giuseppe Donatiello", "CC0", None, "https://commons.wikimedia.org/wiki/File:2.2_astrograph_on_EQ5.jpg"),
+ ("canon", "Lionel Allorge", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Canon_EOS_600D_1.jpg"),
+ ("cr3", "Tycho (shansov.net)", "CC0", None, "https://commons.wikimedia.org/wiki/File:Canon_EOS_R.jpg"),
+ ("polemaster", "Giuseppe Donatiello", "CC0", None, "https://commons.wikimedia.org/wiki/File:PoleMaster_2_(32161505463).jpg"),
+ ("wifi", "RIGHTXD", "CC0", None, "https://commons.wikimedia.org/wiki/File:Wi-Fi_Dongle_By_TP-LINK.jpg"),
+]
 
 I = {  # 24px ikony, tah currentColor
  "board": '<rect x="4" y="5" width="16" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M7 2v3M12 2v3M17 2v3M7 19v3M12 19v3M17 19v3"/>',
@@ -91,6 +99,7 @@ S = {
    ("no", "Internet v terénu", "Plate solving (určení polohy na obloze podle hvězd ve snímku) i vzdálená plocha fungují v místní síti bez internetu. Když nejste v dosahu žádné známé sítě, deska spustí vlastní WiFi síť a tablet se připojí k ní. Stačí ve WiFi profilech zapnout hlídač WiFi.", False),
    ("no", "Monitor a klávesnici", "Jen při instalaci. Potom desku ovládáte přes vzdálenou plochu (VNC).", False),
  ],
+ cr_h="Zdroje fotografií", cr_t="Fotografie zařízení pocházejí z Wikimedia Commons a jsou oříznuté.", cr_crop="oříznuto",
  ch="Stránka je v přípravě", cp="Seznam zařízení doplňujeme podle toho, co ověříme pod oblohou.", badge="Ve vývoji",
 ),
 "en": dict(
@@ -143,6 +152,7 @@ S = {
    ("no", "Internet in the field", "Plate solving (finding the sky position from the stars in a frame) and the remote desktop work on the local network without internet. When no known network is in range, the board starts its own Wi-Fi network and the tablet connects to it. Just turn on the Wi-Fi watchdog in the Wi-Fi profiles.", False),
    ("no", "A monitor and keyboard", "Only for installation. After that you use the board over remote desktop (VNC).", False),
  ],
+ cr_h="Photo credits", cr_t="Device photos come from Wikimedia Commons and have been cropped.", cr_crop="cropped",
  ch="This page is in preparation", cp="We add devices to the list as we test them under the sky.", badge="In development",
 ),
 }
@@ -246,6 +256,20 @@ def diagram(d):
     o.append(box(490, 350, 120, 40, d["nvme"]))
     return f'<svg class="dia" viewBox="0 0 960 410" role="img" aria-label="{d["board1"]}: USB3, USB2, I2C, M.2">{"".join(o)}</svg>'
 
+def credits(t, cards):
+    names = {c[0]: c[2] for c in cards}
+    li = []
+    for key, author, lic, licurl, src in CREDITS:
+        if not photo(key):
+            continue
+        l = f'<a href="{licurl}" rel="license">{lic}</a>' if licurl else lic
+        li.append(f'<li>{names.get(key, key)}: <a href="{src}">{author}, Wikimedia Commons</a>, {l}, {t["cr_crop"]}</li>')
+    if not li:
+        return ""
+    return (f'  <section class="credits" aria-labelledby="h-credits">\n'
+            f'    <h2 id="h-credits">{t["cr_h"]}</h2>\n    <p>{t["cr_t"]}</p>\n'
+            f'    <ul>{"".join(li)}</ul>\n  </section>\n')
+
 def page(lang, t):
     s3, s4 = t["s3"], t["s4"]
     return head(lang, "hardware", t["title"], t["desc"]) + header(lang, "hardware") + f'''<main class="page">
@@ -267,7 +291,7 @@ def page(lang, t):
     {top(s4, t, False)}
     {grid(t["nots"])}
   </section>
-  <section class="closing">
+{credits(t, t["s2"][4])}  <section class="closing">
     <div><h2>{t["ch"]}</h2><p>{t["cp"]}</p></div>
     <span class="badge">{t["badge"]}</span>
   </section>
