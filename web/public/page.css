@@ -232,9 +232,9 @@ dialog.lb::backdrop{background:rgba(5,7,15,.85)}
 .dl-card .fname{margin:8px 0 20px;color:var(--star-300)}
 .files{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:20px 0 0;font-size:15px}
 .files svg{width:18px;height:18px;color:var(--star-300)}
-.dl a:not([class]){color:var(--nebula);text-underline-offset:3px}
-.dl a:not([class]):hover{color:var(--star-50)}
-.dl a:not([class]):focus-visible{outline:2px solid var(--nebula);outline-offset:2px;border-radius:2px}
+.dl a:not([class]),.dv a:not([class]){color:var(--nebula);text-underline-offset:3px}
+.dl a:not([class]):hover,.dv a:not([class]):hover{color:var(--star-50)}
+.dl a:not([class]):focus-visible,.dv a:not([class]):focus-visible{outline:2px solid var(--nebula);outline-offset:2px;border-radius:2px}
 .note-c{margin-top:24px}
 .note-c .ico{background:var(--nebula-soft);color:var(--nebula)}
 .card.col{display:block;min-width:0}
@@ -302,3 +302,10 @@ pre.code code{font:inherit}
 .in-steps .card .ico{width:40px;height:40px}
 @media (max-width:900px){.in-steps .card{flex-direction:row;gap:16px}}
 .dl-grid.in-two{gap:16px}
+/* Stav vývoje (gen_status.py) */
+.dv-upd{display:flex;align-items:center;gap:10px;margin:20px 0 0;font-size:14px;line-height:20px;color:var(--star-300)}
+.dv-upd .ico{display:grid;place-items:center;width:20px;height:20px;color:var(--star-300)}
+.dv-upd .ico svg{width:18px;height:18px}
+.dv .hw-grid .card .avail,.dv .hw-grid .card .dev{margin:0 0 8px}
+.dv .sub-h{margin-bottom:0}
+.dv .nw{white-space:nowrap}
