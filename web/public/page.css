@@ -280,3 +280,25 @@ pre.code code{font:inherit}
 .sub-h{margin-top:32px;font-size:18px!important;line-height:26px!important;color:var(--star-300)!important}
 .dl-grid.cmd{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.chk .bar span,.chk{transition:none}}
+/* Stránka Instalace (gen_install.py) */
+.in .sub-h{margin-bottom:0}
+.in-need{margin-top:16px}
+.in-need .card h3{font-size:18px;line-height:26px}
+.in-steps{grid-template-columns:repeat(5,1fr);margin-top:16px}
+.in-steps h3{font-size:17px;line-height:24px}
+@media (max-width:1100px){.in-steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.in-steps{grid-template-columns:1fr}}
+.in-p{margin:12px 0 12px;color:var(--star-50)}
+.in-p.first{margin-top:0}
+.in-gap{margin-top:16px}
+.in-warn{margin-top:24px}
+.in-list{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--star-300);font-size:15px;line-height:24px}
+.in-list li::marker{color:var(--nebula)}
+.in-two .card h3{margin-bottom:4px}
+.in .hw-grid.cols-2+.hw-grid.cols-2{margin-top:16px}
+.in .dl-write .dev{margin-bottom:12px}
+.in .dl-write .code{margin-top:0}
+.in-steps .card{flex-direction:column;gap:12px;padding:20px}
+.in-steps .card .ico{width:40px;height:40px}
+@media (max-width:900px){.in-steps .card{flex-direction:row;gap:16px}}
+.dl-grid.in-two{gap:16px}

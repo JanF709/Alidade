@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installation – Alidade</title>
+<meta name="description" content="How to install the system on Rock Pi 4A and Raspberry Pi 5: first start, moving to eMMC, internet and Alidade System Setup.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/install/"><link rel="alternate" hreflang="cs" href="/cs/install/"><link rel="alternate" hreflang="x-default" href="/en/install/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a><a href="/en/hardware/">Hardware</a><a href="/en/download/">Download</a><a href="/en/install/" aria-current="page">Installation</a></nav>
+  <nav class="lang" aria-label="Language"><a href="/en/install/" aria-current="page">EN</a><a href="/cs/install/">CZ</a></nav>
+</header>
+<main class="page dl in">
+  <section class="section">
+    <p class="label">Installation</p>
+    <h1>Installation</h1>
+    <p class="lead">From switching on the board to a desktop with the Alidade programs. You set up the system in its own wizard; Alidade System Setup does the rest.</p>
+    <h2 class="sub-h">What you need</h2><div class="hw-grid in-need"><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/></svg></span><div><h3>A card with the system</h3><p>An SD card with the system image from the <a href="/en/download/">Download</a> page written to it.</p></div></div><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg></span><div><h3>Monitor, keyboard and mouse</h3><p>Only for the installation. Afterwards you connect to the board remotely over VNC.</p></div></div><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></svg></span><div><h3>Internet</h3><p>A network cable, or Wi-Fi close to the router. The Rock Pi 4A has no Wi-Fi of its own and needs a USB Wi-Fi adapter.</p></div></div></div><h2 class="sub-h">Order of steps</h2><ol class="dl-steps in-steps"><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><div><p class="num">1</p><h3>First start</h3><p>System wizard: user, password, time zone.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20 5v14"/></svg></span><div><p class="num">2</p><h3>Move to eMMC</h3><p>Rock Pi 4A only.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></svg></span><div><p class="num">3</p><h3>Internet</h3><p>Once on the desktop.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><p class="num">4</p><h3>Alidade System Setup</h3><p>Prepares the system for Alidade.</p><span class="dev">In preparation</span></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><div><p class="num">5</p><h3>Program package</h3><p>The Alidade programs themselves.</p><span class="dev">In preparation</span></div></li></ol>
+  </section>
+  <section class="feat" id="rockpi-start" aria-labelledby="h-rockpi-start">
+    <div class="feat-top"><div><p class="label">01 / 06</p><h2 id="h-rockpi-start">Rock Pi 4A: first start</h2><p class="muted">The Rock Pi image starts from the SD card first.</p></div></div>
+    <div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">
+<rect class="f" x="26" y="20" width="172" height="112" rx="6"/>
+<circle class="g" cx="34" cy="28" r="3"/><circle class="g" cx="150" cy="28" r="3"/>
+<circle class="g" cx="34" cy="124" r="3"/><circle class="g" cx="150" cy="124" r="3"/>
+<rect class="a" x="44" y="24" width="98" height="10" rx="1.5"/>
+<path class="g" d="M49 29 H137" stroke-dasharray="1.5 3.4"/>
+
+<rect class="a" x="74" y="56" width="30" height="30" rx="2"/>
+<rect class="s" x="110" y="58" width="16" height="26" rx="1.5"/>
+<rect class="d" x="44" y="52" width="20" height="38" rx="2"/>
+<rect class="f" x="166" y="36" width="40" height="26" rx="2"/>
+<rect class="f" x="170" y="68" width="36" height="22" rx="2"/><path class="s" d="M176 79 H200"/>
+<rect class="f" x="170" y="96" width="36" height="22" rx="2"/><rect class="a" x="170" y="96" width="36" height="22" rx="2"/><path class="s" d="M176 107 H200"/>
+<rect class="f" x="52" y="120" width="16" height="16" rx="3"/>
+<rect class="f" x="90" y="120" width="26" height="16" rx="2"/>
+<circle class="f" cx="134" cy="128" r="6"/>
+</svg></figure><div><ol class="dl-list"><li>Insert the card into the slot. Leave the eMMC module in the board: the SD card takes priority at start-up, even if there is an old system on the eMMC.</li><li>Connect a monitor (HDMI), a USB keyboard and a mouse.</li><li>Connect power: a USB-C charger with PD, or a 9–20 V supply. An ordinary 5 V charger is not enough; the board is unstable under load.</li></ol></div></div><h3 class="sub-h">First-start wizard</h3><p class="in-p">A text wizard appears on the screen. Confirm each choice with Enter.</p><ol class="dl-list"><li>A password for the system administrator (root).</li><li>Shell: bash.</li><li>User: a name in lower case, without accents or spaces, and a password. Fill in any other details the wizard asks for.</li><li>Time zone: your country and time zone.</li><li>The date will be wrong for now (the date the image was built). When asked “Is the above information OK?”, answer Yes; it only refers to the time zone.</li><li>Skip the network (Wi-Fi) connection. You will connect to the internet on the desktop.</li></ol><div class="card card-warn in-warn"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg></span><div><h3>The wizard uses an English keyboard</h3><p>The wizard assumes the English (US) layout. If your keyboard uses a different layout, some letters, digits and special characters will be in other places. Choose passwords from characters that are the same on both layouts, or type them carefully.</p></div></div><p class="after">After the wizard the desktop starts. The system now runs from the SD card; in the next step you move it to the eMMC.</p>
+  </section>
+  <section class="feat" id="emmc" aria-labelledby="h-emmc">
+    <div class="feat-top"><div><p class="label">02 / 06</p><h2 id="h-emmc">Rock Pi 4A: moving the system to eMMC</h2><p class="muted">The system is copied from the SD card to the eMMC module in the board, including the user, password and time zone. The wizard does not run again.</p></div></div>
+    <div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">
+<path class="f" d="M34 30 H68 L80 42 V106 Q80 112 74 112 H40 Q34 112 34 106 Z"/>
+<path class="g" d="M43 32 V43 M50 32 V43 M57 32 V43 M64 34 V43"/>
+<rect class="a" x="42" y="62" width="30" height="26" rx="3"/>
+<path class="s" d="M92 71 H136 M128 63 L136 71 L128 79"/>
+<rect class="f" x="150" y="38" width="62" height="68" rx="4"/>
+<circle class="g" cx="157" cy="45" r="2.5"/><circle class="g" cx="205" cy="45" r="2.5"/>
+<rect class="a" x="163" y="50" width="36" height="32" rx="2"/>
+<path class="g" d="M170 58 H192 M170 66 H186"/>
+<rect class="d" x="158" y="90" width="46" height="9" rx="1.5"/>
+<path class="g" d="M163 92.5 V96.5 M169 92.5 V96.5 M175 92.5 V96.5 M181 92.5 V96.5 M187 92.5 V96.5 M193 92.5 V96.5 M199 92.5 V96.5"/>
+<text class="t" x="57" y="130" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">SD</text>
+<text class="t" x="181" y="130" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">eMMC</text></svg></figure><div><p class="in-p first">On the desktop, open a terminal and start the Armbian tool:</p><pre class="code"><code>sudo armbian-config</code></pre><ol class="dl-list in-gap"><li>In the menu choose System → Storage → STO001 Install.</li><li>Target: eMMC (mmcblk0).</li><li>File system: ext4.</li><li>Choose Erase and install: the eMMC is wiped before installation.</li><li>If you are asked “Encrypt?”, answer No. An encrypted system asks for a password at every start, so the board would not start in the field without a keyboard.</li><li>When it finishes, shut the board down, wait until it goes dark, disconnect power and remove the SD card. Then switch the board on again.</li></ol></div></div><h3 class="sub-h">Check</h3><p class="in-p">In a terminal, check that the system runs from the eMMC:</p><pre class="code"><code>lsblk</code></pre><p class="after">The partition mounted at / must be on mmcblk0 (eMMC).</p><div class="card card-accent tight"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/></svg></span><div><h3>Keep the SD card</h3><p>Do not wipe it yet. If the system on the eMMC does not start, you can start from the card, because it takes priority at start-up.</p></div></div>
+  </section>
+  <section class="feat" id="rpi5-start" aria-labelledby="h-rpi5-start">
+    <div class="feat-top"><div><p class="label">03 / 06</p><h2 id="h-rpi5-start">Raspberry Pi 5: first start</h2><p class="muted">Raspberry Pi 5 support is being finalised.</p></div></div>
+    <div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">
+<rect class="f" x="26" y="20" width="172" height="112" rx="6"/>
+<circle class="g" cx="34" cy="28" r="3"/><circle class="g" cx="150" cy="28" r="3"/>
+<circle class="g" cx="34" cy="124" r="3"/><circle class="g" cx="150" cy="124" r="3"/>
+<rect class="a" x="44" y="24" width="98" height="10" rx="1.5"/>
+<path class="g" d="M49 29 H137" stroke-dasharray="1.5 3.4"/>
+
+<rect class="a" x="78" y="54" width="34" height="34" rx="3"/>
+<rect class="s" x="118" y="60" width="16" height="22" rx="1.5"/>
+<rect class="s" x="56" y="96" width="14" height="14" rx="1.5"/>
+<rect class="d" x="26" y="50" width="8" height="40" rx="1"/>
+<rect class="f" x="170" y="36" width="36" height="22" rx="2"/><path class="s" d="M176 47 H200"/>
+<rect class="f" x="170" y="64" width="36" height="22" rx="2"/><rect class="a" x="170" y="64" width="36" height="22" rx="2"/><path class="s" d="M176 75 H200"/>
+<rect class="f" x="166" y="92" width="40" height="26" rx="2"/>
+<rect class="f" x="46" y="120" width="16" height="16" rx="3"/>
+<rect class="f" x="74" y="122" width="14" height="12" rx="2"/>
+<rect class="f" x="96" y="122" width="14" height="12" rx="2"/>
+<circle class="s" cx="124" cy="126" r="3.5"/>
+</svg></figure><div><span class="dev">In development</span><ol class="dl-list"><li>Insert the card into the slot and connect the keyboard, mouse and power.</li><li>Plug the monitor into the HDMI port next to the power connector. With the monitor on the other HDMI port, the desktop would not start after installing Alidade.</li><li>Follow the instructions on the screen. If the wizard offers to connect to Wi-Fi, skip it; you will connect to the internet on the desktop.</li><li>The system stays on the card; there is no move as on the Rock Pi.</li></ol></div></div>
+  </section>
+  <section class="feat" id="internet" aria-labelledby="h-internet">
+    <div class="feat-top"><div><p class="label">04 / 06</p><h2 id="h-internet">On the desktop: internet</h2><p class="muted">Connect to the internet only once you are on the desktop, using the network icon.</p></div></div>
+    <div class="dl-grid cmd in-two"><div class="card col"><h3>How to connect</h3><ul class="in-list"><li>Ideally with a network cable.</li><li>Or Wi-Fi close to the router, or a hotspot from a phone placed next to the board.</li><li>The Rock Pi 4A has no Wi-Fi of its own: plug the USB Wi-Fi adapter into USB2, not USB3 (see <a href="/en/hardware/">Hardware</a>).</li></ul></div><div class="card col"><h3>Why not in the wizard</h3><ul class="in-list"><li>The wizard uses an English keyboard, so the network name or password is easily mistyped.</li><li>Connecting in the wizard can make the system installation hang. You then have to write the card again.</li><li>The installation downloads a lot of data, and a weak signal interrupts it.</li></ul></div></div><div class="hw-grid cols-2"><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><h3>Do not update the system by hand</h3><p>Alidade System Setup updates the system as its first step. On the Rock Pi it first locks the kernel and bootloader from the tested image; a manual update would upgrade them to untested versions.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg></span><div><h3>Language and keyboard</h3><p>Set them in the system settings to suit where you are and what you use.</p></div></div></div>
+  </section>
+  <section class="feat" id="setup" aria-labelledby="h-setup">
+    <div class="feat-top"><div><p class="label">05 / 06</p><h2 id="h-setup">Alidade System Setup and program package</h2><p class="muted">Both are in preparation and will be available on the <a href="/en/download/">Download</a> page.</p></div></div>
+    <div class="hw-grid cols-2"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><span class="dev">In preparation</span><h3>Alidade System Setup</h3><p>Prepares a clean system: first updates it, then installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC. During installation it asks a few questions; the recommended choices are marked.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><div><span class="dev">In preparation</span><h3>Alidade program package</h3><p>The Alidade programs themselves. After the restart the Next steps window opens, and you start the package installation from there. After the first package the computer restarts once more on its own.</p></div></div></div><div class="hw-grid cols-2"><div class="card card-accent in-run"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>During installation</h3><ul class="in-list"><li>It takes 30–60 minutes, depending on your internet speed.</li><li>Do not switch off the computer or interrupt the installation.</li><li>At the end the computer restarts on its own and the Next steps window opens.</li></ul></div></div><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="9" rx="1"/><rect x="11" y="11" width="10.5" height="8" rx="1"/><path d="M6 16v3h3"/></svg></span><div><h3>Remote desktop only on the same network</h3><p>You can connect to the board over VNC only when your computer or tablet is on the same network as the board. If the board is on a phone hotspot and your computer is on Wi-Fi at home, the connection will not work.</p></div></div></div>
+  </section>
+  <section class="feat" id="next" aria-labelledby="h-next">
+    <div class="feat-top"><div><p class="label">06 / 06</p><h2 id="h-next">What next</h2></div></div>
+    <div class="hw-grid cols-2"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14M12 17a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 7l-4 4v2M12 10l4-3v2"/><path d="M6.5 13h3v-2h-3zM14.5 9h3V7h-3z"/></svg></span><div><h3>Connecting devices</h3><p>The UDEV wizard assigns the mount, focuser and other USB devices so that the programs recognise them even after you plug them into a different USB port.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Camera profile</h3><p>The camera wizard finds out what your camera can do and saves a profile for the other programs.</p></div></div></div><p class="after">You start both wizards from the Next steps window; you can also run them later. The <a href="/en/features/">Features</a> page shows what the programs can do.</p>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalace – Alidade</title>
+<meta name="description" content="Jak nainstalovat systém na Rock Pi 4A a Raspberry Pi 5: první start, přenos na eMMC, internet a Alidade System Setup.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/install/"><link rel="alternate" hreflang="cs" href="/cs/install/"><link rel="alternate" hreflang="x-default" href="/en/install/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/cs/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Hlavní menu"><a href="/cs/why/">Proč Alidade</a><a href="/cs/features/">Funkce</a><a href="/cs/hardware/">Hardware</a><a href="/cs/download/">Ke stažení</a><a href="/cs/install/" aria-current="page">Instalace</a></nav>
+  <nav class="lang" aria-label="Language"><a href="/en/install/">EN</a><a href="/cs/install/" aria-current="page">CZ</a></nav>
+</header>
+<main class="page dl in">
+  <section class="section">
+    <p class="label">Instalace</p>
+    <h1>Instalace</h1>
+    <p class="lead">Od prvního zapnutí desky po plochu s programy Alidade. Systém nastavíte v jeho průvodci, zbytek za vás udělá Alidade System Setup.</p>
+    <h2 class="sub-h">Co budete potřebovat</h2><div class="hw-grid in-need"><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/></svg></span><div><h3>Kartu se systémem</h3><p>SD kartu se zapsaným obrazem systému ze stránky <a href="/cs/download/">Ke stažení</a>.</p></div></div><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg></span><div><h3>Monitor, klávesnici a myš</h3><p>Jen na instalaci. Potom se k desce připojíte vzdáleně přes VNC.</p></div></div><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></svg></span><div><h3>Internet</h3><p>Síťový kabel, nebo WiFi blízko routeru. Rock Pi 4A vlastní WiFi nemá, potřebuje USB WiFi modul.</p></div></div></div><h2 class="sub-h">Pořadí kroků</h2><ol class="dl-steps in-steps"><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><div><p class="num">1</p><h3>První start</h3><p>Průvodce systému: uživatel, heslo, časové pásmo.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20 5v14"/></svg></span><div><p class="num">2</p><h3>Přenos na eMMC</h3><p>Jen u Rock Pi 4A.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></svg></span><div><p class="num">3</p><h3>Internet</h3><p>Až na ploše.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><p class="num">4</p><h3>Alidade System Setup</h3><p>Připraví systém pro Alidade.</p><span class="dev">Připravujeme</span></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><div><p class="num">5</p><h3>Balík programů</h3><p>Samotné programy Alidade.</p><span class="dev">Připravujeme</span></div></li></ol>
+  </section>
+  <section class="feat" id="rockpi-start" aria-labelledby="h-rockpi-start">
+    <div class="feat-top"><div><p class="label">01 / 06</p><h2 id="h-rockpi-start">Rock Pi 4A: první start</h2><p class="muted">Obraz pro Rock Pi se nejdřív spustí z SD karty.</p></div></div>
+    <div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">
+<rect class="f" x="26" y="20" width="172" height="112" rx="6"/>
+<circle class="g" cx="34" cy="28" r="3"/><circle class="g" cx="150" cy="28" r="3"/>
+<circle class="g" cx="34" cy="124" r="3"/><circle class="g" cx="150" cy="124" r="3"/>
+<rect class="a" x="44" y="24" width="98" height="10" rx="1.5"/>
+<path class="g" d="M49 29 H137" stroke-dasharray="1.5 3.4"/>
+
+<rect class="a" x="74" y="56" width="30" height="30" rx="2"/>
+<rect class="s" x="110" y="58" width="16" height="26" rx="1.5"/>
+<rect class="d" x="44" y="52" width="20" height="38" rx="2"/>
+<rect class="f" x="166" y="36" width="40" height="26" rx="2"/>
+<rect class="f" x="170" y="68" width="36" height="22" rx="2"/><path class="s" d="M176 79 H200"/>
+<rect class="f" x="170" y="96" width="36" height="22" rx="2"/><rect class="a" x="170" y="96" width="36" height="22" rx="2"/><path class="s" d="M176 107 H200"/>
+<rect class="f" x="52" y="120" width="16" height="16" rx="3"/>
+<rect class="f" x="90" y="120" width="26" height="16" rx="2"/>
+<circle class="f" cx="134" cy="128" r="6"/>
+</svg></figure><div><ol class="dl-list"><li>Kartu zasuňte do slotu. Modul eMMC nechte v desce: při startu má SD karta přednost, i když je na eMMC starý systém.</li><li>Připojte monitor (HDMI), USB klávesnici a myš.</li><li>Připojte napájení: USB-C nabíječku s PD, nebo zdroj 9–20 V. Obyčejná 5V nabíječka nestačí, deska pod zátěží není stabilní.</li></ol></div></div><h3 class="sub-h">Průvodce prvním spuštěním</h3><p class="in-p">Na obrazovce se objeví textový průvodce. Volby potvrzujete klávesou Enter.</p><ol class="dl-list"><li>Heslo pro správce systému (root).</li><li>Shell: bash.</li><li>Uživatel: jméno malými písmeny, bez háčků a mezer, a heslo. Vyplňte i další údaje, na které se průvodce zeptá.</li><li>Časové pásmo: vaše země a pásmo, například Czech Republic → Europe/Prague.</li><li>Datum bude zatím špatné (datum vytvoření obrazu). Na otázku „Is the above information OK?“ odpovězte Yes, týká se jen časového pásma.</li><li>Připojení k síti (WiFi) přeskočte. Internet připojíte až na ploše.</li></ol><div class="card card-warn in-warn"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg></span><div><h3>Klávesnice v průvodci je anglická</h3><p>Průvodce počítá s anglickým rozložením (QWERTY): Y a Z jsou prohozené, číslice a speciální znaky jsou jinde. Hesla volte z písmen, která jsou na obou rozloženích stejná (bez y, z a speciálních znaků), nebo je pište pozorně.</p></div></div><p class="after">Po průvodci naběhne plocha. Systém teď běží z SD karty, v dalším kroku ho přenesete na eMMC.</p>
+  </section>
+  <section class="feat" id="emmc" aria-labelledby="h-emmc">
+    <div class="feat-top"><div><p class="label">02 / 06</p><h2 id="h-emmc">Rock Pi 4A: přenos systému na eMMC</h2><p class="muted">Systém se z SD karty zkopíruje na modul eMMC v desce, i s uživatelem, heslem a časovým pásmem. Průvodce se už neopakuje.</p></div></div>
+    <div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">
+<path class="f" d="M34 30 H68 L80 42 V106 Q80 112 74 112 H40 Q34 112 34 106 Z"/>
+<path class="g" d="M43 32 V43 M50 32 V43 M57 32 V43 M64 34 V43"/>
+<rect class="a" x="42" y="62" width="30" height="26" rx="3"/>
+<path class="s" d="M92 71 H136 M128 63 L136 71 L128 79"/>
+<rect class="f" x="150" y="38" width="62" height="68" rx="4"/>
+<circle class="g" cx="157" cy="45" r="2.5"/><circle class="g" cx="205" cy="45" r="2.5"/>
+<rect class="a" x="163" y="50" width="36" height="32" rx="2"/>
+<path class="g" d="M170 58 H192 M170 66 H186"/>
+<rect class="d" x="158" y="90" width="46" height="9" rx="1.5"/>
+<path class="g" d="M163 92.5 V96.5 M169 92.5 V96.5 M175 92.5 V96.5 M181 92.5 V96.5 M187 92.5 V96.5 M193 92.5 V96.5 M199 92.5 V96.5"/>
+<text class="t" x="57" y="130" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">SD</text>
+<text class="t" x="181" y="130" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">eMMC</text></svg></figure><div><p class="in-p first">Na ploše otevřete terminál a spusťte nástroj Armbianu:</p><pre class="code"><code>sudo armbian-config</code></pre><ol class="dl-list in-gap"><li>V menu zvolte System → Storage → STO001 Install.</li><li>Cíl: eMMC (mmcblk0).</li><li>Souborový systém: ext4.</li><li>Zvolte Erase and install: obsah eMMC se před instalací smaže.</li><li>Pokud se objeví otázka „Encrypt?“, odpovězte No. Šifrovaný systém chce heslo při každém startu, takže by deska v terénu bez klávesnice nenaběhla.</li><li>Po dokončení desku vypněte, počkejte, až zhasne, odpojte napájení a vyndejte SD kartu. Pak desku znovu zapněte.</li></ol></div></div><h3 class="sub-h">Kontrola</h3><p class="in-p">V terminálu ověřte, že systém běží z eMMC:</p><pre class="code"><code>lsblk</code></pre><p class="after">Oddíl s přípojným bodem / musí být na mmcblk0 (eMMC).</p><div class="card card-accent tight"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/></svg></span><div><h3>SD kartu si schovejte</h3><p>Zatím ji nemažte. Kdyby systém na eMMC nenaběhl, nastartujete z ní, protože má při startu přednost.</p></div></div>
+  </section>
+  <section class="feat" id="rpi5-start" aria-labelledby="h-rpi5-start">
+    <div class="feat-top"><div><p class="label">03 / 06</p><h2 id="h-rpi5-start">Raspberry Pi 5: první start</h2><p class="muted">Podporu Raspberry Pi 5 dokončujeme.</p></div></div>
+    <div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">
+<rect class="f" x="26" y="20" width="172" height="112" rx="6"/>
+<circle class="g" cx="34" cy="28" r="3"/><circle class="g" cx="150" cy="28" r="3"/>
+<circle class="g" cx="34" cy="124" r="3"/><circle class="g" cx="150" cy="124" r="3"/>
+<rect class="a" x="44" y="24" width="98" height="10" rx="1.5"/>
+<path class="g" d="M49 29 H137" stroke-dasharray="1.5 3.4"/>
+
+<rect class="a" x="78" y="54" width="34" height="34" rx="3"/>
+<rect class="s" x="118" y="60" width="16" height="22" rx="1.5"/>
+<rect class="s" x="56" y="96" width="14" height="14" rx="1.5"/>
+<rect class="d" x="26" y="50" width="8" height="40" rx="1"/>
+<rect class="f" x="170" y="36" width="36" height="22" rx="2"/><path class="s" d="M176 47 H200"/>
+<rect class="f" x="170" y="64" width="36" height="22" rx="2"/><rect class="a" x="170" y="64" width="36" height="22" rx="2"/><path class="s" d="M176 75 H200"/>
+<rect class="f" x="166" y="92" width="40" height="26" rx="2"/>
+<rect class="f" x="46" y="120" width="16" height="16" rx="3"/>
+<rect class="f" x="74" y="122" width="14" height="12" rx="2"/>
+<rect class="f" x="96" y="122" width="14" height="12" rx="2"/>
+<circle class="s" cx="124" cy="126" r="3.5"/>
+</svg></figure><div><span class="dev">Ve vývoji</span><ol class="dl-list"><li>Kartu zasuňte do slotu, připojte klávesnici, myš a napájení.</li><li>Monitor zapojte do HDMI vedle napájecího konektoru. S monitorem ve druhém HDMI by po instalaci Alidade plocha nenaběhla.</li><li>Řiďte se pokyny na obrazovce. Pokud průvodce nabídne připojení k WiFi, přeskočte ho, internet připojíte až na ploše.</li><li>Systém zůstává na kartě, přenos jako u Rock Pi se nedělá.</li></ol></div></div>
+  </section>
+  <section class="feat" id="internet" aria-labelledby="h-internet">
+    <div class="feat-top"><div><p class="label">04 / 06</p><h2 id="h-internet">Na ploše: internet</h2><p class="muted">Internet připojte až na ploše, přes ikonu sítě.</p></div></div>
+    <div class="dl-grid cmd in-two"><div class="card col"><h3>Jak připojit</h3><ul class="in-list"><li>Nejlépe síťovým kabelem.</li><li>Nebo WiFi blízko routeru, případně hotspot z mobilu položeného vedle desky.</li><li>Rock Pi 4A nemá vlastní WiFi: USB WiFi modul zapojte do USB2, ne do USB3 (viz <a href="/cs/hardware/">Hardware</a>).</li></ul></div><div class="card col"><h3>Proč ne v průvodci</h3><ul class="in-list"><li>V průvodci je anglická klávesnice, název nebo heslo sítě se snadno zadá špatně.</li><li>Připojení v průvodci může instalaci systému zaseknout. Kartu pak musíte zapsat znovu.</li><li>Při instalaci se stahuje hodně dat a slabý signál ji přeruší.</li></ul></div></div><div class="hw-grid cols-2"><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><h3>Systém ručně neaktualizujte</h3><p>Aktualizaci systému provede Alidade System Setup jako první krok. Na Rock Pi předtím zamkne jádro a zavaděč z ověřeného obrazu, ruční aktualizace by je povýšila na neověřené verze.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg></span><div><h3>Jazyk a klávesnice</h3><p>Nastavte si v nastavení systému podle toho, kde jste a co používáte.</p></div></div></div>
+  </section>
+  <section class="feat" id="setup" aria-labelledby="h-setup">
+    <div class="feat-top"><div><p class="label">05 / 06</p><h2 id="h-setup">Alidade System Setup a balík programů</h2><p class="muted">Obojí připravujeme. Až bude hotové, najdete to na stránce <a href="/cs/download/">Ke stažení</a>.</p></div></div>
+    <div class="hw-grid cols-2"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><span class="dev">Připravujeme</span><h3>Alidade System Setup</h3><p>Připraví čistý systém: nejdřív ho aktualizuje, pak doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC. Během instalace se zeptá na pár voleb, doporučené jsou označené.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><div><span class="dev">Připravujeme</span><h3>Balík programů Alidade</h3><p>Samotné programy Alidade. Po restartu se otevře okno Další kroky, odkud instalaci balíku spustíte. Po prvním balíku se počítač restartuje ještě jednou sám.</p></div></div></div><div class="hw-grid cols-2"><div class="card card-accent in-run"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Průběh instalace</h3><ul class="in-list"><li>Trvá 30–60 minut, podle rychlosti internetu.</li><li>Počítač během instalace nevypínejte a instalaci nepřerušujte.</li><li>Na konci se počítač sám restartuje a otevře se okno Další kroky.</li></ul></div></div><div class="card card-accent"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="9" rx="1"/><rect x="11" y="11" width="10.5" height="8" rx="1"/><path d="M6 16v3h3"/></svg></span><div><h3>Vzdálená plocha jen ve stejné síti</h3><p>Přes VNC se k desce připojíte, jen když je počítač nebo tablet ve stejné síti jako deska. Když je deska na hotspotu telefonu a počítač doma na WiFi, spojení nevznikne.</p></div></div></div>
+  </section>
+  <section class="feat" id="next" aria-labelledby="h-next">
+    <div class="feat-top"><div><p class="label">06 / 06</p><h2 id="h-next">Co dál</h2></div></div>
+    <div class="hw-grid cols-2"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14M12 17a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 7l-4 4v2M12 10l4-3v2"/><path d="M6.5 13h3v-2h-3zM14.5 9h3V7h-3z"/></svg></span><div><h3>Připojení zařízení</h3><p>UDEV průvodce přiřadí montáž, ostření a další USB zařízení, aby je programy poznaly i po přepojení do jiného USB.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Profil fotoaparátu</h3><p>Průvodce fotoaparátem zjistí, co umí váš fotoaparát, a uloží profil pro další programy.</p></div></div></div><p class="after">Oba průvodce spustíte z okna Další kroky, jdou spustit i později. Co programy umí, ukazuje stránka <a href="/cs/features/">Funkce</a>.</p>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

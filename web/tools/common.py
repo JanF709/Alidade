@@ -10,6 +10,7 @@ PAGES = [
     ("features", "Funkce", "Features"),
     ("hardware", "Hardware", "Hardware"),
     ("download", "Ke stažení", "Download"),
+    ("install", "Instalace", "Installation"),
 ]
 
 def nbsp(x):

@@ -44,7 +44,7 @@ S = {
      "Pro každou podporovanou desku nabízíme jeden obraz, který jsme vyzkoušeli s Alidade System Setupem. Obrazy jsou beze změny, tak jak je vydali jejich autoři."),
  boards=[
   ("rockpi", "Rock Pi 4A", "Armbian (Xfce), Ubuntu 26.04", False,
-   "Obraz je sestavený pro Rock Pi 4B, na Rock Pi 4A funguje stejně. Systém se nahraje na SD kartu a pak přenese na eMMC, postup popíšeme na stránce Instalace."),
+   "Obraz je sestavený pro Rock Pi 4B, na Rock Pi 4A funguje stejně. Systém se nahraje na SD kartu a pak přenese na eMMC, postup najdete na stránce {inst}."),
   ("rpi5", "Raspberry Pi 5", "Raspberry Pi OS (64 bit), Debian 13 Trixie", True,
    "Podporu Raspberry Pi 5 dokončujeme."),
  ],
@@ -67,7 +67,7 @@ S = {
               "Vyberte stažený soubor .img.xz, není potřeba ho rozbalovat.",
               "Zvolte kartu a zapište."],
  card_h="Karta", card_p="Značková (SanDisk, Samsung), aspoň 32 GB.",
- first="Co dělat při prvním spuštění, je popsáno na stránce Instalace.",
+ first="Co dělat při prvním spuštění, najdete na stránce {inst}.",
  s4=("alidade", "04", "Alidade: System Setup a balík programů", "Obojí připravujeme. Až bude hotové, najdete to tady."),
  apps=[("gear", "Alidade System Setup",
         "Připraví čistý systém: doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC."),
@@ -92,7 +92,7 @@ S = {
      "For each supported board we offer one image that we have tested with Alidade System Setup. The images are unmodified, exactly as their authors released them."),
  boards=[
   ("rockpi", "Rock Pi 4A", "Armbian (Xfce), Ubuntu 26.04", False,
-   "The image is built for the Rock Pi 4B and works the same on the Rock Pi 4A. The system goes onto an SD card first and is then moved to the eMMC; the Installation page will describe how."),
+   "The image is built for the Rock Pi 4B and works the same on the Rock Pi 4A. The system goes onto an SD card first and is then moved to the eMMC; the {inst} page describes how."),
   ("rpi5", "Raspberry Pi 5", "Raspberry Pi OS (64-bit), Debian 13 Trixie", True,
    "Raspberry Pi 5 support is being finalised."),
  ],
@@ -115,7 +115,7 @@ S = {
               "Select the downloaded .img.xz file; there is no need to unpack it.",
               "Choose the card and write."],
  card_h="Card", card_p="Brand-name (SanDisk, Samsung), at least 32 GB.",
- first="What to do at first start is described on the Installation page.",
+ first="What to do at first start is described on the {inst} page.",
  s4=("alidade", "04", "Alidade: System Setup and program package", "Both are in preparation and will be available here."),
  apps=[("gear", "Alidade System Setup",
         "Prepares a clean system: installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC."),
@@ -229,5 +229,6 @@ if __name__ == "__main__":
     for k in ("win_note",):   # „SHA-256“ v textu nelámat za pomlčkou
         for t in S.values(): t[k] = t[k].replace("SHA-256", '<span class="nw">SHA-256</span>')
     for lang, t in S.items():
-        write(lang, "download", page(lang, t))
+        inst = f'<a href="/{lang}/install/">{"Instalace" if lang == "cs" else "Installation"}</a>'
+        write(lang, "download", page(lang, t).replace("{inst}", inst))
     print("ok")

@@ -167,6 +167,21 @@ ILL = {
 ''',
 
 # SD karta (stránka Ke stažení, zápis obrazu): karta se seříznutým rohem, kontakty, štítek; vedle obraz .img.xz a šipka.
+# Přenos systému ze SD karty na modul eMMC (stránka Instalace): SD karta, šipka, modul eMMC s čipem a konektorem.
+"emmc": '''
+<path class="f" d="M34 30 H68 L80 42 V106 Q80 112 74 112 H40 Q34 112 34 106 Z"/>
+<path class="g" d="M43 32 V43 M50 32 V43 M57 32 V43 M64 34 V43"/>
+<rect class="a" x="42" y="62" width="30" height="26" rx="3"/>
+<path class="s" d="M92 71 H136 M128 63 L136 71 L128 79"/>
+<rect class="f" x="150" y="38" width="62" height="68" rx="4"/>
+<circle class="g" cx="157" cy="45" r="2.5"/><circle class="g" cx="205" cy="45" r="2.5"/>
+<rect class="a" x="163" y="50" width="36" height="32" rx="2"/>
+<path class="g" d="M170 58 H192 M170 66 H186"/>
+<rect class="d" x="158" y="90" width="46" height="9" rx="1.5"/>
+<path class="g" d="M163 92.5 V96.5 M169 92.5 V96.5 M175 92.5 V96.5 M181 92.5 V96.5 M187 92.5 V96.5 M193 92.5 V96.5 M199 92.5 V96.5"/>
+<text class="t" x="57" y="130" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">SD</text>
+<text class="t" x="181" y="130" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">eMMC</text>''',
+
 "sdkarta": '''
 <path class="f" d="M40 34 H78 L92 48 V118 Q92 124 86 124 H46 Q40 124 40 118 Z" transform="translate(96 0)"/>
 <g transform="translate(96 0)"><path class="g" d="M50 36 V48 M58 36 V48 M66 36 V48 M74 38 V48"/>
