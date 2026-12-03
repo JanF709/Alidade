@@ -4,12 +4,11 @@ Obrazy systému jsou v GitHub Releases (tag OS_Armbian). Názvy souborů, veliko
 se berou jen odtud (OBRAZY níže) — při novém obrazu upravit OBRAZY i SHA256SUMS.txt a oba
 soubory o původu v Release (PUVOD-A-LICENCE.txt, ORIGIN-AND-LICENSE.txt).
 Ilustrace desek a SD karty jsou z hw_illus.py."""
-import os, sys
+import os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 from hw_illus import ILL
 
-ONLINE = '<a href="https://hiplot.cn/app/online-encode-decode/sha256_checksum.html" rel="noopener" target="_blank">SHA256 checksum (hiplot.cn)</a>'
 REL = "https://github.com/JanF709/Alidade/releases/download/OS_Armbian/"
 
 # Ověřené obrazy (z Release OS_Armbian, 3. 12. 2026)
@@ -53,11 +52,15 @@ S = {
  why_h="Proč ne z Armbian Imageru nebo z webu Armbianu",
  why="Armbian starší obrazy ze serveru maže a u nových obrazů pro Rock Pi nemůžeme zaručit funkčnost. Proto stahujte jen obraz odsud.",
  s2=("verify", "02", "Ověření staženého souboru",
-     "Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny. Do stejné složky stáhněte i soubor SHA256SUMS.txt."),
- lin="Linux", lin_note="U obrazu se má objevit OK.",
+     "Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny."),
+ chk_h="Ověřte stažený obraz",
+ chk_p="Přetáhněte sem stažený soubor .img.xz, nebo ho vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
+ chk_btn="Vybrat soubor", chk_run="Počítám otisk…", chk_ok="Soubor je v pořádku:", chk_bad="Otisk nesedí s žádným z našich obrazů. Stáhněte soubor znovu.",
+ chk_err="Soubor se nepodařilo přečíst.", chk_old="Váš prohlížeč ověření nepodporuje, použijte příkaz níže.",
+ cmd_h="Nebo příkazem",
+ lin="Linux", lin_note="Do stejné složky stáhněte i soubor SHA256SUMS.txt. U obrazu se má objevit OK.",
  win="Windows (PowerShell)", win_cmd=r"Get-FileHash .\<soubor>.img.xz -Algorithm SHA256",
  win_note="Výsledek porovnejte s otiskem SHA-256 u obrazu výše.",
- online="Pokud nechcete používat příkazy, stažený soubor můžete ověřit i online: přetáhněte ho do pole na stránce {link} a výsledek porovnejte s otiskem SHA-256 u obrazu.",
  bad="Když otisk nesedí, stáhněte soubor znovu.",
  s3=("write", "03", "Zápis na kartu", "Obraz zapište programem Raspberry Pi Imager."),
  write_steps=["Choose OS → Use custom.",
@@ -97,11 +100,15 @@ S = {
  why_h="Why not Armbian Imager or the Armbian website",
  why="Armbian removes older images from its servers, and we cannot guarantee that newer Rock Pi images will work. Please download the image only from here.",
  s2=("verify", "02", "Verify the download",
-     "Before writing, check that the file downloaded completely and unchanged. Put the SHA256SUMS.txt file in the same folder."),
- lin="Linux", lin_note="The image should show OK.",
+     "Before writing, check that the file downloaded completely and unchanged."),
+ chk_h="Verify the downloaded image",
+ chk_p="Drag the downloaded .img.xz file here, or select it. The checksum is calculated right in your browser; the file is not sent anywhere.",
+ chk_btn="Select file", chk_run="Calculating checksum…", chk_ok="The file is OK:", chk_bad="The checksum does not match any of our images. Please download the file again.",
+ chk_err="The file could not be read.", chk_old="Your browser does not support this check; please use a command below.",
+ cmd_h="Or with a command",
+ lin="Linux", lin_note="Put the SHA256SUMS.txt file in the same folder. The image should show OK.",
  win="Windows (PowerShell)", win_cmd=r"Get-FileHash .\<file>.img.xz -Algorithm SHA256",
  win_note="Compare the result with the SHA-256 checksum of the image above.",
- online="If you prefer not to use commands, you can also check the downloaded file online: drag it into the box on the {link} page and compare the result with the image's SHA-256 checksum.",
  bad="If the checksum does not match, download the file again.",
  s3=("write", "03", "Write to a card", "Write the image with Raspberry Pi Imager."),
  write_steps=["Choose OS → Use custom.",
@@ -160,6 +167,24 @@ def board(b, t, lang):
       </div>
     </article>'''
 
+def checker(t, lang):
+    """Ověření obrazu v prohlížeči (public/download.js + sha256-worker.js); známé otisky z OBRAZY."""
+    names = {"rockpi": "Rock Pi 4A", "rpi5": "Raspberry Pi 5"}
+    known = json.dumps({v["sha"]: names[k] for k, v in OBRAZY.items()})
+    msg = json.dumps({k: t[k] for k in ("chk_run", "chk_ok", "chk_bad", "chk_err", "chk_old")}, ensure_ascii=False)
+    return f'''<div class="card card-accent chk" id="chk" data-known='{html.escape(known)}' data-msg='{html.escape(msg)}'>
+      <span class="ico">{svg("check")}</span>
+      <div class="chk-body">
+        <h3>{t["chk_h"]}</h3><p>{t["chk_p"]}</p>
+        <label class="drop"><input type="file" accept=".xz,.img" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
+        <div class="chk-out" aria-live="polite" hidden>
+          <div class="bar"><span></span></div>
+          <p class="chk-msg"></p>
+          <p class="chk-hash"><code></code></p>
+        </div>
+      </div>
+    </div>'''
+
 def code(cmd):
     return f'<pre class="code"><code>{cmd}</code></pre>'
 
@@ -169,9 +194,9 @@ def page(lang, t):
              f'<span aria-hidden="true">·</span><a href="{REL}{o}">{o}</a></p>')
     s1 = (f'<div class="dl-grid">{"".join(board(b, t, lang) for b in t["boards"])}</div>{files}'
           f'<div class="card note-c"><span class="ico">{svg("info")}</span><div><h3>{t["why_h"]}</h3><p>{t["why"]}</p></div></div>')
-    s2 = (f'<div class="dl-grid"><div class="card col"><h3>{t["lin"]}</h3>{code("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p>{t["lin_note"]}</p></div>'
+    s2 = (checker(t, lang) + f'<h3 class="sub-h">{t["cmd_h"]}</h3><div class="dl-grid cmd"><div class="card col"><h3>{t["lin"]}</h3>{code("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p>{t["lin_note"]}</p></div>'
           f'<div class="card col"><h3>{t["win"]}</h3>{code(t["win_cmd"].replace("<", "&lt;").replace(">", "&gt;"))}<p>{t["win_note"]}</p></div></div>'
-          f'<p class="after">{t["online"].format(link=ONLINE)}</p><p class="after">{t["bad"]}</p>')
+          f'<p class="after">{t["bad"]}</p>')
     li = "".join(f"<li>{x}</li>" for x in t["write_steps"])
     s3 = (f'<div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">{ILL["sdkarta"]}</svg></figure>'
           f'<div><ol class="dl-list">{li}</ol>'
@@ -189,7 +214,7 @@ def page(lang, t):
     {steps(t)}
   </section>
 {section(t["s1"], t, s1)}{section(t["s2"], t, s2)}{section(t["s3"], t, s3)}{section(t["s4"], t, s4)}{section(t["s5"], t, '<div class="prose">' + s5 + '</div>')}</main>
-''' + foot()
+''' + foot('<script src="/download.js"></script>\n')
 
 def keep(x):
     """Názvy desek nelámat (Raspberry Pi 5, Rock Pi 4A)."""
@@ -201,7 +226,7 @@ def keep(x):
 if __name__ == "__main__":
     S["cs"] = nbsp(S["cs"])
     S = {k: keep(v) for k, v in S.items()}
-    for k in ("win_note", "online"):   # „SHA-256“ v textu nelámat za pomlčkou
+    for k in ("win_note",):   # „SHA-256“ v textu nelámat za pomlčkou
         for t in S.values(): t[k] = t[k].replace("SHA-256", '<span class="nw">SHA-256</span>')
     for lang, t in S.items():
         write(lang, "download", page(lang, t))

@@ -82,8 +82,19 @@
     </article></div><p class="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><a href="https://github.com/JanF709/Alidade/releases/download/OS_Armbian/SHA256SUMS.txt">SHA256SUMS.txt</a><span aria-hidden="true">·</span><a href="https://github.com/JanF709/Alidade/releases/download/OS_Armbian/PUVOD-A-LICENCE.txt">PUVOD-A-LICENCE.txt</a></p><div class="card note-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div><h3>Proč ne z Armbian Imageru nebo z webu Armbianu</h3><p>Armbian starší obrazy ze serveru maže a u nových obrazů pro Rock Pi nemůžeme zaručit funkčnost. Proto stahujte jen obraz odsud.</p></div></div>
   </section>
   <section class="feat" id="verify" aria-labelledby="h-verify">
-    <div class="feat-top"><div><p class="label">02 / 05</p><h2 id="h-verify">Ověření staženého souboru</h2><p class="muted">Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny. Do stejné složky stáhněte i soubor SHA256SUMS.txt.</p></div></div>
-    <div class="dl-grid"><div class="card col"><h3>Linux</h3><pre class="code"><code>sha256sum -c --ignore-missing SHA256SUMS.txt</code></pre><p>U obrazu se má objevit OK.</p></div><div class="card col"><h3>Windows (PowerShell)</h3><pre class="code"><code>Get-FileHash .\&lt;soubor&gt;.img.xz -Algorithm SHA256</code></pre><p>Výsledek porovnejte s otiskem <span class="nw">SHA-256</span> u obrazu výše.</p></div></div><p class="after">Pokud nechcete používat příkazy, stažený soubor můžete ověřit i online: přetáhněte ho do pole na stránce <a href="https://hiplot.cn/app/online-encode-decode/sha256_checksum.html" rel="noopener" target="_blank">SHA256 checksum (hiplot.cn)</a> a výsledek porovnejte s otiskem <span class="nw">SHA-256</span> u obrazu.</p><p class="after">Když otisk nesedí, stáhněte soubor znovu.</p>
+    <div class="feat-top"><div><p class="label">02 / 05</p><h2 id="h-verify">Ověření staženého souboru</h2><p class="muted">Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny.</p></div></div>
+    <div class="card card-accent chk" id="chk" data-known='{&quot;3661551b499b2010d7d83885f2caf923e9b33c7e6a0b92ba348addbf696e8bd2&quot;: &quot;Rock Pi 4A&quot;, &quot;976766570bee2aaf3047dd78649cfe82abb8fe9687b7f15030cd533ba4e9f7a9&quot;: &quot;Raspberry Pi 5&quot;}' data-msg='{&quot;chk_run&quot;: &quot;Počítám otisk…&quot;, &quot;chk_ok&quot;: &quot;Soubor je v pořádku:&quot;, &quot;chk_bad&quot;: &quot;Otisk nesedí s žádným z našich obrazů. Stáhněte soubor znovu.&quot;, &quot;chk_err&quot;: &quot;Soubor se nepodařilo přečíst.&quot;, &quot;chk_old&quot;: &quot;Váš prohlížeč ověření nepodporuje, použijte příkaz níže.&quot;}'>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="chk-body">
+        <h3>Ověřte stažený obraz</h3><p>Přetáhněte sem stažený soubor .img.xz, nebo ho vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.</p>
+        <label class="drop"><input type="file" accept=".xz,.img" id="chk-file"><span class="btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>Vybrat soubor</span></label>
+        <div class="chk-out" aria-live="polite" hidden>
+          <div class="bar"><span></span></div>
+          <p class="chk-msg"></p>
+          <p class="chk-hash"><code></code></p>
+        </div>
+      </div>
+    </div><h3 class="sub-h">Nebo příkazem</h3><div class="dl-grid cmd"><div class="card col"><h3>Linux</h3><pre class="code"><code>sha256sum -c --ignore-missing SHA256SUMS.txt</code></pre><p>Do stejné složky stáhněte i soubor SHA256SUMS.txt. U obrazu se má objevit OK.</p></div><div class="card col"><h3>Windows (PowerShell)</h3><pre class="code"><code>Get-FileHash .\&lt;soubor&gt;.img.xz -Algorithm SHA256</code></pre><p>Výsledek porovnejte s otiskem <span class="nw">SHA-256</span> u obrazu výše.</p></div></div><p class="after">Když otisk nesedí, stáhněte soubor znovu.</p>
   </section>
   <section class="feat" id="write" aria-labelledby="h-write">
     <div class="feat-top"><div><p class="label">03 / 05</p><h2 id="h-write">Zápis na kartu</h2><p class="muted">Obraz zapište programem Raspberry Pi Imager.</p></div></div>
@@ -107,5 +118,6 @@
 </main>
 <script src="/stars.js"></script>
 <script src="/menu.js"></script>
+<script src="/download.js"></script>
 </body>
 </html>

@@ -255,3 +255,27 @@ pre.code code{font:inherit}
 .prose p{margin:0 0 12px}
 @media (max-width:900px){.dl-steps{grid-template-columns:1fr}}
 @media (max-width:760px){.dl-grid,.dl-write{grid-template-columns:1fr}}
+/* Ke stažení: ověření obrazu v prohlížeči (public/download.js) */
+.chk{margin-top:32px;transition:border-color .2s}
+.chk-body{flex:1;min-width:0}
+.chk.drag{border-color:var(--nebula);border-style:dashed}
+.chk .drop{display:inline-block;margin-top:16px;position:relative}
+.chk .drop input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.chk .drop .btn-ghost{margin-top:0}
+.chk .drop .btn-ghost svg{width:18px;height:18px}
+.chk .drop input:focus-visible+.btn-ghost{outline:2px solid var(--nebula);outline-offset:2px}
+.chk .drop input:hover+.btn-ghost{border-color:var(--nebula);background:var(--nebula-soft)}
+.chk-out{margin-top:16px}
+.chk-out[hidden]{display:none}
+.chk .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;max-width:420px}
+.chk .bar span{display:block;height:100%;width:0;background:var(--nebula);transition:width .15s linear}
+.chk .chk-msg{margin:10px 0 0;color:var(--star-50);font-weight:600}
+.chk .chk-hash{margin:4px 0 0}
+.chk .chk-hash code{font:400 13px/20px var(--font-mono);color:var(--star-300);word-break:break-all;font-variant-ligatures:none}
+.chk.is-ok .bar span{background:var(--nebula)}
+.chk.is-bad{border-color:rgba(224,135,111,.7)}
+.chk.is-bad .bar span{background:var(--dusk)}
+.chk.is-bad .chk-msg{color:var(--dusk)}
+.sub-h{margin-top:32px;font-size:18px!important;line-height:26px!important;color:var(--star-300)!important}
+.dl-grid.cmd{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.chk .bar span,.chk{transition:none}}

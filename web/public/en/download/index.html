@@ -82,8 +82,19 @@
     </article></div><p class="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><a href="https://github.com/JanF709/Alidade/releases/download/OS_Armbian/SHA256SUMS.txt">SHA256SUMS.txt</a><span aria-hidden="true">·</span><a href="https://github.com/JanF709/Alidade/releases/download/OS_Armbian/ORIGIN-AND-LICENSE.txt">ORIGIN-AND-LICENSE.txt</a></p><div class="card note-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div><h3>Why not Armbian Imager or the Armbian website</h3><p>Armbian removes older images from its servers, and we cannot guarantee that newer Rock Pi images will work. Please download the image only from here.</p></div></div>
   </section>
   <section class="feat" id="verify" aria-labelledby="h-verify">
-    <div class="feat-top"><div><p class="label">02 / 05</p><h2 id="h-verify">Verify the download</h2><p class="muted">Before writing, check that the file downloaded completely and unchanged. Put the SHA256SUMS.txt file in the same folder.</p></div></div>
-    <div class="dl-grid"><div class="card col"><h3>Linux</h3><pre class="code"><code>sha256sum -c --ignore-missing SHA256SUMS.txt</code></pre><p>The image should show OK.</p></div><div class="card col"><h3>Windows (PowerShell)</h3><pre class="code"><code>Get-FileHash .\&lt;file&gt;.img.xz -Algorithm SHA256</code></pre><p>Compare the result with the <span class="nw">SHA-256</span> checksum of the image above.</p></div></div><p class="after">If you prefer not to use commands, you can also check the downloaded file online: drag it into the box on the <a href="https://hiplot.cn/app/online-encode-decode/sha256_checksum.html" rel="noopener" target="_blank">SHA256 checksum (hiplot.cn)</a> page and compare the result with the image's <span class="nw">SHA-256</span> checksum.</p><p class="after">If the checksum does not match, download the file again.</p>
+    <div class="feat-top"><div><p class="label">02 / 05</p><h2 id="h-verify">Verify the download</h2><p class="muted">Before writing, check that the file downloaded completely and unchanged.</p></div></div>
+    <div class="card card-accent chk" id="chk" data-known='{&quot;3661551b499b2010d7d83885f2caf923e9b33c7e6a0b92ba348addbf696e8bd2&quot;: &quot;Rock Pi 4A&quot;, &quot;976766570bee2aaf3047dd78649cfe82abb8fe9687b7f15030cd533ba4e9f7a9&quot;: &quot;Raspberry Pi 5&quot;}' data-msg='{&quot;chk_run&quot;: &quot;Calculating checksum…&quot;, &quot;chk_ok&quot;: &quot;The file is OK:&quot;, &quot;chk_bad&quot;: &quot;The checksum does not match any of our images. Please download the file again.&quot;, &quot;chk_err&quot;: &quot;The file could not be read.&quot;, &quot;chk_old&quot;: &quot;Your browser does not support this check; please use a command below.&quot;}'>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="chk-body">
+        <h3>Verify the downloaded image</h3><p>Drag the downloaded .img.xz file here, or select it. The checksum is calculated right in your browser; the file is not sent anywhere.</p>
+        <label class="drop"><input type="file" accept=".xz,.img" id="chk-file"><span class="btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>Select file</span></label>
+        <div class="chk-out" aria-live="polite" hidden>
+          <div class="bar"><span></span></div>
+          <p class="chk-msg"></p>
+          <p class="chk-hash"><code></code></p>
+        </div>
+      </div>
+    </div><h3 class="sub-h">Or with a command</h3><div class="dl-grid cmd"><div class="card col"><h3>Linux</h3><pre class="code"><code>sha256sum -c --ignore-missing SHA256SUMS.txt</code></pre><p>Put the SHA256SUMS.txt file in the same folder. The image should show OK.</p></div><div class="card col"><h3>Windows (PowerShell)</h3><pre class="code"><code>Get-FileHash .\&lt;file&gt;.img.xz -Algorithm SHA256</code></pre><p>Compare the result with the <span class="nw">SHA-256</span> checksum of the image above.</p></div></div><p class="after">If the checksum does not match, download the file again.</p>
   </section>
   <section class="feat" id="write" aria-labelledby="h-write">
     <div class="feat-top"><div><p class="label">03 / 05</p><h2 id="h-write">Write to a card</h2><p class="muted">Write the image with Raspberry Pi Imager.</p></div></div>
@@ -107,5 +118,6 @@
 </main>
 <script src="/stars.js"></script>
 <script src="/menu.js"></script>
+<script src="/download.js"></script>
 </body>
 </html>
