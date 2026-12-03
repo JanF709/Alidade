@@ -71,9 +71,6 @@ S = {
           "Zvolte Erase and install: obsah eMMC se před instalací smaže.",
           "Pokud se objeví otázka „Encrypt?“, odpovězte No. Šifrovaný systém chce heslo při každém startu, takže by deska v terénu bez klávesnice nenaběhla.",
           "Po dokončení desku vypněte, počkejte, až zhasne, odpojte napájení a vyndejte SD kartu. Pak desku znovu zapněte."],
- chk_h="Kontrola",
- chk_p="V terminálu ověřte, že systém běží z eMMC:",
- chk_note="Oddíl s přípojným bodem / musí být na mmcblk0 (eMMC).",
  sd_h="SD kartu si schovejte",
  sd_p="Zatím ji nemažte. Kdyby systém na eMMC nenaběhl, nastartujete z ní, protože má při startu přednost.",
  # 03 RPi 5
@@ -155,9 +152,6 @@ S = {
           "Choose Erase and install: the eMMC is wiped before installation.",
           "If you are asked “Encrypt?”, answer No. An encrypted system asks for a password at every start, so the board would not start in the field without a keyboard.",
           "When it finishes, shut the board down, wait until it goes dark, disconnect power and remove the SD card. Then switch the board on again."],
- chk_h="Check",
- chk_p="In a terminal, check that the system runs from the eMMC:",
- chk_note="The partition mounted at / must be on mmcblk0 (eMMC).",
  sd_h="Keep the SD card",
  sd_p="Do not wipe it yet. If the system on the eMMC does not start, you can start from the card, because it takes priority at start-up.",
  s3=("rpi5-start", "03", "Raspberry Pi 5: first start", "Raspberry Pi 5 support is being finalised."),
@@ -233,7 +227,6 @@ def page(lang, t):
           f'<p class="after">{t["r_after"]}</p>')
     s2 = (f'<div class="dl-write">{ill("emmc")}<div><p class="in-p first">{t["e_open"]}</p>{code("sudo armbian-config")}'
           f'<ol class="dl-list in-gap">' + "".join(f"<li>{x}</li>" for x in t["e_steps"]) + '</ol></div></div>'
-          f'<h3 class="sub-h">{t["chk_h"]}</h3><p class="in-p">{t["chk_p"]}</p>{code("lsblk")}<p class="after">{t["chk_note"]}</p>'
           + card("disk", t["sd_h"], t["sd_p"], "card card-accent tight"))
     s3 = (f'<div class="dl-write">{ill("rpi5")}<div><span class="dev">{t["dev"]}</span>{ol(t["p_steps"])}</div></div>')
     s4 = (f'<div class="dl-grid cmd in-two"><div class="card col"><h3>{t["net_how_h"]}</h3>{ul(t["net_how"])}</div>'
