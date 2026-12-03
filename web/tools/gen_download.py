@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 from hw_illus import ILL
 
+ONLINE = '<a href="https://hiplot.cn/app/online-encode-decode/sha256_checksum.html" rel="noopener" target="_blank">SHA256 checksum (hiplot.cn)</a>'
 REL = "https://github.com/JanF709/Alidade/releases/download/OS_Armbian/"
 
 # Ověřené obrazy (z Release OS_Armbian, 3. 12. 2026)
@@ -56,6 +57,7 @@ S = {
  lin="Linux", lin_note="U obrazu se má objevit OK.",
  win="Windows (PowerShell)", win_cmd=r"Get-FileHash .\<soubor>.img.xz -Algorithm SHA256",
  win_note="Výsledek porovnejte s otiskem SHA-256 u obrazu výše.",
+ online="Pokud nechcete používat příkazy, stažený soubor můžete ověřit i online: přetáhněte ho do pole na stránce {link} a výsledek porovnejte s otiskem SHA-256 u obrazu.",
  bad="Když otisk nesedí, stáhněte soubor znovu.",
  s3=("write", "03", "Zápis na kartu", "Obraz zapište programem Raspberry Pi Imager."),
  write_steps=["Choose OS → Use custom.",
@@ -99,6 +101,7 @@ S = {
  lin="Linux", lin_note="The image should show OK.",
  win="Windows (PowerShell)", win_cmd=r"Get-FileHash .\<file>.img.xz -Algorithm SHA256",
  win_note="Compare the result with the SHA-256 checksum of the image above.",
+ online="If you prefer not to use commands, you can also check the downloaded file online: drag it into the box on the {link} page and compare the result with the image's SHA-256 checksum.",
  bad="If the checksum does not match, download the file again.",
  s3=("write", "03", "Write to a card", "Write the image with Raspberry Pi Imager."),
  write_steps=["Choose OS → Use custom.",
@@ -168,7 +171,7 @@ def page(lang, t):
           f'<div class="card note-c"><span class="ico">{svg("info")}</span><div><h3>{t["why_h"]}</h3><p>{t["why"]}</p></div></div>')
     s2 = (f'<div class="dl-grid"><div class="card col"><h3>{t["lin"]}</h3>{code("sha256sum -c --ignore-missing SHA256SUMS.txt")}<p>{t["lin_note"]}</p></div>'
           f'<div class="card col"><h3>{t["win"]}</h3>{code(t["win_cmd"].replace("<", "&lt;").replace(">", "&gt;"))}<p>{t["win_note"]}</p></div></div>'
-          f'<p class="after">{t["bad"]}</p>')
+          f'<p class="after">{t["online"].format(link=ONLINE)}</p><p class="after">{t["bad"]}</p>')
     li = "".join(f"<li>{x}</li>" for x in t["write_steps"])
     s3 = (f'<div class="dl-write"><figure class="ill-box"><svg viewBox="0 0 240 150" aria-hidden="true" class="ill">{ILL["sdkarta"]}</svg></figure>'
           f'<div><ol class="dl-list">{li}</ol>'
@@ -198,6 +201,8 @@ def keep(x):
 if __name__ == "__main__":
     S["cs"] = nbsp(S["cs"])
     S = {k: keep(v) for k, v in S.items()}
+    for k in ("win_note", "online"):   # „SHA-256“ v textu nelámat za pomlčkou
+        for t in S.values(): t[k] = t[k].replace("SHA-256", '<span class="nw">SHA-256</span>')
     for lang, t in S.items():
         write(lang, "download", page(lang, t))
     print("ok")
