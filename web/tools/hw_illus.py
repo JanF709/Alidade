@@ -67,16 +67,16 @@ ILL = {
 <circle class="f" cx="135" cy="46" r="7"/>
 <path class="s" d="M135 53 V58"/>''',
 
-# PoleMaster: kulatá kamera na boku montáže, objektiv, kabel USB.
+# PoleMaster: pohled zepředu — kulaté tělo, okénko s čipem, šrouby, kabel USB.
 "polemaster": '''
-<path class="g" d="M70 30 Q120 10 170 30 V120 Q120 140 70 120 Z"/>
-<circle class="f" cx="124" cy="76" r="34"/>
-<circle class="a" cx="124" cy="76" r="25"/>
-<circle class="d" cx="124" cy="76" r="15"/>
-<circle class="s" cx="124" cy="76" r="8"/>
-<circle class="t" cx="118" cy="70" r="2"/>
-<rect class="f" x="80" y="68" width="14" height="16" rx="3"/>
-<path class="s" d="M80 76 C60 76 56 100 34 106"/>''',
+<circle class="f" cx="120" cy="75" r="50"/>
+<circle class="g" cx="120" cy="75" r="44"/>
+<circle class="a" cx="120" cy="75" r="34"/>
+<circle class="d" cx="120" cy="75" r="26"/>
+<rect class="a" x="106" y="65" width="28" height="20" rx="1.5"/>
+<circle class="s" cx="120" cy="29" r="2"/><circle class="s" cx="120" cy="121" r="2"/>
+<circle class="s" cx="74" cy="75" r="2"/><circle class="s" cx="166" cy="75" r="2"/>
+<path class="s" d="M160 108 C176 124 196 128 214 128"/>''',
 
 # Gamepad 8BitDo Zero 2: malý zaoblený ovladač, kříž vlevo, čtyři tlačítka vpravo.
 "gamepad": '''
@@ -114,13 +114,14 @@ ILL = {
 <path class="s" d="M126 72 a14 14 0 0 1 22 0 M131 78 a7 7 0 0 1 12 0"/>
 <circle class="t" cx="137" cy="84" r="1.8"/>''',
 
-# Chlazená astrokamera CMOS: závit vpředu, válcové tělo, žebra chladiče vzadu, kabel.
+# Chlazená astrokamera CMOS, šikmo: válec, přední závit s okénkem a čipem, žebra vzadu, kabel.
 "cmos": '''
-<rect class="f" x="40" y="60" width="16" height="34" rx="2"/>
-<path class="g" d="M44 60 V94 M50 60 V94"/>
-<rect class="f" x="56" y="46" width="104" height="62" rx="12"/>
-<circle class="t" cx="72" cy="58" r="1.8"/>
-<path class="s" d="M160 52 H190 M160 60 H194 M160 68 H196 M160 76 H196 M160 84 H196 M160 92 H194 M160 100 H190"/>
-<rect class="a" x="86" y="66" width="44" height="22" rx="3"/>
-<path class="s" d="M100 108 C100 128 120 134 150 136"/>''',
+<path class="f" d="M86 40 H170 A16 36 0 0 1 170 112 H86 Z"/>
+<path class="s" d="M150 40 A16 36 0 0 1 150 112 M138 40 A16 36 0 0 1 138 112 M126 40 A16 36 0 0 1 126 112"/>
+<ellipse class="f" cx="86" cy="76" rx="16" ry="36"/>
+<ellipse class="a" cx="80" cy="76" rx="11" ry="24"/>
+<ellipse class="d" cx="76" cy="76" rx="7" ry="16"/>
+<rect class="a" x="73" y="70" width="6" height="12" rx="1"/>
+<circle class="t" cx="104" cy="50" r="1.8"/>
+<path class="s" d="M180 92 C196 112 204 124 222 126"/>''',
 }
