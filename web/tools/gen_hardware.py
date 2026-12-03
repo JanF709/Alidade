@@ -7,11 +7,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC
 
 IMG = os.path.join(PUBLIC, "img", "hardware")
-CUTOUT = {"rockpi", "rpi5", "canon", "cr3"}   # produktové fotky desek s průhledným pozadím (PNG)
+CUTOUT = {"rockpi", "rpi5"}
+POS = {"canon": "50% 25%"}   # posun výřezu fotky v kartě (object-position), když je předmět u okraje   # produktové fotky desek s průhledným pozadím (PNG)
 # Fotky z Wikimedia Commons (volné licence). U CC BY / BY-SA je uvedení autora, licence a úpravy povinné.
 CREDITS = [  # (klíč karty, autor, licence, odkaz na licenci nebo None, stránka souboru)
  ("montaz", "Giuseppe Donatiello", "CC0", None, "https://commons.wikimedia.org/wiki/File:2.2_astrograph_on_EQ5.jpg"),
- ("cr3", "Tycho (shansov.net)", "CC0", None, "https://commons.wikimedia.org/wiki/File:Canon_EOS_R.jpg"),
  ("polemaster", "Giuseppe Donatiello", "CC0", None, "https://commons.wikimedia.org/wiki/File:PoleMaster_2_(32161505463).jpg"),
  ("wifi", "RIGHTXD", "CC0", None, "https://commons.wikimedia.org/wiki/File:Wi-Fi_Dongle_By_TP-LINK.jpg"),
 ]
@@ -68,8 +68,7 @@ S = {
  ],
  s2=("devices", "02", "Podporovaná zařízení", "Co jsme vyzkoušeli pod oblohou a co připravujeme.", [
    ("montaz", "mount", "Montáže Sky-Watcher", "Ovladač EQMod, připojení USB kabelem do hlavy montáže nebo kabelem EQMOD, bez ručního ovladače. Rychlost komunikace program zjistí sám.\n\nOvěřeno na AZ-EQ5 GT.", False),
-   ("canon", "camera", "Fotoaparáty Canon EOS", "Snímač Alidade ovládá fotoaparát přímo, bez INDI. Pro každé tělo vytvoří profil Průvodce fotoaparátem.", False),
-   ("cr3", "raw", "Novější Canony (CR3)", "Programy umí soubory CR3 novějších těl včetně řady R. Vyzkoušeno na vzorových snímcích. Pokud jste majitelem těla s CR3, dejte nám vědět.", True),
+   ("canon", "camera", "Fotoaparáty Canon EOS", "Snímač Alidade ovládá fotoaparát přímo, bez INDI. Pro každé tělo vytvoří profil Průvodce fotoaparátem.\n\nPodporu souborů CR3 novějších těl včetně řady R připravujeme, zatím je vyzkoušená na vzorových snímcích. Pokud jste majitelem těla s CR3, dejte nám vědět.", False),
    ("pointace", "guide", "Pointační kamera a PHD2", "Pointace běží v PHD2. Podporované jsou všechny pointační kamery, které má INDI, sami používáme QHY5-II-M.\n\nKorekce jdou do montáže přes INDI, kabel ST4 není potřeba.", False),
    ("focuser", "focus", "Motorové ostření", "Ostření s protokolem Moonlite, ovládané z okna ostření nebo gamepadem. Ověřeno s Ardufocusem (Arduino Nano) a s naší jednotkou: ESP32, krokový motor 28BYJ-48 a čidlo teploty a vlhkosti SHT40. Pozici si pamatuje i po vypnutí a hlídá rosný bod.\n\nVerzi naší jednotky pro silnější motor NEMA17 připravujeme.", False),
    ("polemaster", "polar", "PoleMaster", "Kamera pro polární ustavení od firmy QHYCCD. Program pro ni nainstaluje System Setup jako volitelnou součást.", False),
@@ -121,8 +120,7 @@ S = {
  ],
  s2=("devices", "02", "Supported devices", "What we have tested under the sky and what is in preparation.", [
    ("montaz", "mount", "Sky-Watcher mounts", "The EQMod driver, connected by a USB cable into the mount head or by an EQMOD cable, no hand controller. The program detects the baud rate itself.\n\nTested on the AZ-EQ5 GT.", False),
-   ("canon", "camera", "Canon EOS cameras", "The Alidade capture program drives the camera directly, without INDI. The camera wizard creates a profile for each body.", False),
-   ("cr3", "raw", "Newer Canons (CR3)", "The programs handle CR3 files from newer bodies, including the R series. Tested on sample frames. If you own a body that shoots CR3, let us know.", True),
+   ("canon", "camera", "Canon EOS cameras", "The Alidade capture program drives the camera directly, without INDI. The camera wizard creates a profile for each body.\n\nSupport for CR3 files from newer bodies, including the R series, is in preparation and so far tested on sample frames. If you own a body that shoots CR3, let us know.", False),
    ("pointace", "guide", "Guide camera and PHD2", "Guiding runs in PHD2. All guide cameras supported by INDI work; we use a QHY5-II-M ourselves.\n\nCorrections go to the mount via INDI, so no ST4 cable is needed.", False),
    ("focuser", "focus", "Motorised focusing", "Focusers using the Moonlite protocol, driven from the focuser window or the gamepad. Tested with Ardufocus (Arduino Nano) and with our own controller: an ESP32, a 28BYJ-48 stepper motor and an SHT40 temperature and humidity sensor. It remembers its position after power-off and watches the dew point.\n\nA version of our controller for the stronger NEMA17 motor is in preparation.", False),
    ("polemaster", "polar", "PoleMaster", "The polar alignment camera from QHYCCD. System Setup installs its program as an optional component.", False),
@@ -170,7 +168,8 @@ def fcard(c, t):
     if src and key in CUTOUT:   # výřez desky bez pozadí: celý, na tmavé ploše karty, bez zvětšení (malý obrázek)
         shot = f'<div class="shot cutout"><img src="{src}" alt="{h}" loading="lazy"></div>'
     elif src:
-        shot = f'<a class="shot zoom photo" href="{src}"><img src="{src}" alt="{h}" loading="lazy"></a>'
+        pos = f' style="object-position:{POS[key]}"' if key in POS else ''
+        shot = f'<a class="shot zoom photo" href="{src}"><img src="{src}" alt="{h}" loading="lazy"{pos}></a>'
     else:
         shot = f'<div class="shot ph">{svg(ic)}</div>'
     badge = f'<span class="dev">{t["dev"]}</span>' if dev else ''
