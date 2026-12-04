@@ -48,10 +48,15 @@ def header(lang, key):
     cur_en = ' aria-current="page"' if lang == "en" else ''
     cur_cs = ' aria-current="page"' if lang == "cs" else ''
     lbl = "Hlavní menu" if lang == "cs" else "Main menu"
+    reg = "Registrace desky" if lang == "cs" else "Register board"
+    rcur = cur if key == "register" else ""
+    # Registrace desky: výrazné tlačítko vpravo v hlavičce; pod 1100 px první položka menu (Honza 4.12.2026)
+    items = f'<a class="nav-reg" href="/{lang}/register/"{rcur}>{reg}</a>' + items
     return f'''<header class="site-head">
   <a class="brand" href="/{lang}/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   <nav class="mainnav" id="mainnav" aria-label="{lbl}">{items}</nav>
+  <a class="reg-btn" href="/{lang}/register/"{rcur}>{reg}</a>
   <nav class="lang" aria-label="Language"><a href="/en/{key}/"{cur_en}>EN</a><a href="/cs/{key}/"{cur_cs}>CZ</a></nav>
 </header>
 '''
