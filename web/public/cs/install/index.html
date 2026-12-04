@@ -17,10 +17,11 @@
 <header class="site-head">
   <a class="brand" href="/cs/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
-  <nav class="mainnav" id="mainnav" aria-label="Hlavní menu"><a class="nav-reg" href="/cs/register/">Registrace desky</a><a href="/cs/why/">Proč Alidade</a><a href="/cs/features/">Funkce</a><a href="/cs/hardware/">Hardware</a><a href="/cs/download/">Ke stažení</a><a href="/cs/install/" aria-current="page">Instalace</a><a href="/cs/status/">Stav vývoje</a></nav>
+  <nav class="mainnav" id="mainnav" aria-label="Hlavní menu"><a class="nav-reg" href="/cs/register/">Registrace desky</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/cs/why/">Proč Alidade</a><a href="/cs/features/">Funkce</a><a href="/cs/status/">Stav vývoje</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Začínáme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Začínáme</p><a href="/cs/hardware/">Hardware</a><a href="/cs/download/">Ke stažení</a><a href="/cs/install/" aria-current="page">Instalace</a></div></div></nav>
   <a class="reg-btn" href="/cs/register/">Registrace desky</a>
   <nav class="lang" aria-label="Language"><a href="/en/install/">EN</a><a href="/cs/install/" aria-current="page">CZ</a></nav>
 </header>
+<nav class="journey" aria-label="Postup"><ol><li class="done"><a href="/cs/why/"><span class="jn">1</span><span class="jt">Proč Alidade</span></a></li><li class="done"><a href="/cs/features/"><span class="jn">2</span><span class="jt">Funkce</span></a></li><li class="done"><a href="/cs/hardware/"><span class="jn">3</span><span class="jt">Hardware</span></a></li><li class="done"><a href="/cs/download/"><span class="jn">4</span><span class="jt">Ke stažení</span></a></li><li class="now"><a href="/cs/install/" aria-current="step"><span class="jn">5</span><span class="jt">Instalace</span></a></li></ol></nav>
 <main class="page dl in">
   <section class="section">
     <p class="label">Instalace</p>
@@ -98,6 +99,7 @@
     <div class="feat-top"><div><p class="label">06 / 06</p><h2 id="h-next">Co dál</h2></div></div>
     <div class="hw-grid cols-2"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14M12 17a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 7l-4 4v2M12 10l4-3v2"/><path d="M6.5 13h3v-2h-3zM14.5 9h3V7h-3z"/></svg></span><div><h3>Připojení zařízení</h3><p>UDEV průvodce přiřadí montáž, ostření a další USB zařízení, aby je programy poznaly i po přepojení do jiného USB.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Profil fotoaparátu</h3><p>Průvodce fotoaparátem zjistí, co umí váš fotoaparát, a uloží profil pro další programy.</p></div></div></div><p class="after">Oba průvodce spustíte z okna Další kroky, jdou spustit i později. Co programy umí, ukazuje stránka <a href="/cs/features/">Funkce</a>.</p>
   </section>
+<nav class="jnav-wrap" aria-label="Předchozí / Další"><a class="jnav prev" href="/cs/download/" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span><small>Předchozí</small>Ke stažení</span></a></nav>
 </main>
 <script src="/stars.js"></script>
 <script src="/menu.js"></script>

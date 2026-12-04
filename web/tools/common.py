@@ -4,7 +4,7 @@ import os, re
 
 PUBLIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
-# (klíč = složka stránky, název CS, název EN) — jen hotové stránky
+# (klíč = složka stránky, název CS, název EN) — jen hotové stránky v menu
 PAGES = [
     ("why", "Proč Alidade", "Why Alidade"),
     ("features", "Funkce", "Features"),
@@ -13,6 +13,14 @@ PAGES = [
     ("install", "Instalace", "Installation"),
     ("status", "Stav vývoje", "Development status"),
 ]
+# Menu ve skupinách (Honza 4.12.2026 — celé menu se nevešlo). Skupina = (klíč, název CS, název EN, [klíče stránek]).
+# Novou stránku přidat do PAGES i do jedné skupiny (např. budoucí skupina „Podpora“: Návody, Podpora).
+GROUPS = [
+    ("about", "Alidade", "Alidade", ["why", "features", "status"]),
+    ("start", "Začínáme", "Get started", ["hardware", "download", "install"]),
+]
+# Cesta od zájmu k instalaci: lišta postupu pod hlavičkou a karty Předchozí / Další na konci stránky.
+JOURNEY = ["why", "features", "hardware", "download", "install"]
 
 def nbsp(x):
     """Čeština: jednopísmenné předložky a spojky nenechávat na konci řádku."""
@@ -40,18 +48,30 @@ def head(lang, key, title, desc):
 <div class="sky" id="sky" aria-hidden="true"></div>
 '''
 
+def _name(k, lang):
+    for kk, cs, en in PAGES:
+        if kk == k: return cs if lang == "cs" else en
+    return k
+
+CARET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+
 def header(lang, key):
     cur = ' aria-current="page"'
-    items = "".join(
-        f'<a href="/{lang}/{k}/"{cur if k == key else ""}>{cs if lang == "cs" else en}</a>'
-        for k, cs, en in PAGES)
-    cur_en = ' aria-current="page"' if lang == "en" else ''
-    cur_cs = ' aria-current="page"' if lang == "cs" else ''
     lbl = "Hlavní menu" if lang == "cs" else "Main menu"
     reg = "Registrace desky" if lang == "cs" else "Register board"
     rcur = cur if key == "register" else ""
+    groups = ""
+    for gk, gcs, gen, keys in GROUPS:
+        gname = gcs if lang == "cs" else gen
+        here = key in keys
+        links = "".join(f'<a href="/{lang}/{k}/"{cur if k == key else ""}>{_name(k, lang)}</a>' for k in keys)
+        groups += (f'<div class="nav-grp{" here" if here else ""}">'
+                   f'<button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-{gk}">{gname}{CARET}</button>'
+                   f'<div class="nav-drop" id="grp-{gk}"><p class="nav-gname">{gname}</p>{links}</div></div>')
     # Registrace desky: výrazné tlačítko vpravo v hlavičce; pod 1100 px první položka menu (Honza 4.12.2026)
-    items = f'<a class="nav-reg" href="/{lang}/register/"{rcur}>{reg}</a>' + items
+    items = f'<a class="nav-reg" href="/{lang}/register/"{rcur}>{reg}</a>' + groups
+    cur_en = ' aria-current="page"' if lang == "en" else ''
+    cur_cs = ' aria-current="page"' if lang == "cs" else ''
     return f'''<header class="site-head">
   <a class="brand" href="/{lang}/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
@@ -61,6 +81,37 @@ def header(lang, key):
 </header>
 '''
 
+ARR_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
+ARR_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+
+def journey_bar(lang, key):
+    """Lišta postupu pod hlavičkou (jen stránky cesty)."""
+    if key not in JOURNEY: return ""
+    i = JOURNEY.index(key)
+    lbl = "Postup" if lang == "cs" else "Progress"
+    steps = ""
+    for n, k in enumerate(JOURNEY):
+        st = "done" if n < i else ("now" if n == i else "next")
+        cur = ' aria-current="step"' if n == i else ""
+        steps += f'<li class="{st}"><a href="/{lang}/{k}/"{cur}><span class="jn">{n + 1}</span><span class="jt">{_name(k, lang)}</span></a></li>'
+    return f'<nav class="journey" aria-label="{lbl}"><ol>{steps}</ol></nav>\n'
+
+def journey_nav(lang, key):
+    """Karty Předchozí / Další na konci stránky cesty."""
+    if key not in JOURNEY: return ""
+    i = JOURNEY.index(key)
+    pv, nx = ("Předchozí", "Další") if lang == "cs" else ("Previous", "Next")
+    out = ""
+    if i > 0:
+        k = JOURNEY[i - 1]
+        out += f'<a class="jnav prev" href="/{lang}/{k}/" rel="prev">{ARR_L}<span><small>{pv}</small>{_name(k, lang)}</span></a>'
+    else:
+        out += '<span></span>'
+    if i < len(JOURNEY) - 1:
+        k = JOURNEY[i + 1]
+        out += f'<a class="jnav next" href="/{lang}/{k}/" rel="next"><span><small>{nx}</small>{_name(k, lang)}</span>{ARR_R}</a>'
+    return f'<nav class="jnav-wrap" aria-label="{pv} / {nx}">{out}</nav>\n'
+
 def foot(extra_js=""):
     return f'''<script src="/stars.js"></script>
 <script src="/menu.js"></script>
@@ -69,5 +120,10 @@ def foot(extra_js=""):
 '''
 
 def write(lang, key, html):
+    # Lišta postupu za hlavičku a Předchozí / Další na konec obsahu (jen stránky cesty)
+    if key in JOURNEY:
+        html = html.replace("</header>\n", "</header>\n" + journey_bar(lang, key), 1)
+        i = html.rfind("</main>")
+        html = html[:i] + journey_nav(lang, key) + html[i:]
     d = os.path.join(PUBLIC, lang, key); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(html)

@@ -159,6 +159,5 @@ def page(lang, t):
 T["cs"] = nbsp(T["cs"])
 
 for lang, t in T.items():
-    d = os.path.join(ROOT, lang, "why"); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w").write(page(lang, t))
+    write(lang, "why", page(lang, t))
 print("ok")
