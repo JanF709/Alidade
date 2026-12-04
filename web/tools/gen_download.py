@@ -73,7 +73,7 @@ S = {
         "Připraví čistý systém: doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC."),
        ("box", "Balík programů Alidade",
         "Samotné programy Alidade. Nainstaluje je program Aktualizace programů, který na desku dá System Setup.")],
- reg="Registraci desky připravujeme.",
+ reg="Aby balík programů dostával aktualizace, zaregistrujte desku. Registrace je zdarma: {reg}.",
  s5=("licence", "05", "Licence", None),
  lic=["Obrazy systému nejsou součástí Alidade. Jsou to nezměněné obrazy projektů Armbian a Raspberry Pi se svobodným softwarem pod licencí GNU GPL a dalšími.",
       "Zdrojový kód k obrazu Armbianu vám na požádání poskytneme (nabídka platí 3\u00a0roky). Podrobnosti jsou v souboru {origin}.",
@@ -121,7 +121,7 @@ S = {
         "Prepares a clean system: installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC."),
        ("box", "Alidade program package",
         "The Alidade programs themselves. They are installed by the Program updates tool, which System Setup puts on the board.")],
- reg="Board registration is in preparation.",
+ reg="For the program package to receive updates, register your board. Registration is free: {reg}.",
  s5=("licence", "05", "Licence", None),
  lic=["The system images are not part of Alidade. They are unmodified images from the Armbian and Raspberry Pi projects, containing free software under the GNU GPL and other licences.",
       "We will provide the source code for the Armbian image on request (the offer is valid for 3 years). Details are in the {origin} file.",
@@ -204,7 +204,8 @@ def page(lang, t):
           f'</div></div><p class="after">{t["first"]}</p>')
     apps = "".join(f'<div class="card"><span class="ico">{svg(ic)}</span><div><span class="dev">{t["prep"]}</span><h3>{h}</h3><p>{p}</p></div></div>'
                    for ic, h, p in t["apps"])
-    s4 = f'<div class="hw-grid cols-2">{apps}</div><p class="after">{t["reg"]}</p>'
+    reg_a = f'<a href="/{lang}/register/">{"Registrace desky" if lang == "cs" else "Board registration"}</a>'
+    s4 = f'<div class="hw-grid cols-2">{apps}</div><p class="after">{t["reg"].replace("{reg}", reg_a)}</p>'
     s5 = "".join(f'<p>{x.format(origin=f"<a href={chr(34)}{REL}{o}{chr(34)}>{o}</a>")}</p>' for x in t["lic"])
     return head(lang, "download", t["title"], t["desc"]) + header(lang, "download") + f'''<main class="page dl">
   <section class="section">
