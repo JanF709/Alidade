@@ -84,7 +84,7 @@ S = {
     ("cmos", "cmos", "Astrokamery CMOS", "Podpora chlazených astrokamer přes INDI.", True),
   ]),
   ("care", "06", "Údržba a jistota", "Aby sestava fungovala i za rok. Jednoduše a bez příkazové řádky.", None, [
-    ("aktualizace", "update", "Aktualizace programů", "Nová verze přijde jako jeden soubor. Stačí ho přetáhnout do okna a o zbytek se postará aktualizace. Poškozený nebo podvržený soubor odmítne.", False),
+    ("aktualizace", "update", "Aktualizace programů", "Nová verze přijde jako jeden soubor. Stačí ho přetáhnout do okna a o zbytek se postará aktualizace. Poškozený nebo podvržený soubor odmítne. Programy se nainstalují na registrovanou desku, registrace je zdarma.", False),
     ("zaloha-emmc", "backup", "Záloha systému", "Celý systém desky uloží jako přesnou kopii na externí disk nebo flashku. Když se něco pokazí, desku z ní vrátíte do původního stavu.", False),
     ("zaloha-usb", "flash", "Záloha snímků", "Snímky z noci zkopíruje na flashku, aby šly pohodlně přenést do počítače.", False),
     ("oled", "oled", "Stavový displej", "Malý displej na sestavě ukazuje jen podstatné: připojená zařízení, adresu v síti, stav INDI a místo na disku. Když je vše v pořádku, po chvíli zhasne. Při problému se probudí a zobrazí danou chybu.", False),
@@ -134,7 +134,7 @@ S = {
     ("cmos", "cmos", "CMOS astro cameras", "Support for cooled astro cameras via INDI.", True),
   ]),
   ("care", "06", "Maintenance and peace of mind", "So the rig still works a year from now. Simple, no command line.", None, [
-    ("aktualizace", "update", "Program updates", "A new version arrives as a single file. Drag it into the window and the updater does the rest. It rejects a damaged or tampered file.", False),
+    ("aktualizace", "update", "Program updates", "A new version arrives as a single file. Drag it into the window and the updater does the rest. It rejects a damaged or tampered file. Programs install on a registered board; registration is free.", False),
     ("zaloha-emmc", "backup", "System backup", "Saves the whole board system as an exact copy on an external drive or USB stick. If something breaks, you restore the board to its previous state.", False),
     ("zaloha-usb", "flash", "Frame backup", "Copies the night's frames to a USB stick so you can easily move them to your computer.", False),
     ("oled", "oled", "Status display", "A small display on the rig shows only what matters: connected devices, network address, INDI status and free disk space. When all is well it goes dark after a while. When a problem occurs, it wakes up and shows the error.", False),
