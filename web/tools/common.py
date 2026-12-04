@@ -123,9 +123,9 @@ def foot(extra_js=""):
 '''
 
 def write(lang, key, html):
-    # Lišta postupu za hlavičku a Předchozí / Další na konec obsahu (jen stránky cesty)
+    # Předchozí / Další na konec obsahu (jen stránky cesty). Lišta postupu journey_bar se nevkládá —
+    # působila rušivě (Honza 4.12.2026); funkce zůstává pro případ návratu.
     if key in JOURNEY:
-        html = html.replace("</header>\n", "</header>\n" + journey_bar(lang, key), 1)
         i = html.rfind("</main>")
         html = html[:i] + journey_nav(lang, key) + html[i:]
     d = os.path.join(PUBLIC, lang, key); os.makedirs(d, exist_ok=True)
