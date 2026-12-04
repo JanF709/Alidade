@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board registration – Alidade</title>
+<meta name="description" content="Register your board for the Alidade programs. Free of charge; we will email you the licence.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/register/"><link rel="alternate" hreflang="cs" href="/cs/register/"><link rel="alternate" hreflang="x-default" href="/en/register/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a><a href="/en/hardware/">Hardware</a><a href="/en/download/">Download</a><a href="/en/install/">Installation</a><a href="/en/status/">Development status</a></nav>
+  <nav class="lang" aria-label="Language"><a href="/en/register/" aria-current="page">EN</a><a href="/cs/register/">CZ</a></nav>
+</header>
+<main class="page rg">
+  <section class="section">
+    <p class="label">Board registration</p>
+    <h1>Board registration</h1>
+    <p class="lead">Registration is free. Without it, the board does not receive updates to the Alidade programs. Fill in the form and we will email you the licence for your board.</p>
+    <form class="card rg-form" id="rg-form" novalidate data-m-code="Please check the board code; it looks like XXXX-XXXX-XXXX." data-m-name="Please enter your name." data-m-mail="Please check your email address." data-m-bot="Please complete the check that you are not a robot." data-m-fail="The registration could not be sent right now. Please try again later, or email us at <a href=&quot;mailto:accounts@alidade.info&quot;>accounts@alidade.info</a> with your board code." data-m-sending="Sending…" data-m-send="Send registration" data-m-okp="We will send the licence to {mail}. If it has not arrived within a few days, please also check your spam folder.">
+      <div class="rg-field">
+        <label for="rg-kod">Board code</label>
+        <input id="rg-kod" name="kod" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX" aria-describedby="rg-kod-hint" required>
+        <p class="rg-hint" id="rg-kod-hint" data-from="The code was taken from the link on your board.">You will find the code in the Program updates program under the Registration button. It looks like XXXX-XXXX-XXXX.</p>
+      </div>
+      <div class="rg-field">
+        <label for="rg-jmeno">Name</label>
+        <input id="rg-jmeno" name="jmeno" type="text" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="rg-field">
+        <label for="rg-email">Email</label>
+        <input id="rg-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="rg-email-hint" required>
+        <p class="rg-hint" id="rg-email-hint">We will send the licence to this address.</p>
+      </div>
+      <div class="rg-field">
+        <label for="rg-pozn">Note <span class="rg-opt">(optional)</span></label>
+        <textarea id="rg-pozn" name="poznamka" rows="3" maxlength="1000"></textarea>
+      </div>
+      <div class="rg-hp" aria-hidden="true"><label for="rg-web">Web</label><input id="rg-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark" data-language="en" data-size="flexible"></div>
+      <p class="rg-priv">By sending the form you acknowledge how we handle your data: <a href="/en/privacy/">Data processing</a>.</p>
+      <p class="rg-err" id="rg-err" role="alert" hidden></p>
+      <button class="btn-primary rg-send" type="submit" id="rg-send">Send registration</button>
+    </form>
+    <div class="card card-accent rg-ok" id="rg-ok" role="status" tabindex="-1" hidden>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span>
+      <div><h2>Thank you, we have received your registration</h2><p id="rg-ok-p"></p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>How registration works</h2>
+    <ol class="dl-steps"><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></span><div><p class="num">1</p><h3>Send the board code</h3><p>The code is burned into the board's chip, so it belongs to that board only. Just send it with the form above.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><p class="num">2</p><h3>We email you the licence</h3><p>It arrives as a file with the .licence extension. The licence is free, does not expire and is valid only for your board.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/></svg></span><div><p class="num">3</p><h3>Load the licence on the board</h3><p>Open the file with a double-click, or load it in the Program updates program. From then on the board accepts updates.</p></div></li></ol>
+  </section>
+  <section class="section">
+    <h2>Why register</h2>
+    <p>Registration tells us who uses Alidade and lets us issue each board its own licence. The Alidade programs are free; without registration, updates just cannot be installed on the board.</p>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+<script src="/register.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>

@@ -309,3 +309,28 @@ pre.code code{font:inherit}
 .dv .hw-grid .card .avail,.dv .hw-grid .card .dev{margin:0 0 8px}
 .dv .sub-h{margin-bottom:0}
 .dv .nw{white-space:nowrap}
+/* Registrace desky (gen_register.py, register.js) */
+.rg-form{margin-top:32px;max-width:560px;display:grid;gap:20px;padding:28px}
+.rg-field{display:grid;gap:8px}
+.rg-field label{font-weight:600;color:var(--star-50)}
+.rg-opt{font-weight:400;color:var(--star-300)}
+.rg-field input,.rg-field textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--space-900);color:var(--star-50);font:400 16px/24px var(--font-sans)}
+.rg-field textarea{resize:vertical}
+#rg-kod{font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.rg-field input[readonly]{border-color:var(--line);background:var(--nebula-soft)}
+.rg-field input:focus-visible,.rg-field textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.rg-field [aria-invalid="true"]{border-color:var(--dusk)}
+.rg-hint,.rg-priv{margin:0;font-size:14px;line-height:20px;color:var(--star-300)}
+.rg-err{margin:0;padding:12px 14px;border:1.5px solid var(--dusk);border-radius:6px;font-size:15px;line-height:22px;color:var(--star-50)}
+.rg-err a,.rg-priv a{color:var(--nebula)}
+.rg-send{margin-top:4px;justify-self:start;cursor:pointer}
+.rg-send:disabled{opacity:.6;cursor:wait}
+.rg-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.rg-ok{margin-top:32px;max-width:560px}
+.rg-ok h2{font-size:21px;line-height:28px;margin:0 0 8px}
+.rg-ok:focus{outline:none}
+.pv-body{display:grid;gap:8px}
+.pv-sec h2{font-size:21px;line-height:28px;margin:24px 0 8px}
+.pv a:not([class]){color:var(--nebula);text-underline-offset:3px}
+@media (max-width:639px){.rg-form{padding:20px}}
+.rg [hidden]{display:none!important}

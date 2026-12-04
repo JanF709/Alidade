@@ -10,9 +10,12 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/"]
+    "run_worker_first": ["/", "/registrace", "/registrace/", "/registration", "/registration/", "/api/*"]
   },
   "workers_dev": true,
+  // Formulář registrace posílá e-mail autorovi (Cloudflare Email Sending, doména alidade.info).
+  // Tajný klíč Turnstile je secret TURNSTILE_SECRET (wrangler secret put), ne v gitu.
+  "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["accounts@alidade.info"] }],
   "routes": [
     { "pattern": "alidade.info", "custom_domain": true },
     { "pattern": "www.alidade.info", "custom_domain": true }
@@ -23,6 +26,7 @@
       "workers_dev": true,
       "routes": [],
       "vars": { "SITE_ENV": "preview" },
+      "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["accounts@alidade.info"] }],
       // Na náhledu běží Worker pro všechny adresy (kvůli hlavičce noindex).
       "assets": {
         "directory": "./public",
