@@ -33,7 +33,7 @@ web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/
 ### Stránky a jejich stav
 | Stránka | Soubory | Stav |
 |---|---|---|
-| Úvod | `public/{en,cs}/index.html` (ručně, ne generátorem; hlavička `.home-head` jen s přepínačem EN/CZ — menu z úvodu odstraněno (Honza 3.12.2026), bez malého loga, tlačítko „Začít tady“ plné modré `.btn-primary` → Proč Alidade) | ostrý web |
+| Úvod | `public/{en,cs}/index.html` (ručně, ne generátorem; hlavička `.home-head` jen s přepínačem EN/CZ — menu z úvodu odstraněno (Honza 3.12.2026), bez malého loga, tlačítko „Začít tady“ plné modré `.btn-primary` → Proč Alidade; dole patička `.home-foot` „Kontakt / Contact: info@alidade.info“ (mailto, Honza 4.12.2026)) | ostrý web |
 | Proč Alidade | `public/{en,cs}/why/`, texty a schéma v `web/tools/gen_why.py` | ostrý web (2.12.2026), z úvodu přes menu a tlačítko „Začít tady“ |
 | Funkce | `public/{en,cs}/features/`, texty v `web/tools/gen_features.py`, obrázky `public/img/features/<klíč>.png` (chybí-li, karta ukáže ikonu), OLED `web/tools/gen_oled.py` | ostrý web (2.12.2026); snímky oken skutečné od Honzy nebo vyfocené z balíku pod Xvfb (`~/shots`, snímač s podstrčeným fotoaparátem a jeho fotkami M31 / pole), obrázky mají v adrese `?v=<otisk>` |
 | Hardware | `public/{en,cs}/hardware/`, texty a schéma zapojení v `web/tools/gen_hardware.py`; obrázky v kartách jsou schematické vektorové ilustrace ve stylu webu `web/tools/hw_illus.py` (desky i zařízení, třídy `.ill` v `page.css`; fotky zamítnuty pro nízkou kvalitu a nejednotný vzhled, 3.12.2026). Vlastní fotka `public/img/hardware/<klíč>.jpg|png` by se použila jen u karty bez ilustrace | ostrý web (3.12.2026); závěrečný blok „Stránka je v přípravě“ odstraněn 3.12.2026 |

@@ -55,3 +55,10 @@ a.badge:hover{color:var(--star-50)}
 .btn-primary .arr{transition:transform .2s}
 .btn-primary:hover .arr{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.btn-primary,.btn-primary .arr{transition:none}}
+/* Patička úvodu: kontakt */
+.home-foot{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px;text-align:center;font-size:14px;line-height:20px;color:var(--star-300)}
+.home-foot a{color:var(--nebula);text-decoration:underline;text-underline-offset:3px}
+.home-foot a:hover{color:var(--star-50)}
+.home-foot a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
+body:has(.home-foot){position:relative}
+.hero:has(~ .home-foot){padding-bottom:72px}
