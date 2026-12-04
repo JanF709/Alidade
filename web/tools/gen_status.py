@@ -22,7 +22,7 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-UPDATED = {"cs": "3. 12. 2026", "en": "3 December 2026"}
+UPDATED = {"cs": "4. 12. 2026", "en": "4 December 2026"}
 
 # Oddíl: (klíč, číslo, nadpis, úvod, [(podnadpis nebo None, [(ikona, nadpis, text)])])
 S = {
@@ -51,6 +51,7 @@ S = {
     ("vnc", "Ovládání z tabletu", "Vzdálená plocha přes VNC a hotspot tabletu vydržela celou noc bez výpadku."),
     ("gamepad", "Gamepad 8BitDo Zero 2", "Montáž i ostření ovládané přes Bluetooth."),
     ("flash", "Záloha snímků na USB", "Snímky z noci zkopíruje na flashku, aby šly pohodlně přenést do počítače."),
+    ("key", "Registrace desky", "Registrace přes tento web je zdarma, licenci pro desku posíláme e-mailem."),
    ]),
   ]),
   ("tuning", "02", "Ladíme", "Funguje, ale než to označíme za hotové, ještě to ověřujeme.", "dev", [
@@ -68,7 +69,6 @@ S = {
   ("planned", "03", "Chystáme", "Máme jasný záměr, termín zatím neuvádíme.", "plan", [
    (None, [
     ("cmos", "Astrokamery CMOS", "Snímání chlazenými astrokamerami přes INDI."),
-    ("key", "Registrace desky", "Registrace desky přes tento web."),
     ("lang", "Anglická verze programů", "Programy Alidade jsou zatím v češtině."),
     ("coords", "GoTo na souřadnice", "Najetí na zadané souřadnice přímo z dotykového ovládání montáže."),
    ]),
@@ -101,6 +101,7 @@ S = {
     ("vnc", "Control from a tablet", "Remote desktop over VNC and the tablet's hotspot ran all night without dropping out."),
     ("gamepad", "8BitDo Zero 2 gamepad", "Mount and focuser controlled over Bluetooth."),
     ("flash", "Frame backup to USB", "Copies the night\'s frames to a flash drive so you can easily move them to a computer."),
+    ("key", "Board registration", "Registration through this website is free; we email the licence for your board."),
    ]),
   ]),
   ("tuning", "02", "Fine-tuning", "It works, but we are still testing it before we call it done.", "dev", [
@@ -118,7 +119,6 @@ S = {
   ("planned", "03", "Planned", "We have a clear intention, but no date yet.", "plan", [
    (None, [
     ("cmos", "CMOS astro cameras", "Capture with cooled astro cameras over INDI."),
-    ("key", "Board registration", "Registering a board through this website."),
     ("lang", "English version of the programs", "The Alidade programs are currently in Czech."),
     ("coords", "Go to coordinates", "Slewing to entered coordinates directly from the touch mount control."),
    ]),
@@ -153,7 +153,7 @@ def page(lang, t):
     <p class="label">{t["label"]}</p>
     <h1>{t["h1"]}</h1>
     <p class="lead">{t["lead"]}</p>
-    <p class="dv-upd"><span class="ico">{svg("clock")}</span><span>{t["upd"]}: <time datetime="2026-12-03">{UPDATED[lang]}</time></span></p>
+    <p class="dv-upd"><span class="ico">{svg("clock")}</span><span>{t["upd"]}: <time datetime="2026-12-04">{UPDATED[lang]}</time></span></p>
   </section>
 {"".join(section(s, t) for s in t["secs"])}</main>
 ''' + foot()

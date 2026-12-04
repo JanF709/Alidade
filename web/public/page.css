@@ -353,7 +353,7 @@ pre.code code{font:inherit}
 @media (min-width:1100px) and (max-width:1199px){.mainnav a{padding:10px 9px}}
 .rg-ok a{color:var(--nebula)}
 /* Menu ve skupinách (common.header, GROUPS). Široké okno: „Alidade ▾“, „Začínáme ▾“ s rozbalovací kartou
-   (najetím, fokusem i kliknutím). Pod 1100 px: v kartě Menu všechny skupiny pod sebou s nadpisem skupiny. */
+   (najetím, fokusem i kliknutím — řídí menu.js, otevřená je vždy jen jedna skupina). Pod 1100 px: v kartě Menu všechny skupiny pod sebou s nadpisem skupiny. */
 .nav-grp{position:relative}
 .nav-top{display:inline-flex;align-items:center;gap:4px;padding:10px 12px;border:0;border-radius:6px;background:none;color:var(--star-300);font:400 15px/20px var(--font-sans);cursor:pointer;white-space:nowrap}
 .nav-top svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -362,8 +362,10 @@ pre.code code{font:inherit}
 .nav-grp.here .nav-top{color:var(--star-50);box-shadow:inset 0 -2px 0 var(--nebula);border-radius:0}
 .nav-drop{display:none;position:absolute;top:100%;left:0;min-width:220px;flex-direction:column;gap:2px;padding:8px;background:var(--space-800);border:1.5px solid var(--line);border-radius:12px;z-index:10}
 .nav-drop .nav-gname{display:none}
-.nav-grp:hover .nav-drop,.nav-grp:focus-within .nav-drop,.nav-grp.open .nav-drop{display:flex}
-.nav-grp:hover .nav-top svg,.nav-grp.open .nav-top svg{transform:rotate(180deg)}
+.nav-grp.open .nav-drop{display:flex}
+.nav-grp.open .nav-top svg{transform:rotate(180deg)}
+/* bez JavaScriptu aspoň najetím / fokusem */
+html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-drop{display:flex}
 .mainnav .nav-drop a{padding:10px 12px;border-radius:8px}
 .mainnav .nav-drop a[aria-current]{box-shadow:none;border-radius:8px;background:var(--nebula-soft);color:var(--nebula)}
 @media (max-width:1099px){
