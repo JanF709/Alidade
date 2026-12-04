@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bug reports – Alidade</title>
+<meta name="description" content="Ran into a problem with Alidade? Send us a description and the logs from your board.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/bugs/"><link rel="alternate" hreflang="cs" href="/cs/bugs/"><link rel="alternate" hreflang="x-default" href="/en/bugs/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a class="nav-reg" href="/en/register/">Register board</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a></div></div><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Get started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Get started</p><a href="/en/hardware/">Hardware</a><a href="/en/download/">Download</a><a href="/en/install/">Installation</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-dev">Development<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-dev"><p class="nav-gname">Development</p><a href="/en/status/">Development status</a><a href="/en/bugs/" aria-current="page">Bug reports</a></div></div></nav>
+  <a class="reg-btn" href="/en/register/">Register board</a>
+  <nav class="lang" aria-label="Language"><a href="/en/bugs/" aria-current="page">EN</a><a href="/cs/bugs/">CZ</a></nav>
+</header>
+<main class="page bg">
+  <section class="section">
+    <p class="label">Bug reports</p>
+    <h1>Ran into a problem?</h1>
+    <p class="lead">Alidade is in development and bugs happen. Send us a description and the logs from your board; with them we can find the cause much faster.</p>
+    <a class="btn-primary bg-mail" href="mailto:support@alidade.info?subject=Alidade%20bug%20report&body=Board%20code%20%28if%20you%20know%20it%29%3A%0ABoard%20and%20system%20%28Rock%20Pi%204A%20/%20Raspberry%20Pi%205%29%3A%0A%0AWhat%20happened%3A%0A%0AWhen%20%28date%2C%20approximate%20time%29%3A%0A%0AWhat%20you%20have%20already%20tried%3A%0A%0A---%0ARemember%20to%20attach%20the%20ZIP%20from%20the%20Log%20manager%20%28Spr%C3%A1vce%20log%C5%AF%2C%20folder%20Logy-k-odeslani%29.%0A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Write an email</a>
+    <p class="bg-note">The button opens an email to <a href="mailto:support@alidade.info">support@alidade.info</a> with a prepared outline. Remember to attach the ZIP with the logs.</p>
+  </section>
+  <section class="section">
+    <h2>How to report a problem</h2>
+    <ol class="dl-steps"><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><div><p class="num">1</p><h3>Package the logs</h3><p>Open the Správce logů (Log manager) program in the Alidade menu under Systém (the programs are currently in Czech), select the nights when the problem occurred and package the logs. You will find the ZIP in the Logy-k-odeslani folder in your home folder.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><p class="num">2</p><h3>Write to us</h3><p>Use the button above to open an email with an outline. Describe what happened and when, and attach the ZIP. If the file is larger than 20 MB, select fewer nights in the Log manager.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><p class="num">3</p><h3>We will reply</h3><p>We will reply by email. If we need more details, we will let you know.</p></div></li></ol>
+  </section>
+  <section class="section">
+    <h2>What the logs contain</h2>
+    <p>Records from the Alidade programs, PHD2 and INDI, the system log and details of your setup. They contain no passwords. They may, however, include for example your observing site location from the mount settings or WiFi network names. We use the logs only to find the cause and delete them once the problem is solved, within 3 months at the latest. More on the <a href="/en/privacy/">Data processing</a> page.</p>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

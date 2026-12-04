@@ -399,3 +399,8 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
   .jnav-wrap{grid-template-columns:1fr;margin-top:64px}
   .jnav-wrap > span:empty{display:none}
 }
+/* Hlášení chyb (gen_bugs.py) */
+.bg-mail{gap:10px}
+.bg-mail svg{width:20px;height:20px}
+.bg-note{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--star-300)}
+.bg a:not([class]){color:var(--nebula);text-underline-offset:3px}

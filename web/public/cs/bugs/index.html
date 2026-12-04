@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hlášení chyb – Alidade</title>
+<meta name="description" content="Narazili jste v Alidade na problém? Pošlete nám popis a logy z desky.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/bugs/"><link rel="alternate" hreflang="cs" href="/cs/bugs/"><link rel="alternate" hreflang="x-default" href="/en/bugs/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/cs/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Hlavní menu"><a class="nav-reg" href="/cs/register/">Registrace desky</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/cs/why/">Proč Alidade</a><a href="/cs/features/">Funkce</a></div></div><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Začínáme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Začínáme</p><a href="/cs/hardware/">Hardware</a><a href="/cs/download/">Ke stažení</a><a href="/cs/install/">Instalace</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-dev">Vývoj<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-dev"><p class="nav-gname">Vývoj</p><a href="/cs/status/">Stav vývoje</a><a href="/cs/bugs/" aria-current="page">Hlášení chyb</a></div></div></nav>
+  <a class="reg-btn" href="/cs/register/">Registrace desky</a>
+  <nav class="lang" aria-label="Language"><a href="/en/bugs/">EN</a><a href="/cs/bugs/" aria-current="page">CZ</a></nav>
+</header>
+<main class="page bg">
+  <section class="section">
+    <p class="label">Hlášení chyb</p>
+    <h1>Narazili jste na problém?</h1>
+    <p class="lead">Alidade je ve vývoji a chyby se stávají. Pošlete nám popis a logy z desky, s nimi najdeme příčinu mnohem rychleji.</p>
+    <a class="btn-primary bg-mail" href="mailto:support@alidade.info?subject=Hl%C3%A1%C5%A1en%C3%AD%20chyby%20Alidade&body=K%C3%B3d%20desky%20%28pokud%20ho%20zn%C3%A1te%29%3A%0ADeska%20a%20syst%C3%A9m%20%28Rock%20Pi%204A%20/%20Raspberry%20Pi%205%29%3A%0A%0ACo%20se%20stalo%3A%0A%0AKdy%20%28datum%2C%20p%C5%99ibli%C5%BEn%C3%BD%20%C4%8Das%29%3A%0A%0ACo%20jste%20u%C5%BE%20zkou%C5%A1eli%3A%0A%0A---%0ANezapome%C5%88te%20p%C5%99ilo%C5%BEit%20ZIP%20ze%20Spr%C3%A1vce%20log%C5%AF%20%28slo%C5%BEka%20Logy-k-odeslani%29.%0A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Napsat e-mail</a>
+    <p class="bg-note">Tlačítko otevře e-mail na <a href="mailto:support@alidade.info">support@alidade.info</a> s předvyplněnou osnovou. Nezapomeňte přiložit ZIP s logy.</p>
+  </section>
+  <section class="section">
+    <h2>Jak problém nahlásit</h2>
+    <ol class="dl-steps"><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span><div><p class="num">1</p><h3>Zabalte logy</h3><p>Otevřete program Správce logů (menu Alidade → Systém), vyberte noci, kdy se problém objevil, a logy zabalte. ZIP najdete ve složce Logy-k-odeslani ve vaší domovské složce.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><p class="num">2</p><h3>Napište nám</h3><p>Tlačítkem výše otevřete e-mail s osnovou. Doplňte, co se stalo a kdy, a přiložte ZIP. Pokud je soubor větší než 20 MB, vyberte ve Správci logů méně nocí.</p></div></li><li class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><p class="num">3</p><h3>Odpovíme vám</h3><p>Odpovíme e-mailem. Když budeme potřebovat něco doplnit, napíšeme vám.</p></div></li></ol>
+  </section>
+  <section class="section">
+    <h2>Co logy obsahují</h2>
+    <p>Záznamy programů Alidade, PHD2 a INDI, systémový log a údaje o sestavě. Hesla v nich nejsou. Mohou ale obsahovat například polohu stanoviště z nastavení montáže nebo názvy WiFi sítí. Logy použijeme jen k hledání příčiny a smažeme je po vyřešení problému, nejpozději do 3 měsíců. Více na stránce <a href="/cs/privacy/">Zpracování údajů</a>.</p>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
