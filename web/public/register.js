@@ -57,7 +57,8 @@
           var a = document.createElement("strong"); a.textContent = em.value.trim();
           var p = document.getElementById("rg-ok-p");
           var parts = m("okp").split("{mail}");
-          p.textContent = parts[0]; p.appendChild(a); p.appendChild(document.createTextNode(parts[1] || ""));
+          // text je z naší stránky (data-m-okp, může obsahovat odkaz na kontakt), e-mail žadatele jen jako text
+          p.innerHTML = parts[0]; p.appendChild(a); p.insertAdjacentHTML("beforeend", parts[1] || "");
           ok.hidden = false; ok.focus();
           return;
         }

@@ -351,3 +351,4 @@ pre.code code{font:inherit}
 @media (max-width:1099px){.site-head.home-head .reg-btn{display:inline-flex}}
 .site-head.home-head .reg-btn{margin-right:0}
 @media (min-width:1100px) and (max-width:1199px){.mainnav a{padding:10px 9px}}
+.rg-ok a{color:var(--nebula)}

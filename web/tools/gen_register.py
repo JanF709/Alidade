@@ -31,7 +31,7 @@ S = {
  f_note="Poznámka", f_opt="nepovinné",
  f_priv="Odesláním berete na vědomí, jak s údaji nakládáme: {priv}.",
  f_send="Odeslat registraci", f_sending="Odesílám…",
- ok_h="Děkujeme, registraci jsme přijali", ok_p="Licenci pošleme na adresu {mail}. Pokud do několika dnů nepřijde, podívejte se prosím i do složky s nevyžádanou poštou.",
+ ok_h="Děkujeme, registraci jsme přijali", ok_p="Licenci pošleme na adresu {mail}. Pokud do 24 hodin nepřijde, podívejte se prosím do složky s nevyžádanou poštou, případně nás kontaktujte na {info}.",
  e_code="Zkontrolujte kód desky, má tvar XXXX-XXXX-XXXX.", e_name="Vyplňte jméno.", e_mail="Zkontrolujte e-mail.",
  e_bot="Potvrďte prosím ověření, že nejste robot.",
  e_fail="Registraci se teď nepodařilo odeslat. Zkuste to prosím později, nebo nám napište na {m} a uveďte kód desky.",
@@ -70,7 +70,7 @@ S = {
  f_note="Note", f_opt="optional",
  f_priv="By sending the form you acknowledge how we handle your data: {priv}.",
  f_send="Send registration", f_sending="Sending…",
- ok_h="Thank you, we have received your registration", ok_p="We will send the licence to {mail}. If it has not arrived within a few days, please also check your spam folder.",
+ ok_h="Thank you, we have received your registration", ok_p="We will send the licence to {mail}. If it has not arrived within 24 hours, please check your spam folder, or contact us at {info}.",
  e_code="Please check the board code; it looks like XXXX-XXXX-XXXX.", e_name="Please enter your name.", e_mail="Please check your email address.",
  e_bot="Please complete the check that you are not a robot.",
  e_fail="The registration could not be sent right now. Please try again later, or email us at {m} with your board code.",
@@ -117,7 +117,7 @@ def register(lang, t):
                     for i, (h, p) in enumerate(t["steps"], 1))
     msgs = dict(code=t["e_code"], name=t["e_name"], mail=t["e_mail"], bot=t["e_bot"],
                 fail=t["e_fail"].replace("{m}", mail_a(MAIL)), sending=t["f_sending"], send=t["f_send"],
-                okp=t["ok_p"])
+                okp=t["ok_p"].replace("{info}", mail_a("info@alidade.info")))
     data = " ".join(f'data-m-{k}="{v.replace(chr(34), "&quot;")}"' for k, v in msgs.items())
     return head(lang, "register", t["title"], t["desc"]) + header(lang, "register") + f'''<main class="page rg">
   <section class="section">
