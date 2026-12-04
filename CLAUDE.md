@@ -14,7 +14,7 @@ web/public/cs/…      české stránky (stejná struktura jako en)
 web/public/404.html  stránka „nenalezeno“ (dvojjazyčná)
 web/public/style.css barvy, písma (@font-face), rozložení, hvězdy
 web/public/stars.js  třpytivé hvězdy + občasná padající hvězda
-web/public/logo.svg  vektorové logo (znak), barva #eef2f9 — pro velké velikosti (úvodní stránka)
+web/public/logo.svg  vektorové logo (znak), barva #eef2f9 — pro velké velikosti (úvodní stránka); kružnice je skutečný `<circle>` s obrysem 18 jednotek (~1,8 px při 160 px), ne obkreslená cesta — tenčí (~1 px) se na monitorech 1× rozmazávala vyhlazením (4.12.2026)
 web/public/logo-small.svg  tučnější znak pro malé velikosti (hlavička 36 px)
 web/public/favicon.svg     ikona záložky: znak na tmavém kruhu (čitelná na světlé i tmavé liště) + favicon-32.png, apple-touch-icon.png
 web/public/page.css  rozložení a komponenty vnitřních stránek (hlavička, sekce, karty, schémata)
