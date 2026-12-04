@@ -12,9 +12,10 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 
-# Turnstile: veřejný klíč widgetu. Do vytvoření skutečného widgetu testovací klíč Cloudflaru
-# (vždy projde) — na ostrý web jen se skutečným klíčem (a secret TURNSTILE_SECRET ve Workeru).
-SITEKEY = "1x00000000000000000000AA"
+# Turnstile: veřejný klíč widgetu „Registrace desky“ (hostname alidade.info, Managed; 4.12.2026).
+# Tajný klíč je secret TURNSTILE_SECRET ve Workeru alidade. Mimo alidade.info (náhled) přepne
+# register.js na testovací klíč Cloudflaru a Worker náhledu ověřuje testovacím secretem.
+SITEKEY = "0x4AAAAAAGgM5AUNH8DuVOak"
 UPDATED = {"cs": "4. 12. 2026", "en": "4 December 2026"}
 MAIL = "accounts@alidade.info"
 

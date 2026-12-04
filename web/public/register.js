@@ -4,6 +4,10 @@
 (function () {
   var f = document.getElementById("rg-form");
   if (!f) return;
+  // Turnstile: skutečný widget platí jen pro alidade.info; jinde (náhled workers.dev, místní test)
+  // testovací veřejný klíč Cloudflaru. Musí proběhnout před načtením api.js (ten je async).
+  var ts = f.querySelector(".cf-turnstile");
+  if (ts && !/(^|\.)alidade\.info$/.test(location.hostname)) ts.setAttribute("data-sitekey", "1x00000000000000000000AA");
   var RE_KOD = /^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/;
   var kod = document.getElementById("rg-kod");
   var err = document.getElementById("rg-err");

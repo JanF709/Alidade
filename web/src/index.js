@@ -12,7 +12,7 @@ const PRIJEMCE = "accounts@alidade.info";
 const ODESILATEL = { email: "registrace@alidade.info", name: "Alidade – registrace" };
 const RE_KOD = /^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/;
 const RE_MAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
-// Testovací tajný klíč Cloudflaru (vždy projde) — jen na náhledu, dokud není nastaven TURNSTILE_SECRET.
+// Testovací tajný klíč Cloudflaru (vždy projde) — vždy na náhledu; ostrý web bere secret TURNSTILE_SECRET.
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
 
 function jazyk(request) {
@@ -43,7 +43,8 @@ async function registrace(request, env) {
   if (!RE_MAIL.test(email)) return json({ ok: false, field: "email" }, 400);
 
   // Turnstile
-  const secret = env.TURNSTILE_SECRET || (env.SITE_ENV === "preview" ? TURNSTILE_TEST_SECRET : "");
+  // Náhled (workers.dev) skutečný widget mít nemůže (Turnstile jen pro alidade.info) → testovací klíč.
+  const secret = env.SITE_ENV === "preview" ? TURNSTILE_TEST_SECRET : (env.TURNSTILE_SECRET || "");
   if (!secret) return json({ ok: false, error: "turnstile-config" }, 503);
   const token = String(fd.get("cf-turnstile-response") || "");
   if (!token) return json({ ok: false, field: "bot" }, 400);
