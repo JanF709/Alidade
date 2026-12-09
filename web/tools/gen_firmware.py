@@ -4,7 +4,9 @@ Nahrání firmwaru do ESP32-C3 přímo z prohlížeče (Web Serial) knihovnou ES
 uložená na webu v public/vendor/esp-web-tools/ (nic se nenačítá z cizích serverů).
 Firmware: public/firmware/esp-focus/<verze>/ — manifest.json + části podle flash_args z Arduino IDE
 (zavaděč 0x0, oddíly 0x8000, boot_app0 0xE000, program 0x10000). merged.bin se NEPOUŽÍVÁ: přepsal by
-oblast NVS (0x9000) a uživatel by přišel o uloženou pozici a nastavení. new_install_prompt_erase = false.
+oblast NVS (0x9000) a uživatel by přišel o uloženou pozici a nastavení.
+new_install_prompt_erase MUSÍ být true: knihovna pak ukáže okno „Erase device“ s nezaškrtnutým políčkem (Next = bez mazání).
+S false knihovna paměť smaže VŽDY, bez ptaní (ověřeno 9.12.2026 — pozice 1234 → 0).
 Manifest má jen chipFamily ESP32-C3 → jiné čipy nástroj odmítne (desku ale nepozná, proto poznámka o Super Mini).
 Stav: beta (Honza 9.12.2026), STEP/DIR — rychlosti se ladí; zapojení zatím nezveřejňovat."""
 import os, sys, hashlib
@@ -45,11 +47,11 @@ S = {
  not_allowed="Nahrávání funguje jen přes zabezpečené připojení (https).",
  steps=["Desku ESP32-C3 Super Mini připojte k počítači datovým USB kabelem.",
         "Klikněte na Nahrát firmware a vyberte port desky (USB JTAG/serial debug unit).",
-        "Potvrďte instalaci (Install) a počkejte, až se nahrávání dokončí. Pak desku odpojte a znovu připojte."],
+        "V okně Erase device nechte políčko nezaškrtnuté a klikněte na Next. Potvrďte instalaci (Install) a počkejte, až se nahrávání dokončí. Pak desku odpojte a znovu připojte."],
  req_h="Co je potřeba vědět",
  req=["Prohlížeč Google Chrome nebo Microsoft Edge na počítači. Z iPhonu ani iPadu to nejde.",
       "Firmware je určený pro desku ESP32-C3 Super Mini. Jiné čipy než ESP32-C3 nahrávání odmítne.",
-      "Při aktualizaci zůstane v desce uložená pozice i nastavení.",
+      "Při aktualizaci zůstane v desce uložená pozice i nastavení. Zaškrtnutím Erase device byste je smazali.",
       "Okno pro nahrávání je jen v angličtině."],
  s3=("wiring", "03", "Zapojení", None),
  wiring_h="Schéma zapojení připravujeme",
@@ -74,11 +76,11 @@ S = {
  not_allowed="Installing only works over a secure connection (https).",
  steps=["Connect the ESP32-C3 Super Mini board to your computer with a data USB cable.",
         "Click Install firmware and choose the board's port (USB JTAG/serial debug unit).",
-        "Confirm the installation (Install) and wait until it finishes. Then unplug the board and plug it in again."],
+        "In the Erase device window leave the box unticked and click Next. Confirm the installation (Install) and wait until it finishes. Then unplug the board and plug it in again."],
  req_h="Good to know",
  req=["Google Chrome or Microsoft Edge on a computer. It does not work from an iPhone or iPad.",
       "The firmware is made for the ESP32-C3 Super Mini board. The installer refuses chips other than the ESP32-C3.",
-      "When you update, the position and settings stored in the board are kept.",
+      "When you update, the position and settings stored in the board are kept. Ticking Erase device would delete them.",
       "The installation window is in English only."],
  s3=("wiring", "03", "Wiring", None),
  wiring_h="Wiring diagram in preparation",
