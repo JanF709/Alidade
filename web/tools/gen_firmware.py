@@ -8,6 +8,7 @@ oblast NVS (0x9000) a uživatel by přišel o uloženou pozici a nastavení.
 new_install_prompt_erase MUSÍ být true: knihovna pak ukáže okno „Erase device“ s nezaškrtnutým políčkem (Next = bez mazání).
 S false knihovna paměť smaže VŽDY, bez ptaní (ověřeno 9.12.2026 — pozice 1234 → 0).
 Manifest má jen chipFamily ESP32-C3 → jiné čipy nástroj odmítne (desku ale nepozná, proto poznámka o Super Mini).
+Licence: „součástí Alidade, pro osobní použití zdarma“, zdrojový kód se nezveřejňuje, ASCOM nezmiňovat (Honza 9.12.2026).
 Stav: beta (Honza 9.12.2026), STEP/DIR — rychlosti se ladí; zapojení zatím nezveřejňovat."""
 import os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +54,8 @@ S = {
  req=["Prohlížeč Google Chrome nebo Microsoft Edge na počítači. Z iPhonu ani iPadu to nejde.",
       "Firmware je určený pro desku ESP32-C3 Super Mini. Jiné čipy než ESP32-C3 nahrávání odmítne.",
       "Při aktualizaci bez Erase device zůstane v desce uložená pozice i nastavení. Se zaškrtnutým Erase device se smažou a focuser je potřeba znovu srovnat.",
-      "Okno pro nahrávání je jen v angličtině."],
+      "Okno pro nahrávání je jen v angličtině.",
+      "Firmware je součástí Alidade a pro osobní použití je zdarma."],
  s3=("wiring", "03", "Zapojení", None),
  wiring_h="Schéma zapojení připravujeme",
  wiring_p="Zapojení desky, driveru, motoru a čidla zveřejníme spolu s ověřenou verzí firmwaru. Ovládání focuseru ukazuje stránka {feat}.",
@@ -83,7 +85,8 @@ S = {
  req=["Google Chrome or Microsoft Edge on a computer. It does not work from an iPhone or iPad.",
       "The firmware is made for the ESP32-C3 Super Mini board. The installer refuses chips other than the ESP32-C3.",
       "When you update without Erase device, the position and settings stored in the board are kept. With Erase device ticked they are deleted and the focuser has to be set up again.",
-      "The installation window is in English only."],
+      "The installation window is in English only.",
+      "The firmware is part of Alidade and is free for personal use."],
  s3=("wiring", "03", "Wiring", None),
  wiring_h="Wiring diagram in preparation",
  wiring_p="We will publish the wiring of the board, driver, motor and sensor together with a tested firmware version. The {feat} page shows how the focuser is controlled.",
