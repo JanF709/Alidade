@@ -6,15 +6,15 @@ T = {
  "cs": dict(c3="ESP32-C3 Super Mini", usb="USB-C → počítač Alidade (napájení a data)",
             drv="Driver DRV8825", shield="červený shield", dip="Mikrokrok (DIP)", dip_116="1/16: OFF · OFF · ON",
             vref="Vref ≈ 0,35 V", motor="NEMA17", coil_a="cívka A", coil_b="cívka B",
-            psu="Zdroj 12 V", sht="SHT40", sht_sub="teplota a vlhkost", pull="4,7 kΩ",
+            psu="Zdroj motoru", sht="SHT40", sht_sub="teplota a vlhkost", pull="4,7 kΩ",
             sel="propojka SEL", sel_sub="s propojkou = STEP/DIR", sel_free="bez propojky = ULN2003", gnd_note="Všechny GND jsou propojené (společná zem).", gnd_note_uln="Zem zdroje motoru a zem ESP32-C3 musí být společná.",
-            uln="Driver ULN2003", uln_sub="deska s konektorem motoru", motor2="28BYJ-48", psu2="Zdroj 5 V nebo 12 V", psu2_sub="podle napětí motoru", cable="kabel motoru (5 vodičů)"),
+            uln="Driver ULN2003", uln_sub="deska s konektorem motoru", motor2="28BYJ-48", psu2="Zdroj motoru", psu2_sub="", cable="kabel motoru (5 vodičů)"),
  "en": dict(c3="ESP32-C3 Super Mini", usb="USB-C → Alidade computer (power and data)",
             drv="DRV8825 driver", shield="red shield", dip="Microstep (DIP)", dip_116="1/16: OFF · OFF · ON",
             vref="Vref ≈ 0.35 V", motor="NEMA17", coil_a="coil A", coil_b="coil B",
-            psu="12 V supply", sht="SHT40", sht_sub="temperature and humidity", pull="4.7 kΩ",
+            psu="Motor supply", sht="SHT40", sht_sub="temperature and humidity", pull="4.7 kΩ",
             sel="SEL jumper", sel_sub="jumper on = STEP/DIR", sel_free="no jumper = ULN2003", gnd_note="All GND connections are joined (common ground).", gnd_note_uln="The motor supply ground and the ESP32-C3 ground must be common.",
-            uln="ULN2003 driver", uln_sub="board with motor connector", motor2="28BYJ-48", psu2="5 V or 12 V supply", psu2_sub="to match the motor", cable="motor cable (5 wires)"),
+            uln="ULN2003 driver", uln_sub="board with motor connector", motor2="28BYJ-48", psu2="Motor supply", psu2_sub="", cable="motor cable (5 wires)"),
 }
 
 def schema(lang, variant="stepdir"):
@@ -77,13 +77,11 @@ def schema(lang, variant="stepdir"):
         # zdroj
         px, pyy = sx + 20, sy + sh + 46
         o.append(f'<rect class="box" x="{px-15}" y="{pyy}" width="210" height="52" rx="8"/>')
-        o.append(text(px + 90, pyy + 23, d["psu2"], "t", "middle"))
-        o.append(text(px + 90, pyy + 42, d["psu2_sub"], "sub", "middle"))
+        o.append(text(px + 90, pyy + 31, d["psu2"], "t", "middle"))
         o.append(f'<path class="ln" d="M{px+40} {pyy}V{sy+sh}"/>' + dot(px + 40, sy + sh))
         o.append(f'<path class="ln" d="M{px+140} {pyy}V{sy+sh}"/>' + dot(px + 140, sy + sh))
-        o.append(text(px + 48, sy + sh + 22, "+", "port"))
-        o.append(text(px + 148, sy + sh + 22, "−", "port"))
-        o.append(text(px + 90, sy + sh - 14, "5–12V", "port", "middle"))
+        o.append(text(px + 48, sy + sh + 22, "VCC (+)", "port"))
+        o.append(text(px + 148, sy + sh + 22, "GND (−)", "port"))
         o.append(f'<path class="ln" d="M{px+140} {sy+sh+34}H{px+240}"/>' + f'<circle class="jn" cx="{px+140}" cy="{sy+sh+34}" r="3.5"/>' + gnd(px + 240, sy + sh + 34))
         yg = py(1)
         o.append(f'<path class="ln" d="M{cx} {yg}H{cx-110}"/>' + gnd(cx - 110, yg))
@@ -133,7 +131,7 @@ def schema(lang, variant="stepdir"):
         o.append(text(px + 90, pyy + 28, d["psu"], "t", "middle"))
         o.append(f'<path class="ln" d="M{px+40} {pyy}V{sy+sh}"/>' + dot(px + 40, sy + sh))
         o.append(f'<path class="ln" d="M{px+140} {pyy}V{sy+sh}"/>' + dot(px + 140, sy + sh))
-        o.append(text(px + 48, sy + sh + 22, "9V  (+)", "port"))
+        o.append(text(px + 48, sy + sh + 22, "VCC (+)", "port"))
         o.append(text(px + 148, sy + sh + 22, "GND (−)", "port"))
 
     # ---- SHT40 + pull-upy
