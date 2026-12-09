@@ -65,7 +65,7 @@ S = {
     ("gamepad", "gamepad", "Gamepad", "Montáž i ostření ovládáte ovladačem 8BitDo Zero 2 přes Bluetooth. Po spuštění je zamčený, tlačítko STOP funguje vždy.", False),
   ]),
   ("focus", "03", "Ostření", "Ostření s okamžitou zpětnou vazbou, ručně i automaticky.", None, [
-    ("focuser", "focus", "Motorové ostření", "Okno pro ostření s protokolem Moonlite: hrubý, normální a jemný krok, jízda na pozici, limity a STOP. Ovládat jde i gamepadem.", False),
+    ("focuser", "focus", "Motorové ostření", "Okno ostření s protokolem Moonlite: hrubý, normální a jemný krok, jízda na pozici, limity a STOP. Ovládat jde i gamepadem.", False),
     ("bahtinov", "mask", "Bahtinov asistent", "Ve snímači vyhodnotí snímek hvězdy přes Bahtinovovu masku a ukáže odchylku v pixelech. Nalezené paprsky jsou vidět přímo v náhledu.", False),
     ("autofokus", "auto", "Autofokus", "Zaostří sám podle Bahtinovovy masky nebo podle velikosti hvězd (HFR).\n\nPro každý dalekohled si udělá vlastní kalibraci.", True),
     ("rosa", "drop", "Hlídání rosy", "Součást okna ostření. Naše řídicí jednotka ostření má čidlo teploty a vlhkosti: okno ukazuje rosný bod, sleduje trend a včas upozorní, že hrozí orosení.", False),
@@ -127,7 +127,7 @@ S = {
     ("polemaster", "polar", "PoleMaster", "Optionally installs the polar alignment program for the PoleMaster camera from QHYCCD.", False),
   ]),
   ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Canon EOS cameras supported. CMOS astro cameras in preparation.", [
-    ("snimac", "seq", "Capture", "Exposures from fractions of a second to long BULB times, continuous capture until STOP and an end-time estimate from real timings. Frames are saved as RAW into folders by night and target.", False),
+    ("snimac", "seq", "Capture program", "Exposures from fractions of a second to long BULB times, continuous capture until STOP and an end-time estimate from real timings. Frames are saved as RAW into folders by night and target.", False),
     ("profily", "layers", "Profiles and combinations", "Six named capture profiles. The Combination button interleaves frames from several profiles round by round, for example for a nebula core at different exposures.", False),
     ("nahled", "preview", "Preview and clipping", "Frame preview with a loupe, an indicative colour preview and a warning about saturated stars. Drag a frame from disk onto the preview to check it.", False),
     ("prohlizec", "images", "Image viewer", "Browse captured RAW frames right on the board. Filter by exposure, ISO, sensor temperature or night, compare frames and set aside the failed ones.", False),

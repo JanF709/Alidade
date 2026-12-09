@@ -53,7 +53,7 @@ S = {
   ("We will reply", "We will reply by email. If we need more details, we will let you know."),
  ],
  logs_h="What the logs contain",
- logs="Records from the Alidade programs, PHD2 and INDI, the system log and details of your setup. They contain no passwords. They may, however, include for example your observing site location from the mount settings or WiFi network names. We use the logs only to find the cause and delete them once the problem is solved, within 3 months at the latest. More on the {priv} page.",
+ logs="Records from the Alidade programs, PHD2 and INDI, the system log and details of your setup. They contain no passwords. They may, however, include for example your observing site location from the mount settings or Wi-Fi network names. We use the logs only to find the cause and delete them once the problem is solved, within 3 months at the latest. More on the {priv} page.",
  priv="Data processing",
  subject="Alidade bug report",
  body="Board code (if you know it):\nBoard and system (Rock Pi 4A / Raspberry Pi 5):\n\nWhat happened:\n\nWhen (date, approximate time):\n\nWhat you have already tried:\n\n---\nRemember to attach the ZIP from the Log manager (Správce logů, folder Logy-k-odeslani).\n",

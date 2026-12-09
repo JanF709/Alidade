@@ -16,7 +16,7 @@ from common import head, header, foot, nbsp, write
 # Tajný klíč je secret TURNSTILE_SECRET ve Workeru alidade. Mimo alidade.info (náhled) přepne
 # register.js na testovací klíč Cloudflaru a Worker náhledu ověřuje testovacím secretem.
 SITEKEY = "0x4AAAAAAGgM5AUNH8DuVOak"
-UPDATED = {"cs": "4. 12. 2026", "en": "4 December 2026"}
+UPDATED = {"cs": "9. 12. 2026", "en": "9 December 2026"}
 MAIL = "accounts@alidade.info"
 
 S = {
@@ -51,8 +51,8 @@ S = {
  p_upd="Naposledy aktualizováno",
  p_sec=[
   ("Kdo údaje zpracovává", ["Jan Filip, autor programů Alidade. Kontakt: {info}."]),
-  ("Jaké údaje", ["Jméno, e-mailová adresa a kód desky. Případně i to, co sami napíšete do poznámky.", "Když nahlásíte chybu, také obsah vaší zprávy a přiložené logy z desky."]),
-  ("K čemu je používáme", ["Vydání licence pro vaši desku.", "Evidence registrovaných desek.", "Informace k aktualizacím programů Alidade.", "Hledání příčiny nahlášených chyb."]),
+  ("Jaké údaje", ["Jméno, e-mailová adresa a kód desky. Případně i to, co sami napíšete do poznámky.", "Když nahlásíte chybu, také obsah vaší zprávy a přiložené logy z desky.", "Když nám napíšete e-mail, vaši adresu a obsah zprávy."]),
+  ("K čemu je používáme", ["Vydání licence pro vaši desku.", "Evidence registrovaných desek.", "Informace k aktualizacím programů Alidade.", "Hledání příčiny nahlášených chyb.", "Odpověď na vaše dotazy."]),
   ("Jak dlouho je uchováváme", ["Dokud nepožádáte o jejich smazání. Stačí napsat na {info}.", "Logy z hlášení chyb smažeme po vyřešení problému, nejpozději do 3 měsíců."]),
   ("Komu je předáváme", ["Údaje nikomu nepředáváme. Technicky je zpracovávají Cloudflare (provoz webu, ochrana formuláře proti robotům a odeslání formuláře) a Seznam (e-mailová schránka)."]),
   ("Web", ["Web nepoužívá cookies ani nástroje pro sledování návštěvnosti. Písma jsou uložená přímo u webu. Formulář registrace chrání Cloudflare Turnstile, který kvůli ověření zpracovává technické údaje o prohlížeči."]),
@@ -89,8 +89,8 @@ S = {
  p_upd="Last updated",
  p_sec=[
   ("Who processes the data", ["Jan Filip, author of the Alidade programs. Contact: {info}."]),
-  ("What data", ["Name, email address and board code, plus anything you write in the note.", "When you report a bug, also the content of your message and the logs from your board that you attach."]),
-  ("What we use it for", ["Issuing the licence for your board.", "Keeping a record of registered boards.", "Information about updates to the Alidade programs.", "Finding the cause of reported bugs."]),
+  ("What data", ["Name, email address and board code, plus anything you write in the note.", "When you report a bug, also the content of your message and the logs from your board that you attach.", "When you email us, your address and the content of your message."]),
+  ("What we use it for", ["Issuing the licence for your board.", "Keeping a record of registered boards.", "Information about updates to the Alidade programs.", "Finding the cause of reported bugs.", "Replying to your questions."]),
   ("How long we keep it", ["Until you ask us to delete it. Just write to {info}.", "Logs from bug reports are deleted once the problem is solved, within 3 months at the latest."]),
   ("Who we share it with", ["We do not share your data with anyone. Technically it is processed by Cloudflare (website hosting, protecting the form against bots and sending the form) and Seznam (email mailbox)."]),
   ("Website", ["The website uses no cookies and no visitor tracking tools. Fonts are hosted on the website itself. The registration form is protected by Cloudflare Turnstile, which processes technical browser data for the check."]),
@@ -179,7 +179,7 @@ def privacy(lang, t):
     <p class="label">{t["p_label"]}</p>
     <h1>{t["p_h1"]}</h1>
     <p class="lead">{t["p_lead"]}</p>
-    <p class="dv-upd">{t["p_upd"]}: <time datetime="2026-12-04">{UPDATED[lang]}</time></p>
+    <p class="dv-upd">{t["p_upd"]}: <time datetime="2026-12-09">{UPDATED[lang]}</time></p>
   </section>
   <section class="section pv-body">
 {secs}  </section>
