@@ -11,6 +11,7 @@ PAGES = [
     ("hardware", "Hardware", "Hardware"),
     ("download", "Ke stažení", "Download"),
     ("install", "Instalace", "Installation"),
+    ("firmware", "Firmware focuseru", "Focuser firmware"),
     ("status", "Stav vývoje", "Development status"),
     ("bugs", "Hlášení chyb", "Bug reports"),
 ]
@@ -18,7 +19,7 @@ PAGES = [
 # Novou stránku přidat do PAGES i do jedné skupiny (skupina „Vývoj“ je pro Stav vývoje, Hlášení chyb, později Hledáme testery).
 GROUPS = [
     ("about", "Alidade", "Alidade", ["why", "features"]),
-    ("start", "Začínáme", "Get started", ["hardware", "download", "install"]),
+    ("start", "Začínáme", "Get started", ["hardware", "download", "install", "firmware"]),
     # Vývoj: věci kolem vývoje (Honza 4.12.2026) — později i „Hledáme testery“
     ("dev", "Vývoj", "Development", ["status", "bugs"]),
 ]

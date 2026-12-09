@@ -1,0 +1,147 @@
+"""Stránka Firmware focuseru / Focuser firmware (public/{en,cs}/firmware/). Texty CS/EN jsou tady, HTML se generuje:
+    python3 web/tools/gen_firmware.py
+Nahrání firmwaru do ESP32-C3 přímo z prohlížeče (Web Serial) knihovnou ESP Web Tools 10.5.2 (Apache-2.0),
+uložená na webu v public/vendor/esp-web-tools/ (nic se nenačítá z cizích serverů).
+Firmware: public/firmware/esp-focus/<verze>/ — manifest.json + části podle flash_args z Arduino IDE
+(zavaděč 0x0, oddíly 0x8000, boot_app0 0xE000, program 0x10000). merged.bin se NEPOUŽÍVÁ: přepsal by
+oblast NVS (0x9000) a uživatel by přišel o uloženou pozici a nastavení. new_install_prompt_erase = false.
+Manifest má jen chipFamily ESP32-C3 → jiné čipy nástroj odmítne (desku ale nepozná, proto poznámka o Super Mini).
+Stav: beta (Honza 9.12.2026), STEP/DIR — rychlosti se ladí; zapojení zatím nezveřejňovat."""
+import os, sys, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import head, header, foot, nbsp, write, PUBLIC
+
+FW_VER = "0.4"
+MANIFEST = f"/firmware/esp-focus/{FW_VER}/manifest.json"
+
+I = {
+ "down": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ "chip": '<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/>',
+ "proto": '<path d="M4 7h16M4 12h10M4 17h13"/>',
+ "motor": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>',
+ "drop": '<path d="M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3z"/>',
+ "mem": '<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+ "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ "wire": '<path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5"/><circle cx="4" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/>',
+}
+def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
+
+S = {
+"cs": dict(
+ title="Firmware focuseru – Alidade",
+ desc="Firmware ESP-Focus pro motorové ostření nahrajete do desky ESP32-C3 Super Mini přímo z prohlížeče, bez Arduino IDE.",
+ label="Firmware focuseru", h1="Firmware focuseru", beta="Beta",
+ lead="Firmware ESP-Focus pro motorové ostření nahrajete do desky ESP32-C3 Super Mini přímo z této stránky, bez Arduino IDE.",
+ n="03",
+ s1=("what", "01", "Co firmware umí", None),
+ shot_alt="Okno programu Focuser v Alidade",
+ what=[("proto", "Protokol Moonlite", "Ovládá ho program Focuser v Alidade i další programy, které Moonlite znají, například INDI nebo ASCOM."),
+       ("motor", "Motor", "Motor 28BYJ-48 s driverem ULN2003. Krokový motor NEMA17 přes driver STEP/DIR (DRV8825) je ve firmwaru také, rychlosti pro něj ale ještě ladíme."),
+       ("drop", "Teplota a rosný bod", "S volitelným čidlem SHT40 posílá teplotu a vlhkost. Program Focuser z nich počítá rosný bod a varuje před rosením optiky."),
+       ("mem", "Pamatuje si pozici", "Pozice a nastavení zůstanou uložené v desce i po vypnutí.")],
+ s2=("flash", "02", "Nahrání firmwaru", "Stačí počítač s prohlížečem a USB kabel."),
+ btn="Nahrát firmware", ver="ESP-Focus " + FW_VER,
+ unsupported="Tento prohlížeč nahrávání nepodporuje. Otevřete stránku v Google Chrome nebo Microsoft Edge na počítači.",
+ not_allowed="Nahrávání funguje jen přes zabezpečené připojení (https).",
+ steps=["Desku ESP32-C3 Super Mini připojte k počítači datovým USB kabelem.",
+        "Klikněte na Nahrát firmware a vyberte port desky (USB JTAG/serial debug unit).",
+        "Potvrďte instalaci (Install) a počkejte, až se nahrávání dokončí. Pak desku odpojte a znovu připojte."],
+ req_h="Co je potřeba vědět",
+ req=["Prohlížeč Google Chrome nebo Microsoft Edge na počítači. Z iPhonu ani iPadu to nejde.",
+      "Firmware je určený pro desku ESP32-C3 Super Mini. Jiné čipy než ESP32-C3 nahrávání odmítne.",
+      "Při aktualizaci zůstane v desce uložená pozice i nastavení.",
+      "Okno pro nahrávání je jen v angličtině."],
+ s3=("wiring", "03", "Zapojení", None),
+ wiring_h="Schéma zapojení připravujeme",
+ wiring_p="Zapojení desky, driveru, motoru a čidla zveřejníme spolu s ověřenou verzí firmwaru. Ovládání focuseru ukazuje stránka {feat}.",
+ links=dict(feat=("features", "Funkce")),
+),
+"en": dict(
+ title="Focuser firmware – Alidade",
+ desc="Install the ESP-Focus firmware for a motorised focuser onto an ESP32-C3 Super Mini board right from your browser, without the Arduino IDE.",
+ label="Focuser firmware", h1="Focuser firmware", beta="Beta",
+ lead="Install the ESP-Focus firmware for a motorised focuser onto an ESP32-C3 Super Mini board right from this page, without the Arduino IDE.",
+ n="03",
+ s1=("what", "01", "What the firmware does", None),
+ shot_alt="The Focuser window in Alidade",
+ what=[("proto", "Moonlite protocol", "It is controlled by the Focuser program in Alidade and by other programs that speak Moonlite, such as INDI or ASCOM."),
+       ("motor", "Motor", "A 28BYJ-48 motor with a ULN2003 driver. A NEMA17 stepper through a STEP/DIR driver (DRV8825) is also in the firmware, but we are still tuning its speeds."),
+       ("drop", "Temperature and dew point", "With the optional SHT40 sensor it reports temperature and humidity. The Focuser program calculates the dew point and warns you before the optics dew up."),
+       ("mem", "Remembers its position", "The position and settings stay stored in the board even when it is switched off.")],
+ s2=("flash", "02", "Installing the firmware", "All you need is a computer with a browser and a USB cable."),
+ btn="Install firmware", ver="ESP-Focus " + FW_VER,
+ unsupported="This browser cannot install firmware. Please open the page in Google Chrome or Microsoft Edge on a computer.",
+ not_allowed="Installing only works over a secure connection (https).",
+ steps=["Connect the ESP32-C3 Super Mini board to your computer with a data USB cable.",
+        "Click Install firmware and choose the board's port (USB JTAG/serial debug unit).",
+        "Confirm the installation (Install) and wait until it finishes. Then unplug the board and plug it in again."],
+ req_h="Good to know",
+ req=["Google Chrome or Microsoft Edge on a computer. It does not work from an iPhone or iPad.",
+      "The firmware is made for the ESP32-C3 Super Mini board. The installer refuses chips other than the ESP32-C3.",
+      "When you update, the position and settings stored in the board are kept.",
+      "The installation window is in English only."],
+ s3=("wiring", "03", "Wiring", None),
+ wiring_h="Wiring diagram in preparation",
+ wiring_p="We will publish the wiring of the board, driver, motor and sensor together with a tested firmware version. The {feat} page shows how the focuser is controlled.",
+ links=dict(feat=("features", "Features")),
+),
+}
+
+def top(sec, t):
+    key, num, h, intro = sec
+    p = f'<p class="muted">{intro}</p>' if intro else ''
+    return f'<div class="feat-top"><div><p class="label">{num} / {t["n"]}</p><h2 id="h-{key}">{h}</h2>{p}</div></div>'
+
+def section(sec, t, body):
+    return f'''  <section class="feat" id="{sec[0]}" aria-labelledby="h-{sec[0]}">
+    {top(sec, t)}
+    {body}
+  </section>
+'''
+
+def card(ic, h, p, cls="card"):
+    return f'<div class="{cls}"><span class="ico">{svg(ic)}</span><div><h3>{h}</h3><p>{p}</p></div></div>'
+
+def page(lang, t):
+    img = os.path.join(PUBLIC, "img", "features", "focuser.png")
+    v = hashlib.md5(open(img, "rb").read()).hexdigest()[:8]
+    shot = f'<figure class="fw-shot"><img src="/img/features/focuser.png?v={v}" alt="{t["shot_alt"]}" loading="lazy"></figure>'
+    s1 = (f'<div class="fw-what">{shot}<div class="fw-cards">'
+          + "".join(card(*c) for c in t["what"]) + '</div></div>')
+    steps = '<ol class="dl-list">' + "".join(f"<li>{x}</li>" for x in t["steps"]) + '</ol>'
+    req = '<ul class="in-list">' + "".join(f"<li>{x}</li>" for x in t["req"]) + '</ul>'
+    btn = (f'<esp-web-install-button manifest="{MANIFEST}">'
+           f'<button slot="activate" class="btn-primary">{svg("down")}{t["btn"]}</button>'
+           f'<p slot="unsupported" class="fw-warn">{t["unsupported"]}</p>'
+           f'<p slot="not-allowed" class="fw-warn">{t["not_allowed"]}</p>'
+           f'</esp-web-install-button>')
+    s2 = (f'<div class="dl-grid fw-flash"><div class="card card-accent col"><span class="avail fw-ver">{t["ver"]}</span>'
+          f'{steps}<div class="fw-btn">{btn}</div></div>'
+          f'<div class="card col"><h3>{t["req_h"]}</h3>{req}</div></div>')
+    s3 = card("wire", t["wiring_h"], t["wiring_p"], "card note-c")
+    return head(lang, "firmware", t["title"], t["desc"]) + header(lang, "firmware") + f'''<main class="page dl fw">
+  <section class="section">
+    <p class="label">{t["label"]}</p>
+    <span class="dev">{t["beta"]}</span>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{t["lead"]}</p>
+  </section>
+{section(t["s1"], t, s1)}{section(t["s2"], t, s2)}{section(t["s3"], t, s3)}</main>
+''' + foot('<script type="module" src="/vendor/esp-web-tools/install-button.js"></script>\n')
+
+def links(x, lang, L):
+    if isinstance(x, str):
+        for k, (p, name) in L.items():
+            x = x.replace("{" + k + "}", f'<a href="/{lang}/{p}/">{name}</a>')
+        return x
+    if isinstance(x, (list, tuple)): return type(x)(links(i, lang, L) for i in x)
+    if isinstance(x, dict): return {k: links(v, lang, L) for k, v in x.items()}
+    return x
+
+if __name__ == "__main__":
+    for lang, t in S.items():
+        L = t.pop("links")
+        if lang == "cs": t = nbsp(t)
+        t = links(t, lang, L)
+        write(lang, "firmware", page(lang, t))
+    print("ok")

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focuser firmware – Alidade</title>
+<meta name="description" content="Install the ESP-Focus firmware for a motorised focuser onto an ESP32-C3 Super Mini board right from your browser, without the Arduino IDE.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/firmware/"><link rel="alternate" hreflang="cs" href="/cs/firmware/"><link rel="alternate" hreflang="x-default" href="/en/firmware/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a class="nav-reg" href="/en/register/">Register board</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Get started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Get started</p><a href="/en/hardware/">Hardware</a><a href="/en/download/">Download</a><a href="/en/install/">Installation</a><a href="/en/firmware/" aria-current="page">Focuser firmware</a></div></div><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-dev">Development<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-dev"><p class="nav-gname">Development</p><a href="/en/status/">Development status</a><a href="/en/bugs/">Bug reports</a></div></div></nav>
+  <a class="reg-btn" href="/en/register/">Register board</a>
+  <nav class="lang" aria-label="Language"><a href="/en/firmware/" aria-current="page">EN</a><a href="/cs/firmware/">CZ</a></nav>
+</header>
+<main class="page dl fw">
+  <section class="section">
+    <p class="label">Focuser firmware</p>
+    <span class="dev">Beta</span>
+    <h1>Focuser firmware</h1>
+    <p class="lead">Install the ESP-Focus firmware for a motorised focuser onto an ESP32-C3 Super Mini board right from this page, without the Arduino IDE.</p>
+  </section>
+  <section class="feat" id="what" aria-labelledby="h-what">
+    <div class="feat-top"><div><p class="label">01 / 03</p><h2 id="h-what">What the firmware does</h2></div></div>
+    <div class="fw-what"><figure class="fw-shot"><img src="/img/features/focuser.png?v=61692c33" alt="The Focuser window in Alidade" loading="lazy"></figure><div class="fw-cards"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span><div><h3>Moonlite protocol</h3><p>It is controlled by the Focuser program in Alidade and by other programs that speak Moonlite, such as INDI or ASCOM.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></span><div><h3>Motor</h3><p>A 28BYJ-48 motor with a ULN2003 driver. A NEMA17 stepper through a STEP/DIR driver (DRV8825) is also in the firmware, but we are still tuning its speeds.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3z"/></svg></span><div><h3>Temperature and dew point</h3><p>With the optional SHT40 sensor it reports temperature and humidity. The Focuser program calculates the dew point and warns you before the optics dew up.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><h3>Remembers its position</h3><p>The position and settings stay stored in the board even when it is switched off.</p></div></div></div></div>
+  </section>
+  <section class="feat" id="flash" aria-labelledby="h-flash">
+    <div class="feat-top"><div><p class="label">02 / 03</p><h2 id="h-flash">Installing the firmware</h2><p class="muted">All you need is a computer with a browser and a USB cable.</p></div></div>
+    <div class="dl-grid fw-flash"><div class="card card-accent col"><span class="avail fw-ver">ESP-Focus 0.4</span><ol class="dl-list"><li>Connect the ESP32-C3 Super Mini board to your computer with a data USB cable.</li><li>Click Install firmware and choose the board's port (USB JTAG/serial debug unit).</li><li>Confirm the installation (Install) and wait until it finishes. Then unplug the board and plug it in again.</li></ol><div class="fw-btn"><esp-web-install-button manifest="/firmware/esp-focus/0.4/manifest.json"><button slot="activate" class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install firmware</button><p slot="unsupported" class="fw-warn">This browser cannot install firmware. Please open the page in Google Chrome or Microsoft Edge on a computer.</p><p slot="not-allowed" class="fw-warn">Installing only works over a secure connection (https).</p></esp-web-install-button></div></div><div class="card col"><h3>Good to know</h3><ul class="in-list"><li>Google Chrome or Microsoft Edge on a computer. It does not work from an iPhone or iPad.</li><li>The firmware is made for the ESP32-C3 Super Mini board. The installer refuses chips other than the ESP32-C3.</li><li>When you update, the position and settings stored in the board are kept.</li><li>The installation window is in English only.</li></ul></div></div>
+  </section>
+  <section class="feat" id="wiring" aria-labelledby="h-wiring">
+    <div class="feat-top"><div><p class="label">03 / 03</p><h2 id="h-wiring">Wiring</h2></div></div>
+    <div class="card note-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5"/><circle cx="4" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></span><div><h3>Wiring diagram in preparation</h3><p>We will publish the wiring of the board, driver, motor and sensor together with a tested firmware version. The <a href="/en/features/">Features</a> page shows how the focuser is controlled.</p></div></div>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+<script type="module" src="/vendor/esp-web-tools/install-button.js"></script>
+</body>
+</html>
