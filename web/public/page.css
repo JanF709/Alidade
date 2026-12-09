@@ -410,3 +410,21 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .fw-warn{margin:0;color:var(--dusk)}
 .fw .in-list{margin:12px 0 0}
 @media (max-width:860px){.fw-what{grid-template-columns:1fr}.fw-shot{margin:0 auto}}
+
+/* Firmware focuseru: schémata zapojení (tools/fw_schema.py) a přepínač (public/firmware.js) */
+.dia .pin{fill:var(--space-900);stroke:var(--nebula);stroke-width:1.5}
+.dia .jn{fill:var(--star-300)}
+.dia .net{fill:var(--space-900);stroke:var(--nebula);stroke-width:1.25}
+.dia .res{fill:var(--space-900);stroke:var(--star-300);stroke-width:1.5}
+.dia .knob{fill:var(--star-300)}
+.fw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.fw-tabs button{font:600 14px/1 var(--font-sans);color:var(--star-300);background:transparent;border:1.5px solid var(--line-strong);border-radius:6px;padding:0 16px;height:44px;cursor:pointer}
+.fw-tabs button:hover{color:var(--star-50)}
+.fw-tabs button[aria-selected="true"]{color:var(--star-50);border-color:var(--nebula);background:var(--nebula-soft)}
+.fw-tabs button:focus-visible{outline:2px solid var(--nebula);outline-offset:2px}
+.fw-fig{margin-top:20px;padding:24px;overflow-x:auto}
+.fw-fig svg{min-width:720px}
+.fw-pan[hidden]{display:none}
+.fw-notes{margin:20px 0 0}
+.fw-hint{display:none;margin:8px 0 0;font-size:14px;color:var(--star-300)}
+@media (max-width:760px){.fw-fig{padding:12px}.fw-hint{display:block}}

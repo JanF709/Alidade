@@ -9,10 +9,11 @@ new_install_prompt_erase MUSÍ být true: knihovna pak ukáže okno „Erase dev
 S false knihovna paměť smaže VŽDY, bez ptaní (ověřeno 9.12.2026 — pozice 1234 → 0).
 Manifest má jen chipFamily ESP32-C3 → jiné čipy nástroj odmítne (desku ale nepozná, proto poznámka o Super Mini).
 Licence: „součástí Alidade, pro osobní použití zdarma“, zdrojový kód se nezveřejňuje, ASCOM nezmiňovat (Honza 9.12.2026).
-Stav: beta (Honza 9.12.2026), STEP/DIR — rychlosti se ladí; zapojení zatím nezveřejňovat."""
+Stav: beta (Honza 9.12.2026), STEP/DIR — rychlosti se ladí. Schémata zapojení: fw_schema.py (přepínač NEMA17 / ULN2003, public/firmware.js)."""
 import os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC
+from fw_schema import schema
 
 FW_VER = "0.4"
 MANIFEST = f"/firmware/esp-focus/{FW_VER}/manifest.json"
@@ -56,9 +57,18 @@ S = {
       "Při aktualizaci bez Erase device zůstane v desce uložená pozice i nastavení. Se zaškrtnutým Erase device se smažou a focuser je potřeba znovu srovnat.",
       "Okno pro nahrávání je jen v angličtině.",
       "Firmware je součástí Alidade a pro osobní použití je zdarma."],
- s3=("wiring", "03", "Zapojení", None),
- wiring_h="Schéma zapojení připravujeme",
- wiring_p="Zapojení desky, driveru, motoru a čidla zveřejníme spolu s ověřenou verzí firmwaru. Ovládání focuseru ukazuje stránka {feat}.",
+ s3=("wiring", "03", "Zapojení", "Vyberte motor. Firmware pozná variantu při startu podle propojky SEL."),
+ tabs=[("stepdir", "NEMA17 + DRV8825"), ("uln", "28BYJ-48 + ULN2003")],
+ tab_lbl="Varianta zapojení", hint="Schéma posunete prstem do strany.",
+ notes=dict(
+   stepdir=["Pin 5V na shieldu musí být zapojený, jinak driver nepracuje.",
+            "Proud driveru nastavte trimrem (Vref). U motoru, který používáme, je to asi 0,35 V.",
+            "Rychlosti firmwaru jsou nastavené pro mikrokrok 1/16."],
+   uln=["Napětí zdroje zvolte podle motoru 28BYJ-48 (5 V nebo 12 V).",
+        "Zem zdroje motoru a zem ESP32-C3 musí být společná."]),
+ notes_all=["Čidlo SHT40 napájejte z 3V3, ne z 5 V.",
+            "Pull-upy 4,7 kΩ zapojte z linek SDA a SCL na 3V3."],
+ wiring_after="Ovládání focuseru ukazuje stránka {feat}.",
  links=dict(feat=("features", "Funkce")),
 ),
 "en": dict(
@@ -87,9 +97,18 @@ S = {
       "When you update without Erase device, the position and settings stored in the board are kept. With Erase device ticked they are deleted and the focuser has to be set up again.",
       "The installation window is in English only.",
       "The firmware is part of Alidade and is free for personal use."],
- s3=("wiring", "03", "Wiring", None),
- wiring_h="Wiring diagram in preparation",
- wiring_p="We will publish the wiring of the board, driver, motor and sensor together with a tested firmware version. The {feat} page shows how the focuser is controlled.",
+ s3=("wiring", "03", "Wiring", "Choose your motor. The firmware detects the variant at start-up from the SEL jumper."),
+ tabs=[("stepdir", "NEMA17 + DRV8825"), ("uln", "28BYJ-48 + ULN2003")],
+ tab_lbl="Wiring variant", hint="Swipe the diagram sideways.",
+ notes=dict(
+   stepdir=["The 5V pin on the shield must be connected, otherwise the driver does not work.",
+            "Set the driver current with the trimmer (Vref). For the motor we use it is about 0.35 V.",
+            "The firmware speeds are set for 1/16 microstepping."],
+   uln=["Choose the supply voltage to match the 28BYJ-48 motor (5 V or 12 V).",
+        "The motor supply ground and the ESP32-C3 ground must be common."]),
+ notes_all=["Power the SHT40 sensor from 3V3, not from 5 V.",
+            "Connect the 4.7 kΩ pull-ups from the SDA and SCL lines to 3V3."],
+ wiring_after="The {feat} page shows how the focuser is controlled.",
  links=dict(feat=("features", "Features")),
 ),
 }
@@ -125,7 +144,16 @@ def page(lang, t):
     s2 = (f'<div class="dl-grid fw-flash"><div class="card card-accent col"><span class="avail fw-ver">{t["ver"]}</span>'
           f'{steps}<div class="fw-btn">{btn}</div></div>'
           f'<div class="card col"><h3>{t["req_h"]}</h3>{req}</div></div>')
-    s3 = card("wire", t["wiring_h"], t["wiring_p"], "card note-c")
+    tabs = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="pan-{k}" aria-selected="{"true" if i == 0 else "false"}">{n}</button>'
+                   for i, (k, n) in enumerate(t["tabs"]))
+    pans = ""
+    for k, n in t["tabs"]:
+        li = "".join(f"<li>{x}</li>" for x in t["notes"][k] + t["notes_all"])
+        pans += (f'<div class="fw-pan" role="tabpanel" id="pan-{k}" aria-labelledby="tab-{k}">'
+                 f'<figure class="figure fw-fig">{schema(lang, k)}</figure><p class="fw-hint">{t["hint"]}</p>'
+                 f'<ul class="in-list fw-notes">{li}</ul></div>')
+    s3 = (f'<div class="fw-tabs" role="tablist" aria-label="{t["tab_lbl"]}">{tabs}</div>{pans}'
+          f'<p class="after">{t["wiring_after"]}</p>')
     return head(lang, "firmware", t["title"], t["desc"]) + header(lang, "firmware") + f'''<main class="page dl fw">
   <section class="section">
     <p class="label">{t["label"]}</p>
@@ -134,7 +162,7 @@ def page(lang, t):
     <p class="lead">{t["lead"]}</p>
   </section>
 {section(t["s1"], t, s1)}{section(t["s2"], t, s2)}{section(t["s3"], t, s3)}</main>
-''' + foot('<script type="module" src="/vendor/esp-web-tools/install-button.js"></script>\n')
+''' + foot('<script type="module" src="/vendor/esp-web-tools/install-button.js"></script>\n<script src="/firmware.js"></script>\n')
 
 def links(x, lang, L):
     if isinstance(x, str):
