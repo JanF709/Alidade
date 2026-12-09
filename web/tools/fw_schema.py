@@ -7,13 +7,13 @@ T = {
             drv="Driver DRV8825", shield="červený shield", dip="Mikrokrok (DIP)", dip_116="1/16: OFF · OFF · ON",
             vref="Vref ≈ 0,35 V", motor="NEMA17", coil_a="cívka A", coil_b="cívka B",
             psu="Zdroj 12 V", sht="SHT40", sht_sub="teplota a vlhkost", pull="4,7 kΩ",
-            sel="propojka SEL", sel_sub="na GND = STEP/DIR", sel_free="nezapojená = ULN2003", gnd_note="Všechny GND jsou propojené (společná zem).", gnd_note_uln="Zem zdroje motoru a zem ESP32-C3 musí být společná.",
+            sel="propojka SEL", sel_sub="s propojkou = STEP/DIR", sel_free="bez propojky = ULN2003", gnd_note="Všechny GND jsou propojené (společná zem).", gnd_note_uln="Zem zdroje motoru a zem ESP32-C3 musí být společná.",
             uln="Driver ULN2003", uln_sub="deska s konektorem motoru", motor2="28BYJ-48", psu2="Zdroj 5 V nebo 12 V", psu2_sub="podle napětí motoru", cable="kabel motoru (5 vodičů)"),
  "en": dict(c3="ESP32-C3 Super Mini", usb="USB-C → Alidade computer (power and data)",
             drv="DRV8825 driver", shield="red shield", dip="Microstep (DIP)", dip_116="1/16: OFF · OFF · ON",
             vref="Vref ≈ 0.35 V", motor="NEMA17", coil_a="coil A", coil_b="coil B",
             psu="12 V supply", sht="SHT40", sht_sub="temperature and humidity", pull="4.7 kΩ",
-            sel="SEL jumper", sel_sub="to GND = STEP/DIR", sel_free="open = ULN2003", gnd_note="All GND connections are joined (common ground).", gnd_note_uln="The motor supply ground and the ESP32-C3 ground must be common.",
+            sel="SEL jumper", sel_sub="jumper on = STEP/DIR", sel_free="no jumper = ULN2003", gnd_note="All GND connections are joined (common ground).", gnd_note_uln="The motor supply ground and the ESP32-C3 ground must be common.",
             uln="ULN2003 driver", uln_sub="board with motor connector", motor2="28BYJ-48", psu2="5 V or 12 V supply", psu2_sub="to match the motor", cable="motor cable (5 wires)"),
 }
 
@@ -159,14 +159,15 @@ def schema(lang, variant="stepdir"):
     # GND čidla
     o.append(f'<path class="ln" d="M{tx} {sg}H{tx-30}"/>' + dot(tx, sg) + text(tx + 12, sg + 4, "GND", "port"))
     o.append(gnd(tx - 30, sg))
-    # ---- propojka SEL: GPIO10 → GND (u ULN2003 nezapojená)
+    # ---- propojka SEL: kolíky GPIO10 a GND; STEP/DIR = propojka nasazená, ULN2003 = bez propojky
     y10 = py(5)
     jx = cx + cw + 70
-    o.append(f'<path class="ln{" dash" if uln else ""}" d="M{cx+cw} {y10}H{jx}"/>')
+    o.append(f'<path class="ln" d="M{cx+cw} {y10}H{jx}"/>')
     o.append(f'<rect class="box" x="{jx}" y="{y10-9}" width="30" height="18" rx="4"/>'
              f'<circle class="jn" cx="{jx+8}" cy="{y10}" r="3"/><circle class="jn" cx="{jx+22}" cy="{y10}" r="3"/>')
     if not uln:
-        o.append(f'<path class="ln" d="M{jx+30} {y10}H{jx+60}"/>' + gnd(jx + 60, y10))
+        o.append(f'<rect class="hl" x="{jx+3}" y="{y10-6}" width="24" height="12" rx="3" opacity=".85"/>')
+    o.append(f'<path class="ln" d="M{jx+30} {y10}H{jx+60}"/>' + gnd(jx + 60, y10))
     o.append(text(jx + 15, y10 + 42, d["sel"], "port", "middle"))
     o.append(text(jx + 15, y10 + 60, d["sel_free"] if uln else d["sel_sub"], "sub", "middle"))
     # poznámka o zemi
