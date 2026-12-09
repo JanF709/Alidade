@@ -54,17 +54,19 @@ S = {
  wiz_p="Na obrazovce se objeví textový průvodce. Volby potvrzujete klávesou Enter.",
  r_wiz=["Heslo pro správce systému (root).",
         "Shell: bash.",
-        "Uživatel: jméno malými písmeny, bez háčků a mezer, a heslo. Vyplňte i další údaje, na které se průvodce zeptá.",
-        "Časové pásmo: vaše země a pásmo, například Czech Republic → Europe/Prague.",
+        "Uživatel: jméno malými písmeny, bez háčků a mezer, a heslo.",
+        "Skutečné jméno (Please provide your real name): libovolné, například vaše jméno a příjmení.",
+        "Regionální volby: vaše země a časové pásmo, například Czech Republic → Europe/Prague.",
         "Datum bude zatím špatné (datum vytvoření obrazu). Na otázku „Is the above information OK?“ odpovězte Yes, týká se jen časového pásma.",
         "Připojení k síti (WiFi) přeskočte. Internet připojíte až na ploše."],
  kb_h="Klávesnice v průvodci je anglická",
- kb_p="Průvodce počítá s anglickým rozložením (QWERTY): Y a Z jsou prohozené, číslice a speciální znaky jsou jinde. Hesla volte z písmen, která jsou na obou rozloženích stejná (bez y, z a speciálních znaků), nebo je pište pozorně.",
+ kb_p="Průvodce počítá s anglickým rozložením (US). Pokud používáte jiné rozložení, některá písmena, číslice a speciální znaky budou jinde, než jste zvyklí. Hesla volte ze znaků, které jsou na obou rozloženích stejné, nebo je pište pozorně.",
  r_after="Po průvodci naběhne plocha. Systém teď běží z SD karty, v dalším kroku ho přenesete na eMMC.",
  # 02 Rock Pi – eMMC
  s2=("emmc", "02", "Rock Pi 4A: přenos systému na eMMC",
      "Systém se z SD karty zkopíruje na modul eMMC v desce, i s uživatelem, heslem a časovým pásmem. Průvodce se už neopakuje."),
  e_open="Na ploše otevřete terminál a spusťte nástroj Armbianu:",
+ e_menu="Nebo ho spusťte z nabídky aplikací na ploše: System → Armbian config a zadejte své heslo.",
  e_steps=["V menu zvolte System → Storage → STO001 Install.",
           "Cíl: eMMC (mmcblk0).",
           "Souborový systém: ext4.",
@@ -136,8 +138,9 @@ S = {
  wiz_p="A text wizard appears on the screen. Confirm each choice with Enter.",
  r_wiz=["A password for the system administrator (root).",
         "Shell: bash.",
-        "User: a name in lower case, without accents or spaces, and a password. Fill in any other details the wizard asks for.",
-        "Time zone: your country and time zone.",
+        "User: a name in lower case, without accents or spaces, and a password.",
+        "Real name (Please provide your real name): anything, for example your first and last name.",
+        "Regional settings: your country and time zone.",
         "The date will be wrong for now (the date the image was built). When asked “Is the above information OK?”, answer Yes; it only refers to the time zone.",
         "Skip the network (Wi-Fi) connection. You will connect to the internet on the desktop."],
  kb_h="The wizard uses an English keyboard",
@@ -146,6 +149,7 @@ S = {
  s2=("emmc", "02", "Rock Pi 4A: moving the system to eMMC",
      "The system is copied from the SD card to the eMMC module in the board, including the user, password and time zone. The wizard does not run again."),
  e_open="On the desktop, open a terminal and start the Armbian tool:",
+ e_menu="Or start it from the applications menu on the desktop: System → Armbian config, and enter your password.",
  e_steps=["In the menu choose System → Storage → STO001 Install.",
           "Target: eMMC (mmcblk0).",
           "File system: ext4.",
@@ -225,7 +229,7 @@ def page(lang, t):
           f'<h3 class="sub-h">{t["wiz_h"]}</h3><p class="in-p">{t["wiz_p"]}</p>{ol(t["r_wiz"])}'
           + card("key", t["kb_h"], t["kb_p"], "card card-warn in-warn") +
           f'<p class="after">{t["r_after"]}</p>')
-    s2 = (f'<div class="dl-write">{ill("emmc")}<div><p class="in-p first">{t["e_open"]}</p>{code("sudo armbian-config")}'
+    s2 = (f'<div class="dl-write">{ill("emmc")}<div><p class="in-p first">{t["e_open"]}</p>{code("sudo armbian-config")}<p class="in-p">{t["e_menu"]}</p>'
           f'<ol class="dl-list in-gap">' + "".join(f"<li>{x}</li>" for x in t["e_steps"]) + '</ol></div></div>'
           + card("disk", t["sd_h"], t["sd_p"], "card card-accent tight"))
     s3 = (f'<div class="dl-write">{ill("rpi5")}<div><span class="dev">{t["dev"]}</span>{ol(t["p_steps"])}</div></div>')
