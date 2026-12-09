@@ -13,6 +13,7 @@ from gen_features import I as I_FEAT
 from gen_hardware import I as I_HW
 
 I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Hardwaru + vlastní)
+ "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  "vnc": '<rect x="2.5" y="4" width="13" height="9" rx="1"/><rect x="11" y="11" width="10.5" height="8" rx="1"/><path d="M6 16v3h3"/>',
  "box": '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/>',
  "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/>',
@@ -22,7 +23,8 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-UPDATED = {"cs": "4. 12. 2026", "en": "4 December 2026"}
+UPDATED = {"cs": "9. 12. 2026", "en": "9 December 2026"}
+UPDATED_ISO = "2026-12-09"
 
 # Oddíl: (klíč, číslo, nadpis, úvod, [(podnadpis nebo None, [(ikona, nadpis, text)])])
 S = {
@@ -74,6 +76,8 @@ S = {
    ]),
   ]),
  ],
+ ask_h="Chybí vám tu něco?",
+ ask_p="Pokud potřebujete informaci, kterou na webu nenajdete, napište nám na {mail}.",
  links=dict(feat=("features", "Funkce"), hw=("hardware", "Hardware"), dl=("download", "Ke stažení"), inst=("install", "Instalace")),
 ),
 "en": dict(
@@ -124,6 +128,8 @@ S = {
    ]),
   ]),
  ],
+ ask_h="Missing something?",
+ ask_p="If you need information you cannot find on the website, write to us at {mail}.",
  links=dict(feat=("features", "Features"), hw=("hardware", "Hardware"), dl=("download", "Download"), inst=("install", "Installation")),
 ),
 }
@@ -153,9 +159,12 @@ def page(lang, t):
     <p class="label">{t["label"]}</p>
     <h1>{t["h1"]}</h1>
     <p class="lead">{t["lead"]}</p>
-    <p class="dv-upd"><span class="ico">{svg("clock")}</span><span>{t["upd"]}: <time datetime="2026-12-04">{UPDATED[lang]}</time></span></p>
+    <p class="dv-upd"><span class="ico">{svg("clock")}</span><span>{t["upd"]}: <time datetime="{UPDATED_ISO}">{UPDATED[lang]}</time></span></p>
   </section>
-{"".join(section(s, t) for s in t["secs"])}</main>
+{"".join(section(s, t) for s in t["secs"])}  <section class="section dv-ask">
+    <div class="card card-accent"><span class="ico">{svg("mail")}</span><div><h3>{t["ask_h"]}</h3><p>{t["ask_p"].replace("{mail}", '<a href="mailto:info@alidade.info">info@alidade.info</a>')}</p></div></div>
+  </section>
+</main>
 ''' + foot()
     for k, (p, n) in t["links"].items():
         html = html.replace("{" + k + "}", f'<a href="/{lang}/{p}/">{n}</a>')

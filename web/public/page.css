@@ -428,3 +428,9 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .fw-notes{margin:20px 0 0}
 .fw-hint{display:none;margin:8px 0 0;font-size:14px;color:var(--star-300)}
 @media (max-width:760px){.fw-fig{padding:12px}.fw-hint{display:block}}
+
+/* Testování (tools/gen_testing.py) a kontakt na Stavu vývoje */
+.ts-grid{margin-top:32px}
+.ts-grid .dev{margin-bottom:6px}
+.dv-ask .card{max-width:none}
+.dv-ask a{color:var(--nebula);text-underline-offset:3px}
