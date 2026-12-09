@@ -53,7 +53,7 @@ S = {
  shots="Snímky oken jsou z české verze programů. Anglickou verzi připravujeme.",
  secs=[
   ("setup", "01", "Příprava sestavy", "Od čisté desky po první snímek bez příkazové řádky.", None, [
-    ("system-setup", "setup", "System Setup", "Připraví desku jedním průvodcem: nainstaluje INDI s ovladači, plate solving Watney, menu Alidade a ikony na ploše. Na konci ukáže souhrn a další kroky.", False),
+    ("system-setup", "setup", "System Setup", "Připraví desku jedním průvodcem: nainstaluje INDI s ovladači, PHD2, plate solving Watney a vzdálenou plochu. Na konci ukáže souhrn a další kroky.", False),
     ("udev", "usb", "Průvodce připojením zařízení", "Montáž, ostření i kamery přiřadí podle sériového čísla nebo výrobce. Programy je pak najdou vždy pod stejným jménem, ať jsou zapojené do kteréhokoli USB portu.", False),
     ("pruvodce-fotoaparatu", "camera", "Průvodce fotoaparátem", "Tři krátké testy: zjištění těla, zkušební snímek a dlouhá expozice. Výsledkem je profil fotoaparátu, se kterým počítají další programy.", False),
     ("vzhled", "moon", "Vzhled pro noc", "Všechna okna mají společný vzhled ve třech variantách: Noc, Světlý a Noční vidění. Přepíná se na jednom místě pro všechny programy.", False),
@@ -103,7 +103,7 @@ S = {
  shots="Screenshots show the Czech version of the programs. The English version is in preparation.",
  secs=[
   ("setup", "01", "Setting up the rig", "From a blank board to the first frame without a command line.", None, [
-    ("system-setup", "setup", "System Setup", "Prepares the board in one wizard: installs INDI with drivers, Watney plate solving, the Alidade menu and desktop icons. At the end it shows a summary and the next steps.", False),
+    ("system-setup", "setup", "System Setup", "Prepares the board in one wizard: installs INDI with drivers, PHD2, Watney plate solving and remote desktop. At the end it shows a summary and the next steps.", False),
     ("udev", "usb", "Device connection wizard", "Assigns the mount, focuser and cameras by serial number or manufacturer. Programs then always find them under the same name, whichever USB port they are plugged into.", False),
     ("pruvodce-fotoaparatu", "camera", "Camera wizard", "Three short tests: detecting the body, a test frame and a long exposure. The result is a camera profile that the other programs rely on.", False),
     ("vzhled", "moon", "Night look", "All windows share one look in three variants: Night, Light and Night vision. You switch it in one place for every program.", False),
