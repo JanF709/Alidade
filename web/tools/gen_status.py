@@ -23,8 +23,8 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-UPDATED = {"cs": "9. 12. 2026", "en": "9 December 2026"}
-UPDATED_ISO = "2026-12-09"
+UPDATED = {"cs": "10. 12. 2026", "en": "10 December 2026"}
+UPDATED_ISO = "2026-12-10"
 
 # Oddíl: (klíč, číslo, nadpis, úvod, [(podnadpis nebo None, [(ikona, nadpis, text)])])
 S = {
@@ -66,12 +66,12 @@ S = {
     ("camera", "Novější fotoaparáty Canon (CR3)", "Soubory CR3 novějších těl včetně řady R programy umí. Vyzkoušeli jsme je na vzorových snímcích, se skutečným tělem zatím ne."),
     ("layers", "Kombinace profilů", "Prokládání snímků z více profilů snímání po kolech. Pod oblohou zatím nevyzkoušené."),
     ("indi", "Novější INDI vedle systémového", "Sada novějšího INDI od Alidade, systémové INDI zůstává jako záložní. Vyzkoušeno s montáží a pointační kamerou."),
+    ("lang", "Anglická verze programů", "Programy Alidade v angličtině. Teď je zkoušíme, do té doby jsou programy v češtině."),
    ]),
   ]),
   ("planned", "03", "Chystáme", "Máme jasný záměr, termín zatím neuvádíme.", "plan", [
    (None, [
     ("cmos", "Astrokamery CMOS", "Snímání chlazenými astrokamerami přes INDI."),
-    ("lang", "Anglická verze programů", "Programy Alidade jsou zatím v češtině."),
     ("coords", "Souřadnice v ovládání montáže", "Zadání souřadnic cíle přímo v dotykovém ovládání montáže. Najetí s vycentrováním podle snímku má zatím vlastní okno (viz Ladíme)."),
    ]),
   ]),
@@ -118,12 +118,12 @@ S = {
     ("camera", "Newer Canon cameras (CR3)", "The programs handle CR3 files from newer bodies, including the R series. Tested on sample frames; not yet with a real body."),
     ("layers", "Profile combinations", "Interleaving frames from several capture profiles in rounds. Not yet tested under the sky."),
     ("indi", "Newer INDI alongside the system one", "Alidade's set of newer INDI, with the system INDI kept as a fallback. Tested with the mount and the guide camera."),
+    ("lang", "English version of the programs", "The Alidade programs in English. We are testing them now; until then, the programs are in Czech."),
    ]),
   ]),
   ("planned", "03", "Planned", "We have a clear intention, but no date yet.", "plan", [
    (None, [
     ("cmos", "CMOS astro cameras", "Capture with cooled astro cameras over INDI."),
-    ("lang", "English version of the programs", "The Alidade programs are currently in Czech."),
     ("coords", "Coordinates in mount control", "Entering target coordinates directly in the touch mount control. Slewing with centring from a frame has its own window for now (see Fine-tuning)."),
    ]),
   ]),
