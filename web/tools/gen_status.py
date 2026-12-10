@@ -77,7 +77,7 @@ S = {
   ]),
  ],
  ask_h="Chybí vám tu něco?",
- ask_p="Pokud potřebujete informaci, kterou na webu nenajdete, napište nám na {mail}.",
+ ask_p="Pokud potřebujete funkci nebo informaci, kterou na webu nenajdete, napište nám na {mail}.",
  links=dict(feat=("features", "Funkce"), hw=("hardware", "Hardware"), dl=("download", "Ke stažení"), inst=("install", "Instalace")),
 ),
 "en": dict(
@@ -129,7 +129,7 @@ S = {
   ]),
  ],
  ask_h="Missing something?",
- ask_p="If you need information you cannot find on the website, write to us at {mail}.",
+ ask_p="If you need a feature or information you cannot find on the website, write to us at {mail}.",
  links=dict(feat=("features", "Features"), hw=("hardware", "Hardware"), dl=("download", "Download"), inst=("install", "Installation")),
 ),
 }
