@@ -4,7 +4,7 @@ Formulář odesílá /register.js na POST /api/registrace (src/index.js): ověř
 na accounts@alidade.info (Cloudflare Email Sending, binding EMAIL). Web nic neukládá.
 Programy na desce odkazují na https://alidade.info/registrace?kod=XXXX-XXXX-XXXX — adresa musí platit napořád
 (Worker ji přesměruje na /cs/register/ nebo /en/register/ i s kódem).
-Fakta: registrace zdarma a povinná pro aktualizace; licence = soubor .licence e-mailem, zdarma, bez časového
+Fakta: registrace zdarma a povinná (bez licence se balík nenainstaluje); licence = soubor .licence e-mailem, zdarma, bez časového
 omezení, vázaná na desku; načtení v programu Aktualizace programů (Honza 4.12.2026).
 Zpracování údajů: jméno, e-mail, kód desky; účel licence, evidence, informace k aktualizacím; do žádosti
 o smazání; nepředává se (technicky Cloudflare a Seznam) (Honza 4.12.2026). Nejsme právníci."""
@@ -24,7 +24,7 @@ S = {
  title="Registrace desky – Alidade",
  desc="Registrace desky pro programy Alidade. Zdarma, licenci vám pošleme e-mailem.",
  label="Registrace desky", h1="Registrace desky",
- lead="Registrace je zdarma. Bez ní deska nedostává aktualizace programů Alidade. Vyplňte formulář a licenci pro vaši desku vám pošleme e-mailem.",
+ lead="Registrace je zdarma. Bez ní nelze na desku nainstalovat programy Alidade ani jejich aktualizace. Vyplňte formulář a licenci pro vaši desku vám pošleme e-mailem.",
  f_code="Kód desky", f_code_hint="Kód najdete v programu Aktualizace programů pod tlačítkem Registrace. Má tvar XXXX-XXXX-XXXX.",
  f_code_from="Kód jsme převzali z odkazu z vaší desky.",
  f_name="Jméno", f_mail="E-mail", f_mail_hint="Na tuto adresu pošleme licenci.",
@@ -39,11 +39,11 @@ S = {
  steps=[
   ("Odešlete kód desky", "Kód je vypálený v čipu desky, proto patří jen jí. Stačí ho odeslat formulářem výše, nebo e-mailem."),
   ("Licenci pošleme e-mailem", "Přijde jako soubor s příponou .licence. Licence je zdarma, bez časového omezení a platí jen pro vaši desku."),
-  ("Načtěte licenci na desce", "Otevřete soubor dvojklikem, nebo ho načtěte v programu Aktualizace programů. Pak už deska přijímá aktualizace."),
+  ("Načtěte licenci na desce", "Otevřete soubor dvojklikem, nebo ho načtěte v programu Aktualizace programů. Pak můžete nainstalovat balík programů Alidade a později i jeho aktualizace."),
  ],
  alt="Nechcete použít formulář? Pošlete kód desky a své jméno e-mailem na {m}. Licenci vám pošleme stejně.",
  why_h="Proč registrace",
- why="Díky registraci víme, kdo Alidade používá, a můžeme každé desce vydat její licenci. Programy Alidade jsou zdarma, jen bez registrace se do desky nedají instalovat aktualizace.",
+ why="Díky registraci víme, kdo Alidade používá, a můžeme každé desce vydat její licenci. Programy Alidade jsou zdarma, jen bez licence je do desky nelze nainstalovat.",
  priv_link="Zpracování údajů",
  # Zpracování údajů
  p_title="Zpracování osobních údajů – Alidade", p_desc="Jak Alidade nakládá s osobními údaji z registrace desky, hlášení chyb a kontaktu.",
@@ -64,7 +64,7 @@ S = {
  title="Board registration – Alidade",
  desc="Register your board for the Alidade programs. Free of charge; we will email you the licence.",
  label="Board registration", h1="Board registration",
- lead="Registration is free. Without it, the board does not receive updates to the Alidade programs. Fill in the form and we will email you the licence for your board.",
+ lead="Registration is free. Without it, neither the Alidade programs nor their updates can be installed on the board. Fill in the form and we will email you the licence for your board.",
  f_code="Board code", f_code_hint="You will find the code in the Program updates program under the Registration button. It looks like XXXX-XXXX-XXXX.",
  f_code_from="The code was taken from the link on your board.",
  f_name="Name", f_mail="Email", f_mail_hint="We will send the licence to this address.",
@@ -79,11 +79,11 @@ S = {
  steps=[
   ("Send the board code", "The code is burned into the board's chip, so it belongs to that board only. Just send it with the form above or by email."),
   ("We email you the licence", "It arrives as a file with the .licence extension. The licence is free, does not expire and is valid only for your board."),
-  ("Load the licence on the board", "Open the file with a double-click, or load it in the Program updates program. From then on the board accepts updates."),
+  ("Load the licence on the board", "Open the file with a double-click, or load it in the Program updates program. You can then install the Alidade program package and, later, its updates."),
  ],
  alt="Prefer not to use the form? Email your board code and name to {m}. We will send you the licence just the same.",
  why_h="Why register",
- why="Registration tells us who uses Alidade and lets us issue each board its own licence. The Alidade programs are free; without registration, updates just cannot be installed on the board.",
+ why="Registration tells us who uses Alidade and lets us issue each board its own licence. The Alidade programs are free; without a licence they just cannot be installed on the board.",
  priv_link="Data processing",
  p_title="Personal data processing – Alidade", p_desc="How Alidade handles personal data from board registration, bug reports and contact.",
  p_label="Data processing", p_h1="Personal data processing",
