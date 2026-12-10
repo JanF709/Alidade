@@ -38,7 +38,7 @@ S = {
  steps_h="Jak registrace probíhá",
  steps=[
   ("Odešlete kód desky", "Kód je vypálený v čipu desky, proto patří jen jí. Stačí ho odeslat formulářem výše, nebo e-mailem."),
-  ("Licenci pošleme e-mailem", "Přijde jako soubor s příponou .licence. Licence je zdarma, bez časového omezení a platí jen pro vaši desku."),
+  ("Licenci pošleme e-mailem", "Přijde jako soubor s příponou .licence. Licence je zdarma, bez časového omezení a platí jen pro vaši desku. Posíláme ji do 24 hodin. Pokud nepřijde, podívejte se do nevyžádané pošty, případně nám napište na {info}."),
   ("Načtěte licenci na desce", "Otevřete soubor dvojklikem, nebo ho načtěte v programu Aktualizace programů. Pak můžete nainstalovat balík programů Alidade a později i jeho aktualizace."),
  ],
  alt="Nechcete použít formulář? Pošlete kód desky a své jméno e-mailem na {m}. Licenci vám pošleme stejně.",
@@ -78,7 +78,7 @@ S = {
  steps_h="How registration works",
  steps=[
   ("Send the board code", "The code is burned into the board's chip, so it belongs to that board only. Just send it with the form above or by email."),
-  ("We email you the licence", "It arrives as a file with the .licence extension. The licence is free, does not expire and is valid only for your board."),
+  ("We email you the licence", "It arrives as a file with the .licence extension. The licence is free, does not expire and is valid only for your board. We send it within 24 hours. If it does not arrive, check your spam folder, or write to us at {info}."),
   ("Load the licence on the board", "Open the file with a double-click, or load it in the Program updates program. You can then install the Alidade program package and, later, its updates."),
  ],
  alt="Prefer not to use the form? Email your board code and name to {m}. We will send you the licence just the same.",
@@ -115,7 +115,7 @@ def mail_a(m): return f'<a href="mailto:{m}">{m}</a>'
 
 def register(lang, t):
     priv = f'<a href="/{lang}/privacy/">{t["priv_link"]}</a>'
-    steps = "".join(f'<li class="card"><span class="ico">{STEP_ICONS[i-1]}</span><div><p class="num">{i}</p><h3>{h}</h3><p>{p}</p></div></li>'
+    steps = "".join(f'<li class="card"><span class="ico">{STEP_ICONS[i-1]}</span><div><p class="num">{i}</p><h3>{h}</h3><p>{p.replace("{info}", mail_a("info@alidade.info"))}</p></div></li>'
                     for i, (h, p) in enumerate(t["steps"], 1))
     msgs = dict(code=t["e_code"], name=t["e_name"], mail=t["e_mail"], bot=t["e_bot"],
                 fail=t["e_fail"].replace("{m}", mail_a(MAIL)), sending=t["f_sending"], send=t["f_send"],
