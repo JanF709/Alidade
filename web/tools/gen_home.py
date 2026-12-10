@@ -2,20 +2,14 @@
 """Úvodní stránka public/{cs,en}/index.html.
 Hlavička jen s přepínačem EN/CZ (bez menu a bez malého loga), úvodní blok s logem,
 poznámka „web teprve budujeme“, tři tlačítka (Začít tady / Funkce / Stav vývoje),
-pod tím karty „Co Alidade umí“ a „Na čem běží“, patička s kontaktem.
+patička s kontaktem. Karty „Co Alidade umí“ a „Na čem běží“ odebrány 10. 12. 2026
+(Honza: duplikovaly Funkce a Hardware; později sem přijde jen krátký popis).
 Texty odsouhlasené Honzou 10. 12. 2026 (varianta C + A). Fakta jen ověřená (15-TEST)."""
 import os
 from common import nbsp
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
-ICO = {  # stejné ikony jako na stránce Funkce
- "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
- "mount": '<path d="M7 21l5-8 5 8M12 13V9"/><rect x="6" y="3" width="13" height="4" rx="2" transform="rotate(-20 12 5)"/>',
- "guide": '<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="1"/>',
- "focus": '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><circle cx="12" cy="12" r="3"/>',
-}
-def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICO[n]}</svg>'
 
 S = {
 "cs": dict(
@@ -25,19 +19,6 @@ S = {
  badge="Ve vývoji • Připravujeme první verzi",
  note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
- what_h="Co Alidade umí",
- what_lead="Jeden počítač u dalekohledu. Ovládání z tabletu. Celá noc snímání bez notebooku.",
- what_p="Alidade řídí montáž, fotoaparát, pointaci a ostření z malého počítače přímo na sestavě. Stojí na ověřených programech INDI, PHD2 a Watney a spojuje je do jednoho celku.",
- cards=[
-  ("camera", "h-capture", "Snímání", "Série snímků z fotoaparátu Canon EOS, s ditheringem (drobným posunem mezi snímky) a nepřetržitým snímáním celou noc."),
-  ("mount", "h-mount", "Montáž a cíl", "Ovládání montáže Sky-Watcher z tabletu i gamepadem a určení, kam dalekohled míří, ze snímku (plate solving)."),
-  ("guide", "h-guide", "Pointace", "Pointace v PHD2 s alarmem na stavovém displeji, když se ztratí pointační hvězda."),
-  ("focus", "h-focus", "Ostření", "Motorové ostření s protokolem Moonlite a asistent pro Bahtinovovu masku."),
- ],
- all_feat="Všechny funkce",
- hw_h="Na čem běží",
- hw_p="Alidade běží na desce Rock Pi 4A nebo Raspberry Pi 5 se systémem Armbian nebo Raspberry Pi OS. Celou sestavu ovládáte přes WiFi z tabletu nebo telefonu.",
- hw_link="Hardware",
  foot="Kontakt", priv="Zpracování údajů",
 ),
 "en": dict(
@@ -47,19 +28,6 @@ S = {
  badge="In development • First release in preparation",
  note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
- what_h="What Alidade does",
- what_lead="One computer at the telescope. Control from a tablet. A whole night of imaging without a laptop.",
- what_p="Alidade controls the mount, camera, guiding and focusing from a small computer right on the rig. It is built on proven programs – INDI, PHD2 and Watney – and brings them together into one whole.",
- cards=[
-  ("camera", "h-capture", "Capture", "Image series from a Canon EOS camera, with dithering (small shifts between frames) and continuous capture all night."),
-  ("mount", "h-mount", "Mount and target", "Control a Sky-Watcher mount from a tablet or with a gamepad, and find out where the telescope points from a frame (plate solving)."),
-  ("guide", "h-guide", "Guiding", "Guiding in PHD2, with an alarm on the status display when the guide star is lost."),
-  ("focus", "h-focus", "Focusing", "Motorised focusing using the Moonlite protocol, and an assistant for the Bahtinov mask."),
- ],
- all_feat="All features",
- hw_h="What it runs on",
- hw_p="Alidade runs on a Rock Pi 4A or Raspberry Pi 5 board with Armbian or Raspberry Pi OS. You control the whole rig over Wi-Fi from a tablet or phone.",
- hw_link="Hardware",
  foot="Contact", priv="Data processing",
 )}
 S["cs"] = nbsp(S["cs"])
@@ -68,9 +36,6 @@ ARR = '<span class="arr" aria-hidden="true">→</span>'
 
 def page(lang):
     t = S[lang]; o = "en" if lang == "cs" else "cs"
-    cards = "".join(
-        f'<a class="card hm-card" href="/{lang}/features/#{a}"><span class="ico">{svg(i)}</span>'
-        f'<div><h3>{h}</h3><p>{p}</p></div></a>' for i, a, h, p in t["cards"])
     lang_nav = (f'<a href="/en/"{" aria-current=\"page\"" if lang=="en" else ""}>EN</a>'
                 f'<a href="/cs/"{" aria-current=\"page\"" if lang=="cs" else ""}>CZ</a>')
     return f'''<!doctype html>
@@ -105,20 +70,6 @@ def page(lang):
 <a class="btn-ghost" href="/{lang}/features/">{t["b_feat"]}</a>
 <a class="btn-ghost" href="/{lang}/status/">{t["b_status"]}</a>
 </div>
-</div>
-<div class="page home">
-  <section class="section">
-    <h2>{t["what_h"]}</h2>
-    <p class="lead">{t["what_lead"]}</p>
-    <p class="hm-p">{t["what_p"]}</p>
-    <div class="hw-grid cols-2 hm-grid">{cards}</div>
-    <a class="btn-ghost" href="/{lang}/features/">{t["all_feat"]}{ARR}</a>
-  </section>
-  <section class="section">
-    <h2>{t["hw_h"]}</h2>
-    <p class="hm-p">{t["hw_p"]}</p>
-    <a class="btn-ghost" href="/{lang}/hardware/">{t["hw_link"]}{ARR}</a>
-  </section>
 </div>
 </main>
 <footer class="home-foot" aria-label="{t["foot"]}">{t["foot"]}: <a href="mailto:info@alidade.info">info@alidade.info</a> · <a href="/{lang}/privacy/">{t["priv"]}</a></footer>

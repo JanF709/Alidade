@@ -437,13 +437,3 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .rg-alt{margin-top:20px;max-width:560px;font-size:15px;color:var(--star-300)}
 .rg-alt a{color:var(--nebula);text-underline-offset:3px}
 .dl-steps a{color:var(--nebula);text-underline-offset:3px}
-.home .section:first-child{padding-top:24px}
-.home .hm-p{margin:16px 0 0;color:var(--star-300)}
-.home .lead{color:var(--star-50)}
-.hm-grid{margin-top:32px}
-.hm-card{text-decoration:none;color:inherit;transition:border-color .2s}
-.hm-card:hover{border-color:var(--line-strong)}
-.hm-card h3{color:var(--star-50)}
-.home .btn-ghost{margin-top:32px}
-.home{padding-bottom:48px}
-@media (prefers-reduced-motion:reduce){.hm-card{transition:none}}
