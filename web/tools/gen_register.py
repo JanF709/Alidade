@@ -37,10 +37,11 @@ S = {
  e_fail="Registraci se teď nepodařilo odeslat. Zkuste to prosím později, nebo nám napište na {m} a uveďte kód desky.",
  steps_h="Jak registrace probíhá",
  steps=[
-  ("Odešlete kód desky", "Kód je vypálený v čipu desky, proto patří jen jí. Stačí ho odeslat formulářem výše."),
+  ("Odešlete kód desky", "Kód je vypálený v čipu desky, proto patří jen jí. Stačí ho odeslat formulářem výše, nebo e-mailem."),
   ("Licenci pošleme e-mailem", "Přijde jako soubor s příponou .licence. Licence je zdarma, bez časového omezení a platí jen pro vaši desku."),
   ("Načtěte licenci na desce", "Otevřete soubor dvojklikem, nebo ho načtěte v programu Aktualizace programů. Pak už deska přijímá aktualizace."),
  ],
+ alt="Nechcete použít formulář? Pošlete kód desky a své jméno e-mailem na {m}. Licenci vám pošleme stejně.",
  why_h="Proč registrace",
  why="Díky registraci víme, kdo Alidade používá, a můžeme každé desce vydat její licenci. Programy Alidade jsou zdarma, jen bez registrace se do desky nedají instalovat aktualizace.",
  priv_link="Zpracování údajů",
@@ -76,10 +77,11 @@ S = {
  e_fail="The registration could not be sent right now. Please try again later, or email us at {m} with your board code.",
  steps_h="How registration works",
  steps=[
-  ("Send the board code", "The code is burned into the board's chip, so it belongs to that board only. Just send it with the form above."),
+  ("Send the board code", "The code is burned into the board's chip, so it belongs to that board only. Just send it with the form above or by email."),
   ("We email you the licence", "It arrives as a file with the .licence extension. The licence is free, does not expire and is valid only for your board."),
   ("Load the licence on the board", "Open the file with a double-click, or load it in the Program updates program. From then on the board accepts updates."),
  ],
+ alt="Prefer not to use the form? Email your board code and name to {m}. We will send you the licence just the same.",
  why_h="Why register",
  why="Registration tells us who uses Alidade and lets us issue each board its own licence. The Alidade programs are free; without registration, updates just cannot be installed on the board.",
  priv_link="Data processing",
@@ -153,6 +155,7 @@ def register(lang, t):
       <span class="ico">{ICON_OK}</span>
       <div><h2>{t["ok_h"]}</h2><p id="rg-ok-p"></p></div>
     </div>
+    <p class="rg-alt">{t["alt"].replace("{m}", mail_a(MAIL))}</p>
   </section>
   <section class="section">
     <h2>{t["steps_h"]}</h2>

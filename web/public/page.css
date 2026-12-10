@@ -434,3 +434,5 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .ts-grid .dev{margin-bottom:6px}
 .dv-ask .card{max-width:none}
 .dv-ask a{color:var(--nebula);text-underline-offset:3px}
+.rg-alt{margin-top:20px;max-width:560px;font-size:15px;color:var(--star-300)}
+.rg-alt a{color:var(--nebula);text-underline-offset:3px}
