@@ -16,6 +16,7 @@ S = {
  title="Alidade – software pro astrofotografii",
  desc="Alidade – software pro kompletní řízení astrofotografické sestavy.",
  claim="Od astrofotografa pro astrofotografy", sub="Kompletní řízení vaší astrofotografické sestavy",
+ intro="Alidade je sada programů pro malý počítač přímo na sestavě. Montáž, fotoaparát, pointaci i ostření ovládáte z tabletu, celou noc a bez notebooku.",
  badge="Ve vývoji • Připravujeme první verzi",
  note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
@@ -25,6 +26,7 @@ S = {
  title="Alidade – Astrophotography Software",
  desc="Alidade – software for complete control of your astrophotography rig.",
  claim="By an astrophotographer, for astrophotographers", sub="Complete control of your astrophotography rig",
+ intro="Alidade is a suite of programs for a small computer right on your rig. Control the mount, camera, guiding and focusing from a tablet – all night, without a laptop.",
  badge="In development • First release in preparation",
  note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
@@ -63,6 +65,7 @@ def page(lang):
 <h1 class="word">ALIDADE</h1>
 <p class="claim">{t["claim"]}</p>
 <p class="sub">{t["sub"]}</p>
+<p class="home-intro">{t["intro"]}</p>
 <span class="badge">{t["badge"]}</span>
 <p class="home-note">{t["note"]}</p>
 <div class="home-ctas">

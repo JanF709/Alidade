@@ -66,3 +66,4 @@ a.badge:hover{color:var(--star-50)}
 .home-ctas .btn-primary,.home-ctas .btn-ghost{margin-top:0}
 body:has(.home-foot){position:relative}
 .hero:has(~ .home-foot){padding-bottom:72px}
+.home-intro{margin:20px auto 0;max-width:46ch;font-size:16px;line-height:26px;color:var(--star-300);text-wrap:pretty}
