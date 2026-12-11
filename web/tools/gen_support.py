@@ -32,6 +32,8 @@ S = {
    "Do systému zasahujeme co nejméně a nastavujeme jen to, co sestava nutně potřebuje. Vzhled plochy necháváme na vás. Ikonám na ploše doporučujeme velikost 44 (na Rock Pi 4A: Nastavení → Plocha → Velikost ikon)."),
   ("Plánujete podporu dalších zařízení?",
    "Co chystáme, najdete na stránce {status}. Chybí tam zařízení, které používáte? Napište nám na {mail}, pomůže nám to s plánováním."),
+  ("Proč je registrace povinná, když je Alidade zdarma?",
+   "Registrace je zdarma a zabere vám pár minut. Nám ale řekne, kolik lidí Alidade skutečně používá a jaký je o ni zájem. Podle toho se rozhodujeme, kam napřít další vývoj. Údaje z registrace nikomu nepředáváme, podrobnosti najdete na stránce {priv}."),
   ("Nepřišla vám licence?",
    "Licenci posíláme do 24 hodin od registrace. Pokud nepřišla, podívejte se do nevyžádané pošty, případně nám napište na {mail}. Registraci najdete na stránce {reg}."),
   ("Na jakých deskách a systémech Alidade běží?",
@@ -47,7 +49,7 @@ S = {
  don_qr_hint="Naskenujte v aplikaci své banky. Částku zvolte sami.",
  ask_h="Nenašli jste odpověď?",
  ask_p="Napište nám na {mail}. Chybu v programech nahlaste přes stránku {bugs}.",
- n_hw="Hardware", n_status="Stav vývoje", n_testing="Testování", n_bugs="Hlášení chyb", n_reg="Registrace desky",
+ n_hw="Hardware", n_status="Stav vývoje", n_testing="Testování", n_bugs="Hlášení chyb", n_reg="Registrace desky", n_priv="Zpracování údajů",
 ),
 "en": dict(
  title="Support – Alidade",
@@ -66,6 +68,8 @@ S = {
    "We change as little of the system as possible and set only what the rig really needs. The look of the desktop is up to you. For desktop icons we recommend size 44 (on Rock Pi 4A: Settings → Desktop → Icon size)."),
   ("Do you plan to support other devices?",
    "What we are preparing is on the {status} page. Is a device you use missing? Write to us at {mail}; it helps us plan."),
+  ("Why is registration required if Alidade is free?",
+   "Registration is free and takes you a few minutes. For us, though, it shows how many people actually use Alidade and how much interest there is. That helps us decide where to focus further development. We do not share registration data with anyone; details are on the {priv} page."),
   ("Your licence has not arrived?",
    "We send the licence within 24 hours of registration. If it has not arrived, check your spam folder, or write to us at {mail}. Registration is on the {reg} page."),
   ("Which boards and systems does Alidade run on?",
@@ -81,13 +85,13 @@ S = {
  don_qr_hint="Scan it in your banking app. You choose the amount.",
  ask_h="Didn't find an answer?",
  ask_p="Write to us at {mail}. Report a bug in the programs through the {bugs} page.",
- n_hw="Hardware", n_status="Development status", n_testing="Testing", n_bugs="Bug reports", n_reg="Register board",
+ n_hw="Hardware", n_status="Development status", n_testing="Testing", n_bugs="Bug reports", n_reg="Register board", n_priv="Data processing",
 ),
 }
 MAIL = "info@alidade.info"
 
 def links(lang, t, s):
-    for k, slug in (("hw", "hardware"), ("status", "status"), ("testing", "testing"), ("bugs", "bugs"), ("reg", "register")):
+    for k, slug in (("hw", "hardware"), ("status", "status"), ("testing", "testing"), ("bugs", "bugs"), ("reg", "register"), ("priv", "privacy")):
         s = s.replace("{" + k + "}", f'<a href="/{lang}/{slug}/">{t["n_" + k]}</a>')
     return s.replace("{mail}", f'<a href="mailto:{MAIL}">{MAIL}</a>')
 
