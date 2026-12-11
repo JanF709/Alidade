@@ -33,7 +33,7 @@ S = {
   ("Plánujete podporu dalších zařízení?",
    "Co chystáme, najdete na stránce {status}. Chybí tam zařízení, které používáte? Napište nám na {mail}, pomůže nám to s plánováním."),
   ("Proč je registrace povinná, když je Alidade zdarma?",
-   "Registrace je zdarma a zabere vám pár minut. Nám ale řekne, kolik lidí Alidade skutečně používá a jaký je o ni zájem. Podle toho se rozhodujeme, kam napřít další vývoj. Údaje z registrace nikomu nepředáváme, podrobnosti najdete na stránce {priv}."),
+   "Registrace je zdarma a zabere vám pár minut. Nám ale řekne, kolik lidí Alidade skutečně používá a jaký je o ni zájem. Podle toho se rozhodujeme, kam směřovat další vývoj. Údaje z registrace nikomu nepředáváme, podrobnosti najdete na stránce {priv}."),
   ("Nepřišla vám licence?",
    "Licenci posíláme do 24 hodin od registrace. Pokud nepřišla, podívejte se do nevyžádané pošty, případně nám napište na {mail}. Registraci najdete na stránce {reg}."),
   ("Na jakých deskách a systémech Alidade běží?",
