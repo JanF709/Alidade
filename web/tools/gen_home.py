@@ -13,28 +13,47 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
 S = {
 "cs": dict(
- title="Alidade – software pro astrofotografii",
- desc="Alidade – software pro kompletní řízení astrofotografické sestavy.",
+ title="Alidade – software pro astrofotografii na Rock Pi a Raspberry Pi",
+ desc="Alidade – software pro kompletní řízení astrofotografické sestavy na Rock Pi 4A a Raspberry Pi 5. Montáž, fotoaparát, pointaci i ostření ovládáte z tabletu.",
  claim="Od astrofotografa pro astrofotografy", sub="Kompletní řízení vaší astrofotografické sestavy",
  intro="Alidade je sada programů pro malý počítač přímo na sestavě. Montáž, fotoaparát, pointaci i ostření ovládáte z tabletu, celou noc a bez notebooku.",
  intro2="Klademe důraz na jednoduchost: do Alidade dáváme jen funkce, které při focení opravdu použijete. Žádné zbytečnosti, vše důkladně testujeme.",
  badge="Ve vývoji • Připravujeme první verzi",
  note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
- foot="Kontakt", sup="Podpora", priv="Zpracování údajů",
+ foot="Kontakt", sup="Podpora",
+ kw="astrofotografie, astrofotografická sestava, řízení montáže, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Zpracování údajů",
 ),
 "en": dict(
- title="Alidade – Astrophotography Software",
- desc="Alidade – software for complete control of your astrophotography rig.",
+ title="Alidade – astrophotography software for Rock Pi and Raspberry Pi",
+ desc="Alidade – software for complete control of your astrophotography rig on Rock Pi 4A and Raspberry Pi 5. Control the mount, camera, guiding and focusing from a tablet.",
  claim="By an astrophotographer, for astrophotographers", sub="Complete control of your astrophotography rig",
  intro="Alidade is a suite of programs for a small computer right on your rig. Control the mount, camera, guiding and focusing from a tablet – all night, without a laptop.",
  intro2="We focus on simplicity: Alidade includes only the features you will actually use when imaging. No clutter, and we test everything thoroughly.",
  badge="In development • First release in preparation",
  note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
- foot="Contact", sup="Support", priv="Data processing",
+ foot="Contact", sup="Support",
+ kw="astrophotography, astrophotography rig, mount control, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Data processing",
 )}
 S["cs"] = nbsp(S["cs"])
+
+def ld(lang, t):
+    """Strukturovaná data (JSON-LD) pro vyhledávače: web + program Alidade (11.12.2026). Na stránce nejsou vidět."""
+    import json
+    data = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Alidade",
+         "alternateName": ["Alidade astrophotography", "alidade.info"],
+         "url": "https://alidade.info/", "inLanguage": ["en", "cs"]},
+        {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Alidade",
+         "description": t["desc"], "url": f"https://alidade.info/{lang}/",
+         "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Astrophotography",
+         "operatingSystem": "Linux (Armbian, Raspberry Pi OS)",
+         "keywords": t["kw"], "inLanguage": ["cs", "en"],
+         "image": "https://alidade.info/img/og.jpg",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CZK"}},
+    ]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
 ARR = '<span class="arr" aria-hidden="true">→</span>'
 
@@ -50,6 +69,7 @@ def page(lang):
 <title>{t["title"]}</title>
 <meta name="description" content="{t["desc"]}">
 {social(lang, "", t["title"], t["desc"])}
+{ld(lang, t)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="/en/"><link rel="alternate" hreflang="cs" href="/cs/"><link rel="alternate" hreflang="x-default" href="/en/">
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>

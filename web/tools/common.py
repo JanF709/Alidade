@@ -55,7 +55,12 @@ def social(lang, path, title, desc):
             f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Alidade">\n'
             f'<meta name="twitter:card" content="summary_large_image">')
 
+BRAND = {"cs": " – Alidade, software pro astrofotografii", "en": " – Alidade astrophotography software"}
+
 def head(lang, key, title, desc):
+    # Titulek s popisem značky pro vyhledávače („Funkce – Alidade“ → „Funkce – Alidade, software pro astrofotografii“; 11.12.2026)
+    if title.endswith(" – Alidade"):
+        title = title[:-len(" – Alidade")] + BRAND[lang]
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
