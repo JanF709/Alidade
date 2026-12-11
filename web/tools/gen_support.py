@@ -1,13 +1,14 @@
 """Stránka Podpora / Support (public/{en,cs}/support/), skupina menu Vývoj (za Testováním).
     python3 web/tools/gen_support.py
 Časté otázky + prosba o dobrovolný příspěvek (Honza 11.12.2026; texty směr A s lidskými otázkami).
-QR Platba zatím chybí — doplnit do QR (cesta k obrázku), až ji Honza dodá a ověří bankovní aplikací.
+QR Platba (SPD) na účet UCET, bez částky; obrázek vytvořen skriptem (qrcode), ověřit bankovní aplikací.
 Odkazy v textech jako značky {hw} {status} {testing} {bugs} {reg} {mail}, doplní se až po nbsp()."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 
-QR = None   # např. "/img/support/qr-podpora.png" — až bude ověřený QR
+QR = "/img/support/qr-podpora.png?v=4bc40f34a9"   # QR Platba (SPD) bez částky, zpráva PRISPEVEK NA VYVOJ ALIDADE (11.12.2026)
+UCET = "154605897/0600"
 
 def _svg(d): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 ICON_HEART = _svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')
@@ -47,6 +48,7 @@ S = {
  don_qr_soon="QR platbu sem brzy doplníme.",
  don_qr_alt="QR platba na dobrovolný příspěvek",
  don_qr_hint="Naskenujte v aplikaci své banky. Částku zvolte sami.",
+ don_acc="Číslo účtu",
  ask_h="Nenašli jste odpověď?",
  ask_p="Napište nám na {mail}. Chybu v programech nahlaste přes stránku {bugs}.",
  n_hw="Hardware", n_status="Stav vývoje", n_testing="Testování", n_bugs="Hlášení chyb", n_reg="Registrace desky", n_priv="Zpracování údajů",
@@ -82,7 +84,8 @@ S = {
  don_card_p="Its development has taken hundreds of hours, though. A voluntary contribution makes us happy, motivates further work and helps cover the cost of running the website.",
  don_qr_soon="We will add the QR payment here soon.",
  don_qr_alt="QR payment for a voluntary contribution",
- don_qr_hint="Scan it in your banking app. You choose the amount.",
+ don_qr_hint="Scan it in your banking app (Czech banks). You choose the amount.",
+ don_acc="Account number",
  ask_h="Didn't find an answer?",
  ask_p="Write to us at {mail}. Report a bug in the programs through the {bugs} page.",
  n_hw="Hardware", n_status="Development status", n_testing="Testing", n_bugs="Bug reports", n_reg="Register board", n_priv="Data processing",
@@ -99,7 +102,7 @@ def page(lang, t):
     L = lambda s: links(lang, t, s)
     faq = "".join(f'<div class="card sp-q"><div><h3>{q}</h3><p>{L(a)}</p></div></div>' for q, a in t["faq"])
     if QR:
-        qr = f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}</figcaption></figure>'
+        qr = f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}<br>{t["don_acc"]}: <span class="sp-acc">{UCET}</span></figcaption></figure>'
     else:
         qr = f'<p class="sp-soon">{t["don_qr_soon"]}</p>'
     sec = lambda n, h, hid: f'<div class="feat-top"><div><p class="label">{n}</p><h2 id="{hid}">{h}</h2></div></div>'

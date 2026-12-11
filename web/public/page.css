@@ -450,3 +450,4 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .sp-ask .card{max-width:860px}
 /* Samostatná položka menu (Podpora, 11. 12. 2026): na širokém okně jako tlačítko skupiny, v kartě Menu oddělená čarou */
 @media (max-width:1099px){.mainnav .nav-solo{margin-top:8px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:16px}}
+.sp-acc{font-family:var(--font-mono);color:var(--star-50);white-space:nowrap}
