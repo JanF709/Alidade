@@ -21,6 +21,9 @@ web/public/page.css  rozložení a komponenty vnitřních stránek (hlavička, s
 web/public/fonts/    písma uložená u webu (Montserrat 500/600, Inter 400/600, JetBrains Mono 400; latin + latin-ext; SIL OFL)
 web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
 web/tools/           generátory stránek (např. gen_why.py → public/{en,cs}/why/)
+web/public/robots.txt   povolit vše + odkaz na sitemapu (na náhledu vrací Worker „Disallow: /“)
+web/public/sitemap.xml  generuje web/tools/gen_sitemap.py z PAGES + EXTRA (register, privacy), obě jazykové verze s hreflang — spustit po přidání stránky
+web/public/img/og.jpg   náhled pro sdílení 1200×630 (logo, ALIDADE, alidade.info; bez jazyka); zdroj web/tools/og_image.html (vyfotit headless Chromem přes http server ve public/). Meta značky Open Graph + canonical skládá common.social() (i úvod)
 ```
 
 ### Pravidla obsahu

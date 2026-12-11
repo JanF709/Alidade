@@ -6,7 +6,7 @@ patička s kontaktem. Karty „Co Alidade umí“ a „Na čem běží“ odebr�
 (Honza: duplikovaly Funkce a Hardware; později sem přijde jen krátký popis).
 Texty odsouhlasené Honzou 10. 12. 2026 (varianta C + A). Fakta jen ověřená (15-TEST)."""
 import os
-from common import nbsp
+from common import nbsp, social
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
@@ -49,6 +49,7 @@ def page(lang):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t["title"]}</title>
 <meta name="description" content="{t["desc"]}">
+{social(lang, "", t["title"], t["desc"])}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="/en/"><link rel="alternate" hreflang="cs" href="/cs/"><link rel="alternate" hreflang="x-default" href="/en/">
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>

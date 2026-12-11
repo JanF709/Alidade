@@ -35,6 +35,23 @@ def nbsp(x):
     if isinstance(x, dict): return {k: nbsp(v) for k, v in x.items()}
     return x
 
+SITE = "https://alidade.info"
+
+def social(lang, path, title, desc):
+    """Kanonická adresa a náhled pro sdílení (Open Graph, X/Twitter). Obrázek public/img/og.jpg
+    1200×630 (zdroj tools/og_image.html, vyfotit headless Chromem přes http server ve public/)."""
+    url = f"{SITE}/{lang}/{path}"
+    loc = "cs_CZ" if lang == "cs" else "en_US"
+    alt = "en_US" if lang == "cs" else "cs_CZ"
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Alidade">'
+            f'<meta property="og:locale" content="{loc}"><meta property="og:locale:alternate" content="{alt}">\n'
+            f'<meta property="og:url" content="{url}"><meta property="og:title" content="{title}">'
+            f'<meta property="og:description" content="{desc}">\n'
+            f'<meta property="og:image" content="{SITE}/img/og.jpg"><meta property="og:image:width" content="1200">'
+            f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Alidade">\n'
+            f'<meta name="twitter:card" content="summary_large_image">')
+
 def head(lang, key, title, desc):
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -43,6 +60,7 @@ def head(lang, key, title, desc):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+{social(lang, key + "/", title, desc)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="/en/{key}/"><link rel="alternate" hreflang="cs" href="/cs/{key}/"><link rel="alternate" hreflang="x-default" href="/en/{key}/">
 <link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>

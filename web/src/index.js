@@ -6,7 +6,8 @@
 //    na /cs/register/ nebo /en/register/ a kód nechá v adrese.
 //  - POST /api/registrace: formulář registrace desky → ověření Turnstile → e-mail autorovi
 //    (Cloudflare Email Sending, binding EMAIL). Nic se neukládá.
-// Náhled (SITE_ENV = "preview"): Worker běží pro všechny adresy a přidává hlavičku X-Robots-Tag.
+// Náhled (SITE_ENV = "preview"): Worker běží pro všechny adresy, přidává hlavičku X-Robots-Tag
+// a na /robots.txt vrací Disallow: / (ostrý web má statický public/robots.txt se sitemapou).
 
 const PRIJEMCE = "accounts@alidade.info";
 const ODESILATEL = { email: "registrace@alidade.info", name: "Alidade – registrace" };
@@ -99,6 +100,9 @@ export default {
       response = Response.redirect(url.origin + "/" + jazyk(request) + "/", 302);
     } else if (path === "/registrace" || path === "/registration") {
       response = Response.redirect(url.origin + "/" + jazyk(request) + "/register/" + url.search, 302);
+    } else if (path === "/robots.txt" && env.SITE_ENV === "preview") {
+      // Náhled se nemá indexovat vůbec (ostrý web má statický public/robots.txt se sitemapou).
+      response = new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain; charset=utf-8" } });
     } else if (path === "/api/registrace") {
       response = await registrace(request, env);
     } else {

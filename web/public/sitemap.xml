@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://alidade.info/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/why/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/why/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/why/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/why/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/why/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/why/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/why/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/why/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/features/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/features/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/features/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/features/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/features/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/hardware/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/hardware/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/hardware/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/hardware/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/hardware/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/hardware/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/hardware/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/hardware/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/download/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/download/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/download/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/download/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/install/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/install/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/install/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/install/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/firmware/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/firmware/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/firmware/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/firmware/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/firmware/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/firmware/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/firmware/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/firmware/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/status/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/status/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/status/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/status/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/status/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/status/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/status/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/status/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/bugs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/bugs/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/bugs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/bugs/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/bugs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/bugs/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/bugs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/bugs/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/testing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/testing/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/testing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/testing/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/testing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/testing/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/testing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/testing/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/support/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/support/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/register/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/register/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/register/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/register/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/register/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/register/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/register/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/register/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/privacy/"/>
+  </url>
+</urlset>
