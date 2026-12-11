@@ -1,0 +1,126 @@
+"""Stránka Podpora / Support (public/{en,cs}/support/), skupina menu Vývoj (za Testováním).
+    python3 web/tools/gen_support.py
+Časté otázky + prosba o dobrovolný příspěvek (Honza 11.12.2026; texty směr A s lidskými otázkami).
+QR Platba zatím chybí — doplnit do QR (cesta k obrázku), až ji Honza dodá a ověří bankovní aplikací.
+Odkazy v textech jako značky {hw} {status} {testing} {bugs} {reg} {mail}, doplní se až po nbsp()."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import head, header, foot, nbsp, write
+
+QR = None   # např. "/img/support/qr-podpora.png" — až bude ověřený QR
+
+def _svg(d): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+ICON_HEART = _svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')
+ICON_MAIL = _svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')
+ICON_Q = _svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/>')
+
+S = {
+"cs": dict(
+ title="Podpora – Alidade",
+ desc="Odpovědi na časté otázky o Alidade a možnost podpořit další vývoj.",
+ label="Podpora", h1="Podpora",
+ lead="Odpovědi na otázky, které dostáváme nejčastěji. Když tu svou nenajdete, napište nám na {mail}.",
+ faq_n="01", faq_h="Časté otázky",
+ faq=[
+  ("Pruh instalace stojí a nic se neděje?",
+   "Instalace nejčastěji selže ze dvou důvodů: vypadne internet, nebo deska nespolupracuje s diskem. Poznáte to podle pruhu průběhu, který se přestane posouvat. Proto doporučujeme jen hardware, který jsme sami vyzkoušeli (stránka {hw}). Když si nevíte rady, ozvěte se přes stránku {bugs}."),
+  ("Proč neuvádíte termíny?",
+   "Každou funkci nejdřív ověřujeme na vlastní sestavě, často pod oblohou, a to záleží na počasí. Funkci vydáme, až spolehlivě funguje. Co je hotové a co ladíme, ukazuje stránka {status}."),
+  ("Kdy bude další kolo testování?",
+   "Přihlášky jsou teď uzavřené. Další kolo oznámíme na stránce {testing}."),
+  ("Proč Alidade nenastaví všechno za vás, třeba velikost ikon?",
+   "Do systému zasahujeme co nejméně a nastavujeme jen to, co sestava nutně potřebuje. Vzhled plochy necháváme na vás. Ikonám na ploše doporučujeme velikost 44 (na Rock Pi 4A: Nastavení → Plocha → Velikost ikon)."),
+  ("Plánujete podporu dalších zařízení?",
+   "Co chystáme, najdete na stránce {status}. Chybí tam zařízení, které používáte? Napište nám na {mail}, pomůže nám to s plánováním."),
+  ("Nepřišla vám licence?",
+   "Licenci posíláme do 24 hodin od registrace. Pokud nepřišla, podívejte se do nevyžádané pošty, případně nám napište na {mail}. Registraci najdete na stránce {reg}."),
+  ("Na jakých deskách a systémech Alidade běží?",
+   "Na Rock Pi 4A se systémem Armbian (Xfce) a na Raspberry Pi 5 se systémem Raspberry Pi OS. Jiné sestavy instalace nepustí. Podrobnosti jsou na stránce {hw}."),
+  ("Je Alidade i v angličtině?",
+   "Programy jsou zatím v češtině. Anglickou verzi teď zkoušíme."),
+ ],
+ don_n="02", don_h="Podpořte vývoj",
+ don_card_h="Alidade je zdarma",
+ don_card_p="Vývoj ale zabral stovky hodin. Dobrovolný příspěvek nás potěší, motivuje do další práce a pomůže pokrýt provoz webu.",
+ don_qr_soon="QR platbu sem brzy doplníme.",
+ don_qr_alt="QR platba na dobrovolný příspěvek",
+ don_qr_hint="Naskenujte v aplikaci své banky. Částku zvolte sami.",
+ ask_h="Nenašli jste odpověď?",
+ ask_p="Napište nám na {mail}. Chybu v programech nahlaste přes stránku {bugs}.",
+ n_hw="Hardware", n_status="Stav vývoje", n_testing="Testování", n_bugs="Hlášení chyb", n_reg="Registrace desky",
+),
+"en": dict(
+ title="Support – Alidade",
+ desc="Answers to common questions about Alidade, and a way to support further development.",
+ label="Support", h1="Support",
+ lead="Answers to the questions we get most often. If yours is not here, write to us at {mail}.",
+ faq_n="01", faq_h="Common questions",
+ faq=[
+  ("The installation progress bar has stopped and nothing is happening?",
+   "Installation most often fails for one of two reasons: the internet connection drops, or the board does not get along with the drive. You can tell because the progress bar stops moving. That is why we recommend only hardware we have tested ourselves (see the {hw} page). If you are stuck, get in touch through the {bugs} page."),
+  ("Why don't you give release dates?",
+   "We first test every feature on our own rig, often under the sky, and that depends on the weather. A feature is released once it works reliably. The {status} page shows what is done and what we are fine-tuning."),
+  ("When is the next round of testing?",
+   "Applications are closed at the moment. We will announce the next round on the {testing} page."),
+  ("Why doesn't Alidade set everything up for you, such as icon size?",
+   "We change as little of the system as possible and set only what the rig really needs. The look of the desktop is up to you. For desktop icons we recommend size 44 (on Rock Pi 4A: Settings → Desktop → Icon size)."),
+  ("Do you plan to support other devices?",
+   "What we are preparing is on the {status} page. Is a device you use missing? Write to us at {mail}; it helps us plan."),
+  ("Your licence has not arrived?",
+   "We send the licence within 24 hours of registration. If it has not arrived, check your spam folder, or write to us at {mail}. Registration is on the {reg} page."),
+  ("Which boards and systems does Alidade run on?",
+   "Rock Pi 4A with Armbian (Xfce) and Raspberry Pi 5 with Raspberry Pi OS. The installation will not run on other setups. Details are on the {hw} page."),
+  ("Is Alidade available in English?",
+   "The programs are in Czech for now. We are testing the English version."),
+ ],
+ don_n="02", don_h="Support development",
+ don_card_h="Alidade is free",
+ don_card_p="Its development has taken hundreds of hours, though. A voluntary contribution makes us happy, motivates further work and helps cover the cost of running the website.",
+ don_qr_soon="We will add the QR payment here soon.",
+ don_qr_alt="QR payment for a voluntary contribution",
+ don_qr_hint="Scan it in your banking app. You choose the amount.",
+ ask_h="Didn't find an answer?",
+ ask_p="Write to us at {mail}. Report a bug in the programs through the {bugs} page.",
+ n_hw="Hardware", n_status="Development status", n_testing="Testing", n_bugs="Bug reports", n_reg="Register board",
+),
+}
+MAIL = "info@alidade.info"
+
+def links(lang, t, s):
+    for k, slug in (("hw", "hardware"), ("status", "status"), ("testing", "testing"), ("bugs", "bugs"), ("reg", "register")):
+        s = s.replace("{" + k + "}", f'<a href="/{lang}/{slug}/">{t["n_" + k]}</a>')
+    return s.replace("{mail}", f'<a href="mailto:{MAIL}">{MAIL}</a>')
+
+def page(lang, t):
+    L = lambda s: links(lang, t, s)
+    faq = "".join(f'<div class="card sp-q"><div><h3>{q}</h3><p>{L(a)}</p></div></div>' for q, a in t["faq"])
+    if QR:
+        qr = f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}</figcaption></figure>'
+    else:
+        qr = f'<p class="sp-soon">{t["don_qr_soon"]}</p>'
+    sec = lambda n, h, hid: f'<div class="feat-top"><div><p class="label">{n}</p><h2 id="{hid}">{h}</h2></div></div>'
+    return head(lang, "support", t["title"], t["desc"]) + header(lang, "support") + f'''<main class="page dl sp">
+  <section class="section">
+    <p class="label">{t["label"]}</p>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{L(t["lead"])}</p>
+  </section>
+  <section class="section">
+    {sec(t["faq_n"], t["faq_h"], "faq")}
+    <div class="sp-list">{faq}</div>
+  </section>
+  <section class="section">
+    {sec(t["don_n"], t["don_h"], "donate")}
+    <div class="card card-accent sp-don"><span class="ico">{ICON_HEART}</span><div><h3>{t["don_card_h"]}</h3><p>{t["don_card_p"]}</p>{qr}</div></div>
+  </section>
+  <section class="section sp-ask">
+    <div class="card"><span class="ico">{ICON_MAIL}</span><div><h3>{t["ask_h"]}</h3><p>{L(t["ask_p"])}</p></div></div>
+  </section>
+</main>
+''' + foot()
+
+if __name__ == "__main__":
+    S["cs"] = nbsp(S["cs"])
+    for lang, t in S.items():
+        write(lang, "support", page(lang, t))
+    print("ok")

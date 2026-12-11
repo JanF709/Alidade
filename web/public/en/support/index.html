@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support – Alidade</title>
+<meta name="description" content="Answers to common questions about Alidade, and a way to support further development.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="/en/support/"><link rel="alternate" hreflang="cs" href="/cs/support/"><link rel="alternate" hreflang="x-default" href="/en/support/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a class="nav-reg" href="/en/register/">Register board</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a></div></div><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Get started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Get started</p><a href="/en/hardware/">Hardware</a><a href="/en/download/">Download</a><a href="/en/install/">Installation</a><a href="/en/firmware/">Focuser firmware</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-dev">Development<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-dev"><p class="nav-gname">Development</p><a href="/en/status/">Development status</a><a href="/en/bugs/">Bug reports</a><a href="/en/testing/">Testing</a><a href="/en/support/" aria-current="page">Support</a></div></div></nav>
+  <a class="reg-btn" href="/en/register/">Register board</a>
+  <nav class="lang" aria-label="Language"><a href="/en/support/" aria-current="page">EN</a><a href="/cs/support/">CZ</a></nav>
+</header>
+<main class="page dl sp">
+  <section class="section">
+    <p class="label">Support</p>
+    <h1>Support</h1>
+    <p class="lead">Answers to the questions we get most often. If yours is not here, write to us at <a href="mailto:info@alidade.info">info@alidade.info</a>.</p>
+  </section>
+  <section class="section">
+    <div class="feat-top"><div><p class="label">01</p><h2 id="faq">Common questions</h2></div></div>
+    <div class="sp-list"><div class="card sp-q"><div><h3>The installation progress bar has stopped and nothing is happening?</h3><p>Installation most often fails for one of two reasons: the internet connection drops, or the board does not get along with the drive. You can tell because the progress bar stops moving. That is why we recommend only hardware we have tested ourselves (see the <a href="/en/hardware/">Hardware</a> page). If you are stuck, get in touch through the <a href="/en/bugs/">Bug reports</a> page.</p></div></div><div class="card sp-q"><div><h3>Why don't you give release dates?</h3><p>We first test every feature on our own rig, often under the sky, and that depends on the weather. A feature is released once it works reliably. The <a href="/en/status/">Development status</a> page shows what is done and what we are fine-tuning.</p></div></div><div class="card sp-q"><div><h3>When is the next round of testing?</h3><p>Applications are closed at the moment. We will announce the next round on the <a href="/en/testing/">Testing</a> page.</p></div></div><div class="card sp-q"><div><h3>Why doesn't Alidade set everything up for you, such as icon size?</h3><p>We change as little of the system as possible and set only what the rig really needs. The look of the desktop is up to you. For desktop icons we recommend size 44 (on Rock Pi 4A: Settings → Desktop → Icon size).</p></div></div><div class="card sp-q"><div><h3>Do you plan to support other devices?</h3><p>What we are preparing is on the <a href="/en/status/">Development status</a> page. Is a device you use missing? Write to us at <a href="mailto:info@alidade.info">info@alidade.info</a>; it helps us plan.</p></div></div><div class="card sp-q"><div><h3>Your licence has not arrived?</h3><p>We send the licence within 24 hours of registration. If it has not arrived, check your spam folder, or write to us at <a href="mailto:info@alidade.info">info@alidade.info</a>. Registration is on the <a href="/en/register/">Register board</a> page.</p></div></div><div class="card sp-q"><div><h3>Which boards and systems does Alidade run on?</h3><p>Rock Pi 4A with Armbian (Xfce) and Raspberry Pi 5 with Raspberry Pi OS. The installation will not run on other setups. Details are on the <a href="/en/hardware/">Hardware</a> page.</p></div></div><div class="card sp-q"><div><h3>Is Alidade available in English?</h3><p>The programs are in Czech for now. We are testing the English version.</p></div></div></div>
+  </section>
+  <section class="section">
+    <div class="feat-top"><div><p class="label">02</p><h2 id="donate">Support development</h2></div></div>
+    <div class="card card-accent sp-don"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><h3>Alidade is free</h3><p>Its development has taken hundreds of hours, though. A voluntary contribution makes us happy, motivates further work and helps cover the cost of running the website.</p><p class="sp-soon">We will add the QR payment here soon.</p></div></div>
+  </section>
+  <section class="section sp-ask">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><h3>Didn't find an answer?</h3><p>Write to us at <a href="mailto:info@alidade.info">info@alidade.info</a>. Report a bug in the programs through the <a href="/en/bugs/">Bug reports</a> page.</p></div></div>
+  </section>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

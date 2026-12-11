@@ -15,6 +15,7 @@ PAGES = [
     ("status", "Stav vývoje", "Development status"),
     ("bugs", "Hlášení chyb", "Bug reports"),
     ("testing", "Testování", "Testing"),
+    ("support", "Podpora", "Support"),
 ]
 # Menu ve skupinách (Honza 4.12.2026 — celé menu se nevešlo). Skupina = (klíč, název CS, název EN, [klíče stránek]).
 # Novou stránku přidat do PAGES i do jedné skupiny (skupina „Vývoj“ je pro Stav vývoje, Hlášení chyb, později Hledáme testery).
@@ -22,7 +23,7 @@ GROUPS = [
     ("about", "Alidade", "Alidade", ["why", "features"]),
     ("start", "Začínáme", "Get started", ["hardware", "download", "install", "firmware"]),
     # Vývoj: věci kolem vývoje (Honza 4.12.2026) — později i „Hledáme testery“
-    ("dev", "Vývoj", "Development", ["status", "bugs", "testing"]),
+    ("dev", "Vývoj", "Development", ["status", "bugs", "testing", "support"]),
 ]
 # Cesta od zájmu k instalaci: lišta postupu pod hlavičkou a karty Předchozí / Další na konci stránky.
 JOURNEY = ["why", "features", "hardware", "download", "install"]
