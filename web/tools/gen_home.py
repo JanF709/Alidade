@@ -21,7 +21,7 @@ S = {
  badge="Ve vývoji • Připravujeme první verzi",
  note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
- foot="Kontakt", priv="Zpracování údajů",
+ foot="Kontakt", sup="Podpora", priv="Zpracování údajů",
 ),
 "en": dict(
  title="Alidade – Astrophotography Software",
@@ -32,7 +32,7 @@ S = {
  badge="In development • First release in preparation",
  note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
- foot="Contact", priv="Data processing",
+ foot="Contact", sup="Support", priv="Data processing",
 )}
 S["cs"] = nbsp(S["cs"])
 
@@ -79,7 +79,7 @@ def page(lang):
 </div>
 </div>
 </main>
-<footer class="home-foot" aria-label="{t["foot"]}">{t["foot"]}: <a href="mailto:info@alidade.info">info@alidade.info</a> · <a href="/{lang}/privacy/">{t["priv"]}</a></footer>
+<footer class="home-foot" aria-label="{t["foot"]}">{t["foot"]}: <a href="mailto:info@alidade.info">info@alidade.info</a> · <a href="/{lang}/support/">{t["sup"]}</a> · <a href="/{lang}/privacy/">{t["priv"]}</a></footer>
 <script src="/stars.js"></script>
 </body>
 </html>

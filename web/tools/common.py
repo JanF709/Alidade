@@ -19,11 +19,14 @@ PAGES = [
 ]
 # Menu ve skupinách (Honza 4.12.2026 — celé menu se nevešlo). Skupina = (klíč, název CS, název EN, [klíče stránek]).
 # Novou stránku přidat do PAGES i do jedné skupiny (skupina „Vývoj“ je pro Stav vývoje, Hlášení chyb, později Hledáme testery).
+# Samostatné položky menu bez skupiny (za skupinami); stránka musí být i v PAGES.
+SOLO = ["support"]
+
 GROUPS = [
     ("about", "Alidade", "Alidade", ["why", "features"]),
     ("start", "Začínáme", "Get started", ["hardware", "download", "install", "firmware"]),
     # Vývoj: věci kolem vývoje (Honza 4.12.2026) — později i „Hledáme testery“
-    ("dev", "Vývoj", "Development", ["status", "bugs", "testing", "support"]),
+    ("dev", "Vývoj", "Development", ["status", "bugs", "testing"]),
 ]
 # Cesta od zájmu k instalaci: lišta postupu pod hlavičkou a karty Předchozí / Další na konci stránky.
 JOURNEY = ["why", "features", "hardware", "download", "install"]
@@ -93,7 +96,9 @@ def header(lang, key):
                    f'<button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-{gk}">{gname}{CARET}</button>'
                    f'<div class="nav-drop" id="grp-{gk}"><p class="nav-gname">{gname}</p>{links}</div></div>')
     # Registrace desky: výrazné tlačítko vpravo v hlavičce; pod 1100 px první položka menu (Honza 4.12.2026)
-    items = f'<a class="nav-reg" href="/{lang}/register/"{rcur}>{reg}</a>' + groups
+    # Podpora jako samostatná položka bez rozbalování za skupinami (Honza 11.12.2026)
+    solo = "".join(f'<a class="nav-solo" href="/{lang}/{k}/"{cur if k == key else ""}>{_name(k, lang)}</a>' for k in SOLO)
+    items = f'<a class="nav-reg" href="/{lang}/register/"{rcur}>{reg}</a>' + groups + solo
     cur_en = ' aria-current="page"' if lang == "en" else ''
     cur_cs = ' aria-current="page"' if lang == "cs" else ''
     return f'''<header class="site-head">
