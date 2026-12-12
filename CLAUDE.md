@@ -16,7 +16,7 @@ web/public/style.css barvy, písma (@font-face), rozložení, hvězdy
 web/public/stars.js  třpytivé hvězdy + občasná padající hvězda
 web/public/logo.svg  vektorové logo (znak), barva #eef2f9 — pro velké velikosti (úvodní stránka); kružnice je skutečný `<circle>` s obrysem 18 jednotek (~1,8 px při 160 px), ne obkreslená cesta — tenčí (~1 px) se na monitorech 1× rozmazávala vyhlazením (4.12.2026)
 web/public/logo-small.svg  tučnější znak pro malé velikosti (hlavička 36 px)
-web/public/favicon.svg     ikona záložky: znak na tmavém kruhu (čitelná na světlé i tmavé liště) + favicon-32.png, apple-touch-icon.png
+web/public/favicon.svg     ikona záložky: znak na tmavém kruhu (čitelná na světlé i tmavé liště) + favicon-32.png, apple-touch-icon.png, favicon.ico (16/32/48, z apple-touch-icon; prohlížeče a Google se na něj ptají, 12.12.2026). www.alidade.info přesměrováno 301 na alidade.info pravidlem Cloudflare (Redirect Rules, 12.12.2026)
 web/public/page.css  rozložení a komponenty vnitřních stránek (hlavička, sekce, karty, schémata)
 web/public/fonts/    písma uložená u webu (Montserrat 500/600, Inter 400/600, JetBrains Mono 400; latin + latin-ext; SIL OFL)
 web/wrangler.jsonc   nastavení Cloudflare (ostrý web + prostředí preview)
