@@ -17,6 +17,10 @@ const RE_MAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
 
 function jazyk(request) {
+  // Programy na desce posílají jazyk Alidade v odkazu (&lang=cs / en, aktualizátor 0.10.1) — má přednost
+  // před jazykem prohlížeče (na desce může být prohlížeč v jiném jazyce než Alidade).
+  const q = new URL(request.url).searchParams.get("lang");
+  if (q === "cs" || q === "en") return q;
   const l = (request.headers.get("accept-language") || "").toLowerCase();
   return l.startsWith("cs") || l.startsWith("sk") ? "cs" : "en";
 }
