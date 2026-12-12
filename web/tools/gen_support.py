@@ -25,6 +25,8 @@ S = {
  faq=[
   ("Pruh instalace stojí a nic se neděje?",
    "Instalace nejčastěji selže ze dvou důvodů: vypadne internet, nebo deska nespolupracuje s diskem. Poznáte to podle pruhu průběhu, který se přestane posouvat. Proto doporučujeme jen hardware, který jsme sami vyzkoušeli (stránka {hw}). Když si nevíte rady, ozvěte se přes stránku {bugs}."),
+  ("Proč podporujete jen disk Patriot P320?",
+   "Je to disk, který máme vyzkoušený. Že některé disky SSD s Rock Pi nebo Raspberry Pi nespolupracují, není chyba Alidade. Jde o popsaný problém těchto disků, který hlásí i další uživatelé (například u řady Patriot P310). Jiný disk proto před použitím vyzkoušejte."),
   ("Proč neuvádíte termíny?",
    "Každou funkci nejdřív ověřujeme na vlastní sestavě, často pod oblohou, a to záleží na počasí. Funkci vydáme, až spolehlivě funguje. Co je hotové a co ladíme, ukazuje stránka {status}."),
   ("Kdy bude další kolo testování?",
@@ -62,6 +64,8 @@ S = {
  faq=[
   ("The installation progress bar has stopped and nothing is happening?",
    "Installation most often fails for one of two reasons: the internet connection drops, or the board does not get along with the drive. You can tell because the progress bar stops moving. That is why we recommend only hardware we have tested ourselves (see the {hw} page). If you are stuck, get in touch through the {bugs} page."),
+  ("Why do you support only the Patriot P320 drive?",
+   "It is the drive we have tested. When some SSDs do not work with Rock Pi or Raspberry Pi, it is not a fault of Alidade. It is a documented problem with those drives, reported by other users too (for example with the Patriot P310 series). Test any other drive before relying on it."),
   ("Why don't you give release dates?",
    "We first test every feature on our own rig, often under the sky, and that depends on the weather. A feature is released once it works reliably. The {status} page shows what is done and what we are fine-tuning."),
   ("When is the next round of testing?",
