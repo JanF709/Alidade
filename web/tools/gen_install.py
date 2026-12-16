@@ -1,7 +1,8 @@
 """Stránka Instalace / Installation (public/{en,cs}/install/). Texty CS/EN jsou tady, HTML se generuje:
     python3 web/tools/gen_install.py
 Fakta podle projektové dokumentace (02-INST §0, §2.1–2.3, §3.2, §4, §5.1; 03-SS §0, §2, §2.5, §9).
-System Setup a balík jsou „připravujeme“ — o tom, kde a jak se stáhnou, nic nepsat, dokud to není rozhodnuté.
+System Setup je ke stažení na stránce Ke stažení (od 16. 12. 2026), spuštění podle 03-SS §9 (rozbalit na flashku, bash instaluj.sh).
+Balík programů je „připravujeme“ — o tom, kde a jak se stáhne, nic nepsat, dokud to není rozhodnuté.
 Odkazy v textech jsou zástupné značky {dl} {hw} {feat} … (doplní se až po nbsp(), jinak by se rozbilo „<a href“).
 Ilustrace desek a přenosu SD → eMMC jsou z hw_illus.py."""
 import os, sys
@@ -43,7 +44,7 @@ S = {
  steps=[("play", "První start", "Průvodce systému: uživatel, heslo, časové pásmo.", None),
         ("move", "Přenos na eMMC", "Jen u Rock Pi 4A.", None),
         ("net", "Internet", "Až na ploše.", None),
-        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", "prep"),
+        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", ""),
         ("box", "Balík programů", "Samotné programy Alidade.", "prep")],
  # 01 Rock Pi – první start
  s1=("rockpi-start", "01", "Rock Pi 4A: první start", "Obraz pro Rock Pi se nejdřív spustí z SD karty."),
@@ -96,7 +97,13 @@ S = {
  lang_h="Jazyk a klávesnice",
  lang_p="Nastavte si v nastavení systému podle toho, kde jste a co používáte.",
  # 05 System Setup a balík
- s5=("setup", "05", "Alidade System Setup a balík programů", "Obojí připravujeme. Až bude hotové, najdete to na stránce {dl}."),
+ s5=("setup", "05", "Alidade System Setup a balík programů", "System Setup si stáhněte na stránce {dl}. Balík programů připravujeme."),
+ start_h="Spuštění System Setupu",
+ start=["Na počítači stáhněte ZIP ze stránky {dl} a rozbalte ho na flashku.",
+        "Flashku zasuňte do desky a ve správci souborů otevřete rozbalenou složku.",
+        "Pravým tlačítkem myši v okně složky otevřete terminál.",
+        "Spusťte tento příkaz:"],
+ start_note="Krátký návod je i v souboru NEJDRIV-CTI.txt v ZIPu.",
  apps=[("gear", "Alidade System Setup",
         "Připraví čistý systém: nejdřív ho aktualizuje, pak doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC. Během instalace se zeptá na pár voleb, doporučené jsou označené."),
        ("box", "Balík programů Alidade",
@@ -130,7 +137,7 @@ S = {
  steps=[("play", "First start", "System wizard: user, password, time zone.", None),
         ("move", "Move to eMMC", "Rock Pi 4A only.", None),
         ("net", "Internet", "Once on the desktop.", None),
-        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", "prep"),
+        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", ""),
         ("box", "Program package", "The Alidade programs themselves.", "prep")],
  s1=("rockpi-start", "01", "Rock Pi 4A: first start", "The Rock Pi image starts from the SD card first."),
  r_prep=["Insert the card into the slot. Leave the eMMC module in the board: the SD card takes priority at start-up, even if there is an old system on the eMMC.",
@@ -178,7 +185,13 @@ S = {
  upd_p="Alidade System Setup updates the system as its first step. On the Rock Pi it first locks the kernel and bootloader from the tested image; a manual update would upgrade them to untested versions.",
  lang_h="Language and keyboard",
  lang_p="Set them in the system settings to suit where you are and what you use.",
- s5=("setup", "05", "Alidade System Setup and program package", "Both are in preparation and will be available on the {dl} page."),
+ s5=("setup", "05", "Alidade System Setup and program package", "Download System Setup from the {dl} page. The program package is in preparation."),
+ start_h="Starting System Setup",
+ start=["On your computer, download the ZIP from the {dl} page and unpack it to a USB stick.",
+        "Plug the stick into the board and open the unpacked folder in the file manager.",
+        "Right-click inside the folder window and open a terminal.",
+        "Run this command:"],
+ start_note="A short guide is also in the READ-FIRST.txt file in the ZIP.",
  apps=[("gear", "Alidade System Setup",
         "Prepares a clean system: first updates it, then installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC. During installation it asks a few questions; the recommended choices are marked."),
        ("box", "Alidade program package",
@@ -241,8 +254,9 @@ def page(lang, t):
           f'<div class="card col"><h3>{t["net_why_h"]}</h3>{ul(t["net_why"])}</div></div>'
           f'<div class="hw-grid cols-2">' + card("shield", t["upd_h"], t["upd_p"], "card card-accent")
           + card("key", t["lang_h"], t["lang_p"]) + '</div>')
-    apps = "".join(card(ic, h, p, badge=f'<span class="dev">{t["prep"]}</span>') for ic, h, p in t["apps"])
-    s5 = (f'<div class="hw-grid cols-2">{apps}</div>'
+    apps = "".join(card(ic, h, p, badge=(f'<span class="dev">{t["prep"]}</span>' if ic == "box" else '')) for ic, h, p in t["apps"])
+    s5 = (f'<h3 class="sub-h">{t["start_h"]}</h3>{ol(t["start"])}{code("bash instaluj.sh")}<p class="after">{t["start_note"]}</p>'
+          f'<div class="hw-grid cols-2">{apps}</div>'
           f'<div class="hw-grid cols-2">' + card("clock", t["run_h"], ul(t["run"]), "card card-accent in-run")
           + card("vnc", t["vnc_h"], t["vnc_p"], "card card-accent") + '</div>')
     nx = "".join(card(ic, h, p) for ic, h, p in t["next"])

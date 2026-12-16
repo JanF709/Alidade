@@ -3,6 +3,8 @@
 Obrazy systému jsou v GitHub Releases (tag OS_Armbian). Názvy souborů, velikosti a SHA-256
 se berou jen odtud (OBRAZY níže) — při novém obrazu upravit OBRAZY i SHA256SUMS.txt a oba
 soubory o původu v Release (PUVOD-A-LICENCE.txt, ORIGIN-AND-LICENSE.txt).
+System Setup je ve vlastním Release (tag System_Setup) — při nové verzi upravit SETUP
+(verze, datum, soubor, velikost v bajtech, SHA-256) a v Release nahradit ZIP i SHA256SUMS.txt.
 Ilustrace desek a SD karty jsou z hw_illus.py."""
 import os, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,6 +12,12 @@ from common import head, header, foot, nbsp, write
 from hw_illus import ILL
 
 REL = "https://github.com/JanF709/Alidade/releases/download/OS_Armbian/"
+REL_SS = "https://github.com/JanF709/Alidade/releases/download/System_Setup/"
+
+# Alidade System Setup (Release System_Setup; otisk podle Honzy 16. 12. 2026)
+SETUP = dict(ver="0.8.51", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
+             file="alidade-system-setup-2026.12.16-1924.zip", size=60355675,
+             sha="f88debb44f7e6d8cff0ae2403d123e3004d7f00d61f0ed9929cdc5f1c3dd047e")
 
 # Ověřené obrazy (z Release OS_Armbian, 3. 12. 2026)
 OBRAZY = {
@@ -38,7 +46,7 @@ S = {
  lead="Alidade se skládá ze tří částí. Začněte obrazem systému pro svou desku.",
  n="05", avail="K dispozici", prep="Připravujeme", dev="Ve vývoji",
  steps=[("disk", "Obraz systému", "Vyzkoušený systém pro vaši desku.", True),
-        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", False),
+        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", True),
         ("box", "Balík programů Alidade", "Samotné programy.", False)],
  s1=("system", "01", "Obraz systému",
      "Pro každou podporovanou desku nabízíme jeden obraz, který jsme vyzkoušeli s Alidade System Setupem. Obrazy jsou beze změny, tak jak je vydali jejich autoři."),
@@ -53,9 +61,9 @@ S = {
  why="Armbian starší obrazy ze serveru maže a u nových obrazů pro Rock Pi nemůžeme zaručit funkčnost. Proto stahujte jen obraz odsud.",
  s2=("verify", "02", "Ověření staženého souboru",
      "Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny."),
- chk_h="Ověřte stažený obraz",
- chk_p="Přetáhněte sem stažený soubor .img.xz, nebo ho vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
- chk_btn="Vybrat soubor", chk_run="Počítám otisk…", chk_ok="Soubor je v pořádku:", chk_bad="Otisk nesedí s žádným z našich obrazů. Stáhněte soubor znovu.",
+ chk_h="Ověřte stažený soubor",
+ chk_p="Přetáhněte sem stažený obraz .img.xz nebo ZIP System Setupu, případně soubor vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
+ chk_btn="Vybrat soubor", chk_run="Počítám otisk…", chk_ok="Soubor je v pořádku:", chk_bad="Otisk nesedí s žádným z našich souborů. Stáhněte soubor znovu.",
  chk_err="Soubor se nepodařilo přečíst.", chk_old="Váš prohlížeč ověření nepodporuje, použijte příkaz níže.",
  cmd_h="Nebo příkazem",
  lin="Linux", lin_note="Do stejné složky stáhněte i soubor SHA256SUMS.txt. U obrazu se má objevit OK.",
@@ -68,16 +76,17 @@ S = {
               "Zvolte kartu a zapište."],
  card_h="Karta", card_p="Značková (SanDisk, Samsung), aspoň 32 GB.",
  first="Co dělat při prvním spuštění, najdete na stránce {inst}.",
- s4=("alidade", "04", "Alidade: System Setup a balík programů", "Obojí připravujeme. Až bude hotové, najdete to tady."),
- apps=[("gear", "Alidade System Setup",
-        "Připraví čistý systém: doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC."),
-       ("box", "Balík programů Alidade",
+ s4=("alidade", "04", "Alidade: System Setup a balík programů", "System Setup si stáhněte až po zápisu systému na kartu. Balík programů připravujeme."),
+ ss_h="Alidade System Setup", ss_ver="Verze", ss_date="Vydáno", ss_dl="Stáhnout System Setup",
+ ss_p="Připraví čistý systém: doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC.",
+ ss_how="ZIP rozbalte v počítači na flashku a na desce spusťte <code>bash instaluj.sh</code>. Krok za krokem to popisuje stránka {inst}.",
+ apps=[("box", "Balík programů Alidade",
         "Samotné programy Alidade. Nainstaluje je program Aktualizace programů, který na desku dá System Setup.")],
  reg="Balík programů i jeho aktualizace se nainstalují jen na registrovanou desku. Registrace je zdarma: {reg}.",
  s5=("licence", "05", "Licence", None),
  lic=["Obrazy systému nejsou součástí Alidade. Jsou to nezměněné obrazy projektů Armbian a Raspberry Pi se svobodným softwarem pod licencí GNU GPL a dalšími.",
       "Zdrojový kód k obrazu Armbianu vám na požádání poskytneme (nabídka platí 3\u00a0roky). Podrobnosti jsou v souboru {origin}.",
-      "Alidade má svoji licenci."],
+      "Alidade má svoji licenci. Licence cizích programů, které System Setup instaluje, jsou ve složce licence v ZIPu.",],
 ),
 "en": dict(
  title="Download – Alidade",
@@ -86,7 +95,7 @@ S = {
  lead="Alidade comes in three parts. Start with the system image for your board.",
  n="05", avail="Available", prep="In preparation", dev="In development",
  steps=[("disk", "System image", "A tested system for your board.", True),
-        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", False),
+        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", True),
         ("box", "Alidade program package", "The programs themselves.", False)],
  s1=("system", "01", "System image",
      "For each supported board we offer one image that we have tested with Alidade System Setup. The images are unmodified, exactly as their authors released them."),
@@ -101,9 +110,9 @@ S = {
  why="Armbian removes older images from its servers, and we cannot guarantee that newer Rock Pi images will work. Please download the image only from here.",
  s2=("verify", "02", "Verify the download",
      "Before writing, check that the file downloaded completely and unchanged."),
- chk_h="Verify the downloaded image",
- chk_p="Drag the downloaded .img.xz file here, or select it. The checksum is calculated right in your browser; the file is not sent anywhere.",
- chk_btn="Select file", chk_run="Calculating checksum…", chk_ok="The file is OK:", chk_bad="The checksum does not match any of our images. Please download the file again.",
+ chk_h="Verify the downloaded file",
+ chk_p="Drag the downloaded .img.xz image or the System Setup ZIP here, or select the file. The checksum is calculated right in your browser; the file is not sent anywhere.",
+ chk_btn="Select file", chk_run="Calculating checksum…", chk_ok="The file is OK:", chk_bad="The checksum does not match any of our files. Please download the file again.",
  chk_err="The file could not be read.", chk_old="Your browser does not support this check; please use a command below.",
  cmd_h="Or with a command",
  lin="Linux", lin_note="Put the SHA256SUMS.txt file in the same folder. The image should show OK.",
@@ -116,16 +125,17 @@ S = {
               "Choose the card and write."],
  card_h="Card", card_p="Brand-name (SanDisk, Samsung), at least 32 GB.",
  first="What to do at first start is described on the {inst} page.",
- s4=("alidade", "04", "Alidade: System Setup and program package", "Both are in preparation and will be available here."),
- apps=[("gear", "Alidade System Setup",
-        "Prepares a clean system: installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC."),
-       ("box", "Alidade program package",
+ s4=("alidade", "04", "Alidade: System Setup and program package", "Download System Setup once the system is on the card. The program package is in preparation."),
+ ss_h="Alidade System Setup", ss_ver="Version", ss_date="Released", ss_dl="Download System Setup",
+ ss_p="Prepares a clean system: installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC.",
+ ss_how="Unpack the ZIP to a USB stick on your computer and run <code>bash instaluj.sh</code> on the board. The {inst} page describes every step.",
+ apps=[("box", "Alidade program package",
         "The Alidade programs themselves. They are installed by the Program updates tool, which System Setup puts on the board.")],
  reg="The program package and its updates install only on a registered board. Registration is free: {reg}.",
  s5=("licence", "05", "Licence", None),
  lic=["The system images are not part of Alidade. They are unmodified images from the Armbian and Raspberry Pi projects, containing free software under the GNU GPL and other licences.",
       "We will provide the source code for the Armbian image on request (the offer is valid for 3 years). Details are in the {origin} file.",
-      "Alidade has its own licence."],
+      "Alidade has its own licence. The licences of the third-party programs that System Setup installs are in the licence folder in the ZIP.",],
 ),
 }
 
@@ -167,16 +177,33 @@ def board(b, t, lang):
       </div>
     </article>'''
 
+def setup_card(t, lang):
+    mb = SETUP["size"] / 1048576
+    sz = f"{mb:.1f} MB".replace(".", ",") if lang == "cs" else f"{mb:.1f} MB"
+    return f'''<article class="card card-accent dl-ss">
+      <span class="ico">{svg("gear")}</span>
+      <div class="body"><span class="avail">{t["avail"]}</span><h3>{t["ss_h"]}</h3><p>{t["ss_p"]}</p>
+        <dl class="meta"><dt>{t["ss_ver"]}</dt><dd>{SETUP["ver"]}</dd><dt>{t["ss_date"]}</dt><dd>{SETUP["date"][lang]}</dd>
+          <dt>{t["size"]}</dt><dd>{sz}</dd><dt>SHA-256</dt><dd><code class="hash">{SETUP["sha"]}</code></dd></dl>
+        <p class="fname"><code>{SETUP["file"]}</code></p>
+        <p class="ss-how">{t["ss_how"]}</p>
+        <p class="ss-act"><a class="btn-primary" href="{REL_SS}{SETUP["file"]}">{svg("down")}{t["ss_dl"]}</a>
+          <a class="ss-sum" href="{REL_SS}SHA256SUMS.txt">{svg("file")}SHA256SUMS.txt</a></p>
+      </div>
+    </article>'''
+
 def checker(t, lang):
     """Ověření obrazu v prohlížeči (public/download.js + sha256-worker.js); známé otisky z OBRAZY."""
     names = {"rockpi": "Rock Pi 4A", "rpi5": "Raspberry Pi 5"}
-    known = json.dumps({v["sha"]: names[k] for k, v in OBRAZY.items()})
+    kn = {v["sha"]: names[k] for k, v in OBRAZY.items()}
+    kn[SETUP["sha"]] = f'Alidade System Setup {SETUP["ver"]}'
+    known = json.dumps(kn)
     msg = json.dumps({k: t[k] for k in ("chk_run", "chk_ok", "chk_bad", "chk_err", "chk_old")}, ensure_ascii=False)
     return f'''<div class="card card-accent chk" id="chk" data-known='{html.escape(known)}' data-msg='{html.escape(msg)}'>
       <span class="ico">{svg("check")}</span>
       <div class="chk-body">
         <h3>{t["chk_h"]}</h3><p>{t["chk_p"]}</p>
-        <label class="drop"><input type="file" accept=".xz,.img" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
+        <label class="drop"><input type="file" accept=".xz,.img,.zip" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
         <div class="chk-out" aria-live="polite" hidden>
           <div class="bar"><span></span></div>
           <p class="chk-msg"></p>
@@ -205,7 +232,7 @@ def page(lang, t):
     apps = "".join(f'<div class="card"><span class="ico">{svg(ic)}</span><div><span class="dev">{t["prep"]}</span><h3>{h}</h3><p>{p}</p></div></div>'
                    for ic, h, p in t["apps"])
     reg_a = f'<a href="/{lang}/register/">{"Registrace desky" if lang == "cs" else "Board registration"}</a>'
-    s4 = f'<div class="hw-grid cols-2">{apps}</div><p class="after">{t["reg"].replace("{reg}", reg_a)}</p>'
+    s4 = f'<div class="hw-grid cols-2 dl-four">{setup_card(t, lang)}{apps}</div><p class="after">{t["reg"].replace("{reg}", reg_a)}</p>'
     s5 = "".join(f'<p>{x.format(origin=f"<a href={chr(34)}{REL}{o}{chr(34)}>{o}</a>")}</p>' for x in t["lic"])
     return head(lang, "download", t["title"], t["desc"]) + header(lang, "download") + f'''<main class="page dl">
   <section class="section">

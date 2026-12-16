@@ -28,8 +28,9 @@ GROUPS = [
     # Vývoj: věci kolem vývoje (Honza 4.12.2026) — později i „Hledáme testery“
     ("dev", "Vývoj", "Development", ["status", "bugs", "testing"]),
 ]
-# Cesta od zájmu k instalaci: lišta postupu pod hlavičkou a karty Předchozí / Další na konci stránky.
-JOURNEY = ["why", "features", "hardware", "download", "install"]
+# Karty Předchozí / Další na konci stránky: všechny stránky menu v pořadí PAGES (Honza 16.12.2026,
+# dřív jen cesta Proč Alidade → Instalace). Registrace a Zpracování údajů v PAGES nejsou, takže je nemají.
+JOURNEY = [k for k, _, _ in PAGES]
 
 def nbsp(x):
     """Čeština: jednopísmenné předložky a spojky nenechávat na konci řádku."""

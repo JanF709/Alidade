@@ -451,3 +451,16 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 /* Samostatná položka menu (Podpora, 11. 12. 2026): na širokém okně jako tlačítko skupiny, v kartě Menu oddělená čarou */
 @media (max-width:1099px){.mainnav .nav-solo{margin-top:8px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:16px}}
 .sp-acc{font-family:var(--font-mono);color:var(--star-50);white-space:nowrap}
+/* Ke stažení: karta System Setupu (04) */
+.hw-grid.dl-four{grid-template-columns:3fr 2fr;align-items:start}
+.dl-ss .body{flex:1;min-width:0}
+.dl-ss .fname{margin:8px 0 0;color:var(--star-300)}
+.dl-ss .ss-how{margin:16px 0 0;color:var(--star-300)}
+.dl-ss .ss-how code{font-family:var(--font-mono);font-size:14px;color:var(--star-50)}
+.dl-ss .ss-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 0}
+.dl-ss .ss-sum{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.dl-ss .ss-sum svg{width:18px;height:18px;color:var(--star-300)}
+@media (max-width:760px){.hw-grid.dl-four{grid-template-columns:1fr}}
+.dl-ss .ss-act .btn-primary{margin:0}
+.dl-ss .ss-sum{color:var(--nebula)}
+.dl-ss .ss-how code{white-space:nowrap}
