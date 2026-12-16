@@ -15,7 +15,11 @@ REL = "https://github.com/JanF709/Alidade/releases/download/OS_Armbian/"
 REL_SS = "https://github.com/JanF709/Alidade/releases/download/System_Setup/"
 
 # Alidade System Setup (Release System_Setup; otisk podle Honzy 16. 12. 2026)
-SETUP = dict(ver="0.8.51", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
+# public=False: karta bez tlačítka, verze a otisku, ověřovač ZIP nezná, Instalace píše
+# „připravujeme“. Zveřejnění = Release System_Setup s oběma soubory + public=True, v gen_status.py
+# přepsat kartu „System Setup a balík“ (ke stažení na {dl}) a vygenerovat
+# download, install, status (Honza 16.12.2026: čeká se na licence SDK QHY a SVBony, Další kroky §1.5).
+SETUP = dict(public=False, ver="0.8.51", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
              file="alidade-system-setup-2026.12.16-1924.zip", size=60355675,
              sha="f88debb44f7e6d8cff0ae2403d123e3004d7f00d61f0ed9929cdc5f1c3dd047e")
 
@@ -46,7 +50,7 @@ S = {
  lead="Alidade se skládá ze tří částí. Začněte obrazem systému pro svou desku.",
  n="05", avail="K dispozici", prep="Připravujeme", dev="Ve vývoji",
  steps=[("disk", "Obraz systému", "Vyzkoušený systém pro vaši desku.", True),
-        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", True),
+        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", "SS"),
         ("box", "Balík programů Alidade", "Samotné programy.", False)],
  s1=("system", "01", "Obraz systému",
      "Pro každou podporovanou desku nabízíme jeden obraz, který jsme vyzkoušeli s Alidade System Setupem. Obrazy jsou beze změny, tak jak je vydali jejich autoři."),
@@ -63,6 +67,9 @@ S = {
      "Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny."),
  chk_h="Ověřte stažený soubor",
  chk_p="Přetáhněte sem stažený obraz .img.xz nebo ZIP System Setupu, případně soubor vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
+ chk_h_img="Ověřte stažený obraz",
+ chk_p_img="Přetáhněte sem stažený soubor .img.xz, nebo ho vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
+ chk_bad_img="Otisk nesedí s žádným z našich obrazů. Stáhněte soubor znovu.",
  chk_btn="Vybrat soubor", chk_run="Počítám otisk…", chk_ok="Soubor je v pořádku:", chk_bad="Otisk nesedí s žádným z našich souborů. Stáhněte soubor znovu.",
  chk_err="Soubor se nepodařilo přečíst.", chk_old="Váš prohlížeč ověření nepodporuje, použijte příkaz níže.",
  cmd_h="Nebo příkazem",
@@ -77,6 +84,8 @@ S = {
  card_h="Karta", card_p="Značková (SanDisk, Samsung), aspoň 32 GB.",
  first="Co dělat při prvním spuštění, najdete na stránce {inst}.",
  s4=("alidade", "04", "Alidade: System Setup a balík programů", "System Setup si stáhněte až po zápisu systému na kartu. Balík programů připravujeme."),
+ s4_prep="Obojí připravujeme. Až bude hotové, najdete to tady.",
+ ss_soon="Odkaz ke stažení doplníme, jakmile bude System Setup připravený k vydání.",
  ss_h="Alidade System Setup", ss_ver="Verze", ss_date="Vydáno", ss_dl="Stáhnout System Setup",
  ss_p="Připraví čistý systém: doinstaluje INDI, PHD2, ovladače kamer a Watney pro plate solving (určení polohy na obloze podle hvězd ve snímku) a nastaví vzdálenou plochu přes VNC.",
  ss_how="ZIP rozbalte v počítači na flashku a na desce spusťte <code>bash instaluj.sh</code>. Krok za krokem to popisuje stránka {inst}.",
@@ -95,7 +104,7 @@ S = {
  lead="Alidade comes in three parts. Start with the system image for your board.",
  n="05", avail="Available", prep="In preparation", dev="In development",
  steps=[("disk", "System image", "A tested system for your board.", True),
-        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", True),
+        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", "SS"),
         ("box", "Alidade program package", "The programs themselves.", False)],
  s1=("system", "01", "System image",
      "For each supported board we offer one image that we have tested with Alidade System Setup. The images are unmodified, exactly as their authors released them."),
@@ -112,6 +121,9 @@ S = {
      "Before writing, check that the file downloaded completely and unchanged."),
  chk_h="Verify the downloaded file",
  chk_p="Drag the downloaded .img.xz image or the System Setup ZIP here, or select the file. The checksum is calculated right in your browser; the file is not sent anywhere.",
+ chk_h_img="Verify the downloaded image",
+ chk_p_img="Drag the downloaded .img.xz file here, or select it. The checksum is calculated right in your browser; the file is not sent anywhere.",
+ chk_bad_img="The checksum does not match any of our images. Please download the file again.",
  chk_btn="Select file", chk_run="Calculating checksum…", chk_ok="The file is OK:", chk_bad="The checksum does not match any of our files. Please download the file again.",
  chk_err="The file could not be read.", chk_old="Your browser does not support this check; please use a command below.",
  cmd_h="Or with a command",
@@ -126,6 +138,8 @@ S = {
  card_h="Card", card_p="Brand-name (SanDisk, Samsung), at least 32 GB.",
  first="What to do at first start is described on the {inst} page.",
  s4=("alidade", "04", "Alidade: System Setup and program package", "Download System Setup once the system is on the card. The program package is in preparation."),
+ s4_prep="Both are in preparation and will be available here.",
+ ss_soon="We will add the download link once System Setup is ready for release.",
  ss_h="Alidade System Setup", ss_ver="Version", ss_date="Released", ss_dl="Download System Setup",
  ss_p="Prepares a clean system: installs INDI, PHD2, camera drivers and Watney for plate solving (working out where the telescope points from the stars in a frame) and sets up remote desktop over VNC.",
  ss_how="Unpack the ZIP to a USB stick on your computer and run <code>bash instaluj.sh</code> on the board. The {inst} page describes every step.",
@@ -158,6 +172,7 @@ def section(sec, t, body):
 def steps(t):
     o = []
     for i, (ic, h, p, ok) in enumerate(t["steps"], 1):
+        if ok == "SS": ok = SETUP["public"]
         st = f'<span class="avail">{t["avail"]}</span>' if ok else f'<span class="dev">{t["prep"]}</span>'
         cls = "card card-accent" if ok else "card"
         o.append(f'<li class="{cls}"><span class="ico">{svg(ic)}</span><div><p class="num">{i}</p><h3>{h}</h3><p>{p}</p>{st}</div></li>')
@@ -178,6 +193,14 @@ def board(b, t, lang):
     </article>'''
 
 def setup_card(t, lang):
+    if not SETUP["public"]:
+        return f'''<article class="card dl-ss">
+      <span class="ico">{svg("gear")}</span>
+      <div class="body"><span class="dev">{t["prep"]}</span><h3>{t["ss_h"]}</h3><p>{t["ss_p"]}</p>
+        <p class="ss-how">{t["ss_how"]}</p>
+        <p class="ss-how">{t["ss_soon"]}</p>
+      </div>
+    </article>'''
     mb = SETUP["size"] / 1048576
     sz = f"{mb:.1f} MB".replace(".", ",") if lang == "cs" else f"{mb:.1f} MB"
     return f'''<article class="card card-accent dl-ss">
@@ -196,14 +219,14 @@ def checker(t, lang):
     """Ověření obrazu v prohlížeči (public/download.js + sha256-worker.js); známé otisky z OBRAZY."""
     names = {"rockpi": "Rock Pi 4A", "rpi5": "Raspberry Pi 5"}
     kn = {v["sha"]: names[k] for k, v in OBRAZY.items()}
-    kn[SETUP["sha"]] = f'Alidade System Setup {SETUP["ver"]}'
+    if SETUP["public"]: kn[SETUP["sha"]] = f'Alidade System Setup {SETUP["ver"]}'
     known = json.dumps(kn)
     msg = json.dumps({k: t[k] for k in ("chk_run", "chk_ok", "chk_bad", "chk_err", "chk_old")}, ensure_ascii=False)
     return f'''<div class="card card-accent chk" id="chk" data-known='{html.escape(known)}' data-msg='{html.escape(msg)}'>
       <span class="ico">{svg("check")}</span>
       <div class="chk-body">
         <h3>{t["chk_h"]}</h3><p>{t["chk_p"]}</p>
-        <label class="drop"><input type="file" accept=".xz,.img,.zip" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
+        <label class="drop"><input type="file" accept=".xz,.img{",.zip" if SETUP["public"] else ""}" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
         <div class="chk-out" aria-live="polite" hidden>
           <div class="bar"><span></span></div>
           <p class="chk-msg"></p>
@@ -216,6 +239,9 @@ def code(cmd):
     return f'<pre class="code"><code>{cmd}</code></pre>'
 
 def page(lang, t):
+    if not SETUP["public"]:   # System Setup zatím nezveřejněný: ověřovač jen pro obrazy
+        t = dict(t, s4=t["s4"][:3] + (t["s4_prep"],),
+                 chk_p=t["chk_p_img"], chk_bad=t["chk_bad_img"], chk_h=t["chk_h_img"])
     o = t["origin_file"]
     files = (f'<p class="files">{svg("file")}<a href="{REL}SHA256SUMS.txt">SHA256SUMS.txt</a>'
              f'<span aria-hidden="true">·</span><a href="{REL}{o}">{o}</a></p>')

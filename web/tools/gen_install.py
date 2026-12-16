@@ -9,6 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 from hw_illus import ILL
+from gen_download import SETUP
 
 I = {  # 24px ikony, tah currentColor
  "disk": '<path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/>',
@@ -44,7 +45,7 @@ S = {
  steps=[("play", "První start", "Průvodce systému: uživatel, heslo, časové pásmo.", None),
         ("move", "Přenos na eMMC", "Jen u Rock Pi 4A.", None),
         ("net", "Internet", "Až na ploše.", None),
-        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", ""),
+        ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", "" if SETUP["public"] else "prep"),
         ("box", "Balík programů", "Samotné programy Alidade.", "prep")],
  # 01 Rock Pi – první start
  s1=("rockpi-start", "01", "Rock Pi 4A: první start", "Obraz pro Rock Pi se nejdřív spustí z SD karty."),
@@ -98,6 +99,7 @@ S = {
  lang_p="Nastavte si v nastavení systému podle toho, kde jste a co používáte.",
  # 05 System Setup a balík
  s5=("setup", "05", "Alidade System Setup a balík programů", "System Setup si stáhněte na stránce {dl}. Balík programů připravujeme."),
+ s5_prep="System Setup i balík programů připravujeme. Až budou hotové, najdete je na stránce {dl}. Postup spuštění je níže.",
  start_h="Spuštění System Setupu",
  start=["Na počítači stáhněte ZIP ze stránky {dl} a rozbalte ho na flashku.",
         "Flashku zasuňte do desky a ve správci souborů otevřete rozbalenou složku.",
@@ -137,7 +139,7 @@ S = {
  steps=[("play", "First start", "System wizard: user, password, time zone.", None),
         ("move", "Move to eMMC", "Rock Pi 4A only.", None),
         ("net", "Internet", "Once on the desktop.", None),
-        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", ""),
+        ("gear", "Alidade System Setup", "Prepares the system for Alidade.", "" if SETUP["public"] else "prep"),
         ("box", "Program package", "The Alidade programs themselves.", "prep")],
  s1=("rockpi-start", "01", "Rock Pi 4A: first start", "The Rock Pi image starts from the SD card first."),
  r_prep=["Insert the card into the slot. Leave the eMMC module in the board: the SD card takes priority at start-up, even if there is an old system on the eMMC.",
@@ -186,6 +188,7 @@ S = {
  lang_h="Language and keyboard",
  lang_p="Set them in the system settings to suit where you are and what you use.",
  s5=("setup", "05", "Alidade System Setup and program package", "Download System Setup from the {dl} page. The program package is in preparation."),
+ s5_prep="System Setup and the program package are in preparation and will be available on the {dl} page. How to start it is described below.",
  start_h="Starting System Setup",
  start=["On your computer, download the ZIP from the {dl} page and unpack it to a USB stick.",
         "Plug the stick into the board and open the unpacked folder in the file manager.",
@@ -254,7 +257,8 @@ def page(lang, t):
           f'<div class="card col"><h3>{t["net_why_h"]}</h3>{ul(t["net_why"])}</div></div>'
           f'<div class="hw-grid cols-2">' + card("shield", t["upd_h"], t["upd_p"], "card card-accent")
           + card("key", t["lang_h"], t["lang_p"]) + '</div>')
-    apps = "".join(card(ic, h, p, badge=(f'<span class="dev">{t["prep"]}</span>' if ic == "box" else '')) for ic, h, p in t["apps"])
+    apps = "".join(card(ic, h, p, badge=(f'<span class="dev">{t["prep"]}</span>' if ic == "box" or not SETUP["public"] else '')) for ic, h, p in t["apps"])
+    if not SETUP["public"]: t = dict(t, s5=t["s5"][:3] + (t["s5_prep"],))
     s5 = (f'<h3 class="sub-h">{t["start_h"]}</h3>{ol(t["start"])}{code("bash instaluj.sh")}<p class="after">{t["start_note"]}</p>'
           f'<div class="hw-grid cols-2">{apps}</div>'
           f'<div class="hw-grid cols-2">' + card("clock", t["run_h"], ul(t["run"]), "card card-accent in-run")

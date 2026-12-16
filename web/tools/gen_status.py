@@ -59,7 +59,7 @@ S = {
   ("tuning", "02", "Ladíme", "Funguje, ale než to označíme za hotové, ještě to ověřujeme.", "dev", [
    (None, [
     ("board", "Raspberry Pi 5 s Raspberry Pi OS", "Instalace i programy Alidade fungují. Ověřujeme zapojení v krabičce, displej, napájení a připojená zařízení."),
-    ("box", "Alidade System Setup a balík programů", "Opakovaně ověřené čistými instalacemi. System Setup je ke stažení na stránce {dl}, balík programů připravujeme. Postup popisuje stránka {inst}."),
+    ("box", "Alidade System Setup a balík programů", "Opakovaně ověřené čistými instalacemi. Veřejné vydání připravujeme, pak je najdete na stránce {dl}. Postup popisuje stránka {inst}."),
     ("target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí snímek, plate solvingem zjistí, kam skutečně míří, a odchylku opraví. Vyzkoušeno naprázdno, na skutečném cíli pod oblohou zatím ne."),
     ("auto", "Autofokus", "Zaostří podle Bahtinovovy masky nebo podle velikosti hvězd. Vyzkoušený se simulátorem a s motorovým ostřením na stole, pod oblohou zatím ne."),
     ("motor", "Jednotka ostření s ESP32-C3", "Nová verze naší jednotky s firmwarem, který nahrajete ze stránky Firmware focuseru. Pro motor 28BYJ-48 (ULN2003) i silnější NEMA17 (DRV8825), obě varianty ještě ladíme."),
@@ -111,7 +111,7 @@ S = {
   ("tuning", "02", "Fine-tuning", "It works, but we are still testing it before we call it done.", "dev", [
    (None, [
     ("board", "Raspberry Pi 5 with Raspberry Pi OS", "Installation and the Alidade programs work. We are testing wiring in the enclosure, the display, power and connected devices."),
-    ("box", "Alidade System Setup and program package", "Repeatedly tested with clean installations. System Setup is available on the {dl} page; the program package is in preparation. The {inst} page describes the steps."),
+    ("box", "Alidade System Setup and program package", "Repeatedly tested with clean installations. We are preparing the public release; it will then be on the {dl} page. The {inst} page describes the steps."),
     ("target", "Slew and centre", "The mount slews to the target, takes a frame, uses plate solving to find where it really points and corrects the offset. Tested without a sky; not yet on a real target under the sky."),
     ("auto", "Autofocus", "Focuses using a Bahtinov mask or star size. Tested with a simulator and with the motor focuser on the bench; not yet under the sky."),
     ("motor", "Focuser unit with ESP32-C3", "A new version of our unit, with firmware you can install from the Focuser firmware page. For the 28BYJ-48 motor (ULN2003) and the stronger NEMA17 (DRV8825); we are still fine-tuning both."),
