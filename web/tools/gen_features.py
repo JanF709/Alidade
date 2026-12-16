@@ -50,7 +50,7 @@ S = {
  label="Funkce", h1="Co Alidade umí",
  lead="Jedna sada programů pro celou noc pod oblohou: od přípravy sestavy přes najetí na cíl a ostření až po snímání a zálohu. Velká tlačítka, noční vzhled a ovládání z tabletu nebo telefonu.",
  dev="Ve vývoji", prev="Předchozí", next="Další",
- shots="Snímky oken jsou z české verze programů. Anglickou verzi připravujeme.",
+ shots="Snímky oken jsou z české verze programů. Alidade je k dispozici v češtině i angličtině.",
  secs=[
   ("setup", "01", "Příprava sestavy", "Od čisté desky po první snímek bez příkazové řádky.", None, [
     ("system-setup", "setup", "System Setup", "Připraví desku jedním průvodcem: nainstaluje INDI s ovladači, PHD2, plate solving Watney a vzdálenou plochu. Na konci ukáže souhrn a další kroky.", False),
@@ -100,7 +100,7 @@ S = {
  label="Features", h1="What Alidade does",
  lead="One set of programs for the whole night under the sky: from setting up the rig, slewing to the target and focusing to capturing and backing up. Large buttons, a night look and control from a tablet or phone.",
  dev="In development", prev="Previous", next="Next",
- shots="Screenshots show the Czech version of the programs. The English version is in preparation.",
+ shots="Screenshots show the Czech version of the programs. Alidade is available in both Czech and English.",
  secs=[
   ("setup", "01", "Setting up the rig", "From a blank board to the first frame without a command line.", None, [
     ("system-setup", "setup", "System Setup", "Prepares the board in one wizard: installs INDI with drivers, PHD2, Watney plate solving and remote desktop. At the end it shows a summary and the next steps.", False),
