@@ -9,7 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 from hw_illus import ILL
-from gen_download import SETUP
+from gen_download import SETUP, BALIK
 
 I = {  # 24px ikony, tah currentColor
  "disk": '<path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/>',
@@ -257,8 +257,9 @@ def page(lang, t):
           f'<div class="card col"><h3>{t["net_why_h"]}</h3>{ul(t["net_why"])}</div></div>'
           f'<div class="hw-grid cols-2">' + card("shield", t["upd_h"], t["upd_p"], "card card-accent")
           + card("key", t["lang_h"], t["lang_p"]) + '</div>')
-    apps = "".join(card(ic, h, p, badge=(f'<span class="dev">{t["prep"]}</span>' if ic == "box" or not SETUP["public"] else '')) for ic, h, p in t["apps"])
+    apps = "".join(card(ic, h, p, badge=(f'<span class="dev">{t["prep"]}</span>' if not (BALIK if ic == "box" else SETUP)["public"] else '')) for ic, h, p in t["apps"])
     if not SETUP["public"]: t = dict(t, s5=t["s5"][:3] + (t["s5_prep"],))
+    # BALIK["public"]: úvod oddílu 05 a text karty balíku pak přepsat (kde se stáhne)
     s5 = (f'<h3 class="sub-h">{t["start_h"]}</h3>{ol(t["start"])}{code("bash instaluj.sh")}<p class="after">{t["start_note"]}</p>'
           f'<div class="hw-grid cols-2">{apps}</div>'
           f'<div class="hw-grid cols-2">' + card("clock", t["run_h"], ul(t["run"]), "card card-accent in-run")
