@@ -57,7 +57,7 @@ S = {
    ("disk", "Systémový disk a paměť", "Rock Pi 4A: modul eMMC, Raspberry Pi 5: SD karta nebo SSD. Nejméně 32\u00a0GB, raději značková karta. Paměť 4\u00a0GB stačí s rezervou.", False),
    ("disk", "Disk na snímky", "Doporučujeme disk NVMe. Rock Pi 4A má slot M.2 přímo na desce, Raspberry Pi 5 potřebuje rozšiřující desku (HAT).\n\nS Rock Pi 4A je ověřený Patriot P320. Patriot P310 není podporován: způsobuje zamrznutí systému, které vede k nucenému restartu desky. Jiný disk před použitím vyzkoušejte.", False),
    ("power", "Napájení", "Rock Pi napájíme z autobaterie přes měnič na 9 V do USB-C. Raspberry Pi 5 potřebuje 5 V s velkým odběrem, tedy jiný měnič, třeba ve formě rozšiřující desky (HAT).", False),
-   ("clock", "Hodiny s baterií (RTC)", "Bez internetu drží správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032. Raspberry Pi 5: s nabíjecím článkem jde zapnout nabíjení, s běžným ho nechte vypnuté (program RTC kontrola).", False),
+   ("clock", "Hodiny s baterií (RTC)", "Bez internetu zajišťuje správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032. Raspberry Pi 5: s nabíjecím článkem jde zapnout nabíjení, s běžným ho nechte vypnuté (program RTC kontrola).", False),
  ],
  s2=("devices", "02", "Podporovaná zařízení", "Co jsme vyzkoušeli pod oblohou a co připravujeme.", [
    ("montaz", "mount", "Montáže Sky-Watcher", "Ovladač EQMod, připojení USB kabelem do hlavy montáže nebo kabelem EQMOD, bez ručního ovladače. Rychlost komunikace program zjistí sám.\n\nOvěřeno na AZ-EQ5 GT.", False),
@@ -106,7 +106,7 @@ S = {
    ("disk", "System drive and memory", "Rock Pi 4A: eMMC module, Raspberry Pi 5: SD card or SSD. At least 32\u00a0GB, preferably a brand-name card. 4\u00a0GB of memory is plenty.", False),
    ("disk", "Drive for frames", "We recommend an NVMe drive. Rock Pi 4A has an M.2 slot on the board; Raspberry Pi 5 needs an expansion board (HAT).\n\nThe Patriot P320 is tested with Rock Pi 4A. The Patriot P310 is not supported: it freezes the system and forces a restart of the board. Test any other drive before relying on it.", False),
    ("power", "Power", "We power the Rock Pi from a car battery through a 9 V converter into USB-C. Raspberry Pi 5 needs 5 V at a high current, so a different converter, for example as an expansion board (HAT).", False),
-   ("clock", "Battery-backed clock (RTC)", "Without internet, only the clock battery keeps the time right. With the wrong time, the mount misses the target. Rock Pi 4A: CR2032 cell. Raspberry Pi 5: with a rechargeable cell you can turn charging on, with an ordinary one keep it off (RTC check program).", False),
+   ("clock", "Battery-backed clock (RTC)", "Without internet, only the clock battery ensures the correct time. With the wrong time, the mount misses the target. Rock Pi 4A: CR2032 cell. Raspberry Pi 5: with a rechargeable cell you can turn charging on, with an ordinary one keep it off (RTC check program).", False),
  ],
  s2=("devices", "02", "Supported devices", "What we have tested under the sky and what is in preparation.", [
    ("montaz", "mount", "Sky-Watcher mounts", "The EQMod driver, connected by a USB cable into the mount head or by an EQMOD cable, no hand controller. The program detects the baud rate itself.\n\nTested on the AZ-EQ5 GT.", False),

@@ -31,7 +31,7 @@ S = {
  steps=[
   ("Zabalte logy", "Otevřete program Správce logů (menu Alidade → Systém), vyberte noci, kdy se problém objevil, a logy zabalte. ZIP najdete ve složce Logy-k-odeslani ve vaší domovské složce."),
   ("Napište nám", "Tlačítkem výše otevřete e-mail s osnovou. Doplňte, co se stalo a kdy, a přiložte ZIP. Pokud je soubor větší než 20 MB, vyberte ve Správci logů méně nocí."),
-  ("Odpovíme vám", "Odpovíme e-mailem. Když budeme potřebovat něco doplnit, napíšeme vám."),
+  ("Odpovíme vám", "Odpověď zasíláme e-mailem. Pokud budeme potřebovat více informací, požádáme vás o jejich doplnění."),
  ],
  logs_h="Co logy obsahují",
  logs="Záznamy programů Alidade, PHD2 a INDI, systémový log a údaje o sestavě. Hesla v nich nejsou. Mohou ale obsahovat například polohu stanoviště z nastavení montáže nebo názvy WiFi sítí. Logy použijeme jen k hledání příčiny a smažeme je po vyřešení problému, nejpozději do 3 měsíců. Více na stránce {priv}.",
@@ -50,7 +50,7 @@ S = {
  steps=[
   ("Package the logs", "Open the Správce logů (Log manager) program in the Alidade menu under Systém (the programs are currently in Czech), select the nights when the problem occurred and package the logs. You will find the ZIP in the Logy-k-odeslani folder in your home folder."),
   ("Write to us", "Use the button above to open an email with an outline. Describe what happened and when, and attach the ZIP. If the file is larger than 20 MB, select fewer nights in the Log manager."),
-  ("We will reply", "We will reply by email. If we need more details, we will let you know."),
+  ("We will reply", "We send our reply by email. If we need more information, we will ask you to provide it."),
  ],
  logs_h="What the logs contain",
  logs="Records from the Alidade programs, PHD2 and INDI, the system log and details of your setup. They contain no passwords. They may, however, include for example your observing site location from the mount settings or Wi-Fi network names. We use the logs only to find the cause and delete them once the problem is solved, within 3 months at the latest. More on the {priv} page.",

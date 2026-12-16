@@ -8,7 +8,7 @@ oblast NVS (0x9000) a uživatel by přišel o uloženou pozici a nastavení.
 new_install_prompt_erase MUSÍ být true: knihovna pak ukáže okno „Erase device“ s nezaškrtnutým políčkem (Next = bez mazání).
 S false knihovna paměť smaže VŽDY, bez ptaní (ověřeno 9.12.2026 — pozice 1234 → 0).
 Manifest má jen chipFamily ESP32-C3 → jiné čipy nástroj odmítne (desku ale nepozná, proto poznámka o Super Mini).
-Licence: „součástí Alidade, pro osobní použití zdarma“, zdrojový kód se nezveřejňuje, ASCOM nezmiňovat (Honza 9.12.2026).
+Licence: „součástí Alidade, pro osobní použití zdarma“ + komerční využití na info@ (Honza 16.12.2026), zdrojový kód se nezveřejňuje, ASCOM nezmiňovat (Honza 9.12.2026).
 Stav: beta (Honza 9.12.2026), STEP/DIR — rychlosti se ladí. Schémata zapojení: fw_schema.py (přepínač NEMA17 / ULN2003, public/firmware.js)."""
 import os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -56,7 +56,7 @@ S = {
       "Firmware je určený pro desku ESP32-C3 Super Mini. Jiné čipy než ESP32-C3 nahrávání odmítne.",
       "Při aktualizaci bez Erase device zůstane v desce uložená pozice i nastavení. Se zaškrtnutým Erase device se smažou a focuser je potřeba znovu srovnat.",
       "Okno pro nahrávání je jen v angličtině.",
-      "Firmware je součástí Alidade a pro osobní použití je zdarma."],
+      "Firmware je součástí Alidade a pro osobní použití je zdarma. Pokud máte zájem o komerční využití, kontaktujte nás na info@alidade.info."],
  s3=("wiring", "03", "Zapojení", "Vyberte motor. Firmware pozná variantu při startu podle propojky SEL."),
  tabs=[("stepdir", "NEMA17 + DRV8825"), ("uln", "28BYJ-48 + ULN2003")],
  tab_lbl="Varianta zapojení", hint="Schéma posunete prstem do strany.",
@@ -97,7 +97,7 @@ S = {
       "The firmware is made for the ESP32-C3 Super Mini board. The installer refuses chips other than the ESP32-C3.",
       "When you update without Erase device, the position and settings stored in the board are kept. With Erase device ticked they are deleted and the focuser has to be set up again.",
       "The installation window is in English only.",
-      "The firmware is part of Alidade and is free for personal use."],
+      "The firmware is part of Alidade and is free for personal use. If you are interested in commercial use, please contact us at info@alidade.info."],
  s3=("wiring", "03", "Wiring", "Choose your motor. The firmware detects the variant at start-up from the SEL jumper."),
  tabs=[("stepdir", "NEMA17 + DRV8825"), ("uln", "28BYJ-48 + ULN2003")],
  tab_lbl="Wiring variant", hint="Swipe the diagram sideways.",
