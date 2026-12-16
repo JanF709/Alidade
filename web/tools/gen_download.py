@@ -21,9 +21,9 @@ REL_INDI = "https://github.com/JanF709/Alidade/releases/download/INDI_2.2.3/"
 # „připravujeme“. Zveřejnění = Release System_Setup s oběma soubory + public=True, v gen_status.py
 # přepsat kartu „System Setup a balík“ (ke stažení na {dl}) a vygenerovat
 # download, install, status (Honza 16.12.2026: čeká se na licence SDK QHY a SVBony, Další kroky §1.5).
-SETUP = dict(public=False, ver="0.8.52", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
+SETUP = dict(public=True, ver="0.8.52", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
              file="alidade-system-setup-2026.12.16-2246.zip", size=55651382,
-             sha="")   # otisk ZIPu z hlavního (Disk: System setup, 16. 12. 22:46) — doplnit před public=True
+             sha="2094a9e598130772e59af5d8d8b746d13771d17cda50d4546db99db92c6b6a08")   # otisk od Honzy z hlavního 16. 12. 2026
 
 # Balík programů Alidade (Release s tagem Balik_programu: ZIP + SHA256SUMS.txt). Zatím nezveřejněný —
 # stejně jako SETUP: public=False = karta bez tlačítka. Zveřejnění = Release + vyplnit ver, date, file,
