@@ -470,3 +470,8 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .dl-ss .ss-file{border-top:1.5px solid var(--line);padding-top:12px;min-width:0}
 .dl-ss .ss-file h4{margin:0 0 6px;font-size:16px}
 @media (max-width:760px){.dl-ss .ss-files{grid-template-columns:1fr}}
+/* Ke stažení, tři kroky nahoře: štítky K dispozici / Připravujeme vždy dole ve stejné výšce */
+.dl-steps .card{align-items:stretch}
+.dl-steps .card>div{display:flex;flex-direction:column;align-items:flex-start}
+.dl-steps .card>div>p:not(.num){margin-bottom:10px}
+.dl-steps .card .dev,.dl-steps .card .avail{margin-top:auto}
