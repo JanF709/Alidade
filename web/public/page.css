@@ -464,3 +464,9 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .dl-ss .ss-act .btn-primary{margin:0}
 .dl-ss .ss-sum{color:var(--nebula)}
 .dl-ss .ss-how code{white-space:nowrap}
+/* Ke stažení: sada INDI (05) */
+.hw-grid.dl-indi{grid-template-columns:minmax(0,760px)}
+.dl-ss .ss-files{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 0}
+.dl-ss .ss-file{border-top:1.5px solid var(--line);padding-top:12px;min-width:0}
+.dl-ss .ss-file h4{margin:0 0 6px;font-size:16px}
+@media (max-width:760px){.dl-ss .ss-files{grid-template-columns:1fr}}

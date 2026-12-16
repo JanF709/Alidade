@@ -14,21 +14,30 @@ from hw_illus import ILL
 REL = "https://github.com/JanF709/Alidade/releases/download/OS_Armbian/"
 REL_SS = "https://github.com/JanF709/Alidade/releases/download/System_Setup/"
 REL_BL = "https://github.com/JanF709/Alidade/releases/download/Balik_programu/"
+REL_INDI = "https://github.com/JanF709/Alidade/releases/download/INDI_2.2.3/"
 
 # Alidade System Setup (Release System_Setup; otisk podle Honzy 16. 12. 2026)
 # public=False: karta bez tlačítka, verze a otisku, ověřovač ZIP nezná, Instalace píše
 # „připravujeme“. Zveřejnění = Release System_Setup s oběma soubory + public=True, v gen_status.py
 # přepsat kartu „System Setup a balík“ (ke stažení na {dl}) a vygenerovat
 # download, install, status (Honza 16.12.2026: čeká se na licence SDK QHY a SVBony, Další kroky §1.5).
-SETUP = dict(public=False, ver="0.8.51", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
-             file="alidade-system-setup-2026.12.16-1924.zip", size=60355675,
-             sha="f88debb44f7e6d8cff0ae2403d123e3004d7f00d61f0ed9929cdc5f1c3dd047e")
+SETUP = dict(public=False, ver="0.8.52", date={"cs": "16. 12. 2026", "en": "16 December 2026"},
+             file="alidade-system-setup-2026.12.16-2246.zip", size=55651382,
+             sha="")   # otisk ZIPu z hlavního (Disk: System setup, 16. 12. 22:46) — doplnit před public=True
 
 # Balík programů Alidade (Release s tagem Balik_programu: ZIP + SHA256SUMS.txt). Zatím nezveřejněný —
 # stejně jako SETUP: public=False = karta bez tlačítka. Zveřejnění = Release + vyplnit ver, date, file,
 # size (bajty), sha a public=True, vygenerovat download a install.
 BALIK = dict(public=False, ver="", date={"cs": "", "en": ""}, file="", size=0, sha="")
-ANY_PUBLIC = SETUP["public"] or BALIK["public"]
+# Sada INDI 2.2.3 (soubor .indi pro každou desku; Release s tagem INDI_2.2.3: obě sady + SHA256SUMS.txt).
+# Bez SDK QHY / SVBony (stáhne je aktualizátor 0.10.2 z indi-3rdparty, téma INDI §2a). public=False:
+# karta bez tlačítek, ověřovač sady nezná. Otisky z .sha256 na Disku (Zdrojáky / INDI 2.2.3, 16. 12. 2026).
+INDI = dict(public=False, ver="2.2.3", date={"cs": "16. 12. 2026", "en": "16 December 2026"}, files=[
+    ("rock", "alidade-indi-2.2.3-rockpi4-resolute-arm64-20261216-2159-sdk-z-indi.indi", 53298101,
+     "4e114fe80c583c014b4f3b1a5b7643f0a24b07092c4518a774f1809b2d1e8ec8"),
+    ("rpi", "alidade-indi-2.2.3-rpi5-trixie-arm64-20261216-2159-sdk-z-indi.indi", 52264617,
+     "38b89861583f5bee2e7bb1c0226fde07ca45f873fde80faaddbc0d32444ca86b")])
+ANY_PUBLIC = SETUP["public"] or BALIK["public"] or INDI["public"]
 PROD = {"ss": (SETUP, REL_SS, "gear"), "bl": (BALIK, REL_BL, "box")}
 
 # Ověřené obrazy (z Release OS_Armbian, 3. 12. 2026)
@@ -56,7 +65,7 @@ S = {
  desc="Ověřené obrazy systému pro Rock Pi 4A a Raspberry Pi 5, kontrola otisku SHA-256 a zápis na kartu.",
  label="Ke stažení", h1="Ke stažení",
  lead="Alidade se skládá ze tří částí. Začněte obrazem systému pro svou desku.",
- n="05", avail="K dispozici", prep="Připravujeme", dev="Ve vývoji",
+ n="06", avail="K dispozici", prep="Připravujeme", dev="Ve vývoji",
  steps=[("disk", "Obraz systému", "Vyzkoušený systém pro vaši desku.", True),
         ("gear", "Alidade System Setup", "Připraví systém pro Alidade.", "SS"),
         ("box", "Balík programů Alidade", "Samotné programy.", "BL")],
@@ -74,7 +83,7 @@ S = {
  s2=("verify", "02", "Ověření staženého souboru",
      "Před zápisem zkontrolujte, že se soubor stáhl celý a beze změny."),
  chk_h="Ověřte stažený soubor",
- chk_p="Přetáhněte sem stažený obraz .img.xz nebo ZIP Alidade, případně soubor vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
+ chk_p="Přetáhněte sem stažený obraz .img.xz nebo soubor Alidade, případně ho vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
  chk_h_img="Ověřte stažený obraz",
  chk_p_img="Přetáhněte sem stažený soubor .img.xz, nebo ho vyberte. Otisk se spočítá přímo ve vašem prohlížeči, soubor se nikam neodesílá.",
  chk_bad_img="Otisk nesedí s žádným z našich obrazů. Stáhněte soubor znovu.",
@@ -103,7 +112,13 @@ S = {
  bl_how="Stažený soubor přetáhněte do okna Aktualizace programů.",
  bl_soon="Odkaz ke stažení doplníme s první veřejnou verzí.",
  reg="Balík programů i jeho aktualizace se nainstalují jen na registrovanou desku. Registrace je zdarma: {reg}.",
- s5=("licence", "05", "Licence", None),
+ s5=("licence", "06", "Licence", None),
+ si=("indi", "05", "Sada INDI 2.2.3", "Volitelná novější verze INDI. Instaluje se až po balíku programů."),
+ indi_h="Sada INDI 2.2.3",
+ indi_p="INDI 2.2.3 s ovladači kamer. Spouštěč INDI ji používá přednostně, INDI ze systému zůstává jako záložní.",
+ indi_how="Stáhněte sadu pro svou desku a otevřete ji dvojklikem, otevře se v Aktualizaci programů. Ovladače kamer QHY a SVBony si při instalaci stáhne z projektu INDI, deska proto musí být připojená k internetu.",
+ indi_soon="Odkaz ke stažení doplníme po dokončení testů.",
+ indi_dl="Stáhnout", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
  lic=["Obrazy systému nejsou součástí Alidade. Jsou to nezměněné obrazy projektů Armbian a Raspberry Pi se svobodným softwarem pod licencí GNU GPL a dalšími.",
       "Zdrojový kód k obrazu Armbianu vám na požádání poskytneme (nabídka platí 3\u00a0roky). Podrobnosti jsou v souboru {origin}.",
       "Alidade má svoji licenci. Licence cizích programů, které System Setup instaluje, jsou ve složce licence v ZIPu.",],
@@ -113,7 +128,7 @@ S = {
  desc="Verified system images for Rock Pi 4A and Raspberry Pi 5, SHA-256 check and writing to a card.",
  label="Download", h1="Download",
  lead="Alidade comes in three parts. Start with the system image for your board.",
- n="05", avail="Available", prep="In preparation", dev="In development",
+ n="06", avail="Available", prep="In preparation", dev="In development",
  steps=[("disk", "System image", "A tested system for your board.", True),
         ("gear", "Alidade System Setup", "Prepares the system for Alidade.", "SS"),
         ("box", "Alidade program package", "The programs themselves.", "BL")],
@@ -131,7 +146,7 @@ S = {
  s2=("verify", "02", "Verify the download",
      "Before writing, check that the file downloaded completely and unchanged."),
  chk_h="Verify the downloaded file",
- chk_p="Drag the downloaded .img.xz image or Alidade ZIP here, or select the file. The checksum is calculated right in your browser; the file is not sent anywhere.",
+ chk_p="Drag the downloaded .img.xz image or Alidade file here, or select it. The checksum is calculated right in your browser; the file is not sent anywhere.",
  chk_h_img="Verify the downloaded image",
  chk_p_img="Drag the downloaded .img.xz file here, or select it. The checksum is calculated right in your browser; the file is not sent anywhere.",
  chk_bad_img="The checksum does not match any of our images. Please download the file again.",
@@ -160,7 +175,13 @@ S = {
  bl_how="Drag the downloaded file into the Program updates window.",
  bl_soon="We will add the download link with the first public release.",
  reg="The program package and its updates install only on a registered board. Registration is free: {reg}.",
- s5=("licence", "05", "Licence", None),
+ s5=("licence", "06", "Licence", None),
+ si=("indi", "05", "INDI 2.2.3 set", "An optional newer version of INDI. Install it after the program package."),
+ indi_h="INDI 2.2.3 set",
+ indi_p="INDI 2.2.3 with camera drivers. The INDI launcher uses it first; the system INDI stays as a fallback.",
+ indi_how="Download the set for your board and double-click it; it opens in Program updates. During installation it downloads the QHY and SVBony camera drivers from the INDI project, so the board must be connected to the internet.",
+ indi_soon="We will add the download link once testing is finished.",
+ indi_dl="Download", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
  lic=["The system images are not part of Alidade. They are unmodified images from the Armbian and Raspberry Pi projects, containing free software under the GNU GPL and other licences.",
       "We will provide the source code for the Armbian image on request (the offer is valid for 3 years). Details are in the {origin} file.",
       "Alidade has its own licence. The licences of the third-party programs that System Setup installs are in the licence folder in the ZIP.",],
@@ -237,13 +258,15 @@ def checker(t, lang):
     kn = {v["sha"]: names[k] for k, v in OBRAZY.items()}
     for k, (d, _, _) in PROD.items():
         if d["public"]: kn[d["sha"]] = f'{t[k + "_h"]} {d["ver"]}'
+    if INDI["public"]:
+        for b, f, size, sha in INDI["files"]: kn[sha] = f'{t["indi_h"]} ({t["indi_b"][b]})'
     known = json.dumps(kn)
     msg = json.dumps({k: t[k] for k in ("chk_run", "chk_ok", "chk_bad", "chk_err", "chk_old")}, ensure_ascii=False)
     return f'''<div class="card card-accent chk" id="chk" data-known='{html.escape(known)}' data-msg='{html.escape(msg)}'>
       <span class="ico">{svg("check")}</span>
       <div class="chk-body">
         <h3>{t["chk_h"]}</h3><p>{t["chk_p"]}</p>
-        <label class="drop"><input type="file" accept=".xz,.img{",.zip" if ANY_PUBLIC else ""}" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
+        <label class="drop"><input type="file" accept=".xz,.img{",.zip" if SETUP["public"] or BALIK["public"] else ""}{",.indi" if INDI["public"] else ""}" id="chk-file"><span class="btn-ghost">{svg("file")}{t["chk_btn"]}</span></label>
         <div class="chk-out" aria-live="polite" hidden>
           <div class="bar"><span></span></div>
           <p class="chk-msg"></p>
@@ -254,6 +277,30 @@ def checker(t, lang):
 
 def code(cmd):
     return f'<pre class="code"><code>{cmd}</code></pre>'
+
+def indi_card(t, lang):
+    """Sada INDI: dvě desky; bez public jen popis a „odkaz doplníme“."""
+    head_ = f'<span class="ico">{svg("box")}</span>'
+    if not INDI["public"]:
+        return f'''<article class="card dl-ss">{head_}
+      <div class="body"><span class="dev">{t["prep"]}</span><h3>{t["indi_h"]}</h3><p>{t["indi_p"]}</p>
+        <p class="ss-how">{t["indi_how"]}</p><p class="ss-how">{t["indi_soon"]}</p></div>
+    </article>'''
+    rows = ""
+    for b, f, size, sha in INDI["files"]:
+        mb = size / 1048576
+        sz = f"{mb:.1f} MB".replace(".", ",") if lang == "cs" else f"{mb:.1f} MB"
+        rows += (f'<div class="ss-file"><h4>{t["indi_b"][b]}</h4><dl class="meta"><dt>{t["size"]}</dt><dd>{sz}</dd>'
+                 f'<dt>SHA-256</dt><dd><code class="hash">{sha}</code></dd></dl><p class="fname"><code>{f}</code></p>'
+                 f'<p class="ss-act"><a class="btn-primary" href="{REL_INDI}{f}">{svg("down")}{t["indi_dl"]}</a></p></div>')
+    return f'''<article class="card card-accent dl-ss">{head_}
+      <div class="body"><span class="avail">{t["avail"]}</span><h3>{t["indi_h"]}</h3><p>{t["indi_p"]}</p>
+        <dl class="meta"><dt>{t["ver"]}</dt><dd>{INDI["ver"]}</dd><dt>{t["rdate"]}</dt><dd>{INDI["date"][lang]}</dd></dl>
+        <p class="ss-how">{t["indi_how"]}</p>
+        <div class="ss-files">{rows}</div>
+        <p class="ss-act"><a class="ss-sum" href="{REL_INDI}SHA256SUMS.txt">{svg("file")}SHA256SUMS.txt</a></p>
+      </div>
+    </article>'''
 
 def page(lang, t):
     if not ANY_PUBLIC:   # nic od Alidade zatím ke stažení: ověřovač jen pro obrazy
@@ -275,6 +322,7 @@ def page(lang, t):
           f'</div></div><p class="after">{t["first"]}</p>')
     reg_a = f'<a href="/{lang}/register/">{"Registrace desky" if lang == "cs" else "Board registration"}</a>'
     s4 = f'<div class="hw-grid cols-2 dl-four">{prod_card('ss', t, lang)}{prod_card('bl', t, lang)}</div><p class="after">{t["reg"].replace("{reg}", reg_a)}</p>'
+    si = f'<div class="hw-grid dl-indi">{indi_card(t, lang)}</div>'
     s5 = "".join(f'<p>{x.format(origin=f"<a href={chr(34)}{REL}{o}{chr(34)}>{o}</a>")}</p>' for x in t["lic"])
     return head(lang, "download", t["title"], t["desc"]) + header(lang, "download") + f'''<main class="page dl">
   <section class="section">
@@ -283,7 +331,7 @@ def page(lang, t):
     <p class="lead">{t["lead"]}</p>
     {steps(t)}
   </section>
-{section(t["s1"], t, s1)}{section(t["s2"], t, s2)}{section(t["s3"], t, s3)}{section(t["s4"], t, s4)}{section(t["s5"], t, '<div class="prose">' + s5 + '</div>')}</main>
+{section(t["s1"], t, s1)}{section(t["s2"], t, s2)}{section(t["s3"], t, s3)}{section(t["s4"], t, s4)}{section(t["si"], t, si)}{section(t["s5"], t, '<div class="prose">' + s5 + '</div>')}</main>
 ''' + foot('<script src="/download.js"></script>\n')
 
 def keep(x):
