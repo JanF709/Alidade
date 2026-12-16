@@ -55,6 +55,7 @@ S = {
     ("gamepad", "Gamepad 8BitDo Zero 2", "Montáž i ostření ovládané přes Bluetooth."),
     ("flash", "Záloha snímků na USB", "Snímky z noci zkopíruje na flashku, aby šly pohodlně přenést do počítače."),
     ("key", "Registrace desky", "Registrace přes tento web je zdarma, licenci pro desku posíláme e-mailem."),
+    ("lang", "Anglická verze programů", "Programy Alidade jsou v češtině i angličtině. Pokud v překladu najdete chybu, klidně nám napište na {mail}."),
    ]),
   ]),
   ("tuning", "02", "Ladíme", "Funguje, ale než to označíme za hotové, ještě to ověřujeme.", "dev", [
@@ -67,7 +68,6 @@ S = {
     ("camera", "Novější fotoaparáty Canon (CR3)", "Soubory CR3 novějších těl včetně řady R programy umí. Vyzkoušeli jsme je na vzorových snímcích, se skutečným tělem zatím ne."),
     ("layers", "Kombinace profilů", "Prokládání snímků z více profilů snímání po kolech. Pod oblohou zatím nevyzkoušené."),
     ("indi", "Novější INDI vedle systémového", "Sada novějšího INDI od Alidade, systémové INDI zůstává jako záložní. Vyzkoušeno s montáží a pointační kamerou."),
-    ("lang", "Anglická verze programů", "Programy Alidade v angličtině. Teď je zkoušíme, do té doby jsou programy v češtině."),
    ]),
   ]),
   ("planned", "03", "Chystáme", "Máme jasný záměr, termín zatím neuvádíme.", "plan", [
@@ -107,6 +107,7 @@ S = {
     ("gamepad", "8BitDo Zero 2 gamepad", "Mount and focuser controlled over Bluetooth."),
     ("flash", "Frame backup to USB", "Copies the night\'s frames to a USB stick so you can easily move them to a computer."),
     ("key", "Board registration", "Registration through this website is free; we email the licence for your board."),
+    ("lang", "English version of the programs", "The Alidade programs are available in Czech and English. If you find a translation error, feel free to write to us at {mail}."),
    ]),
   ]),
   ("tuning", "02", "Fine-tuning", "It works, but we are still testing it before we call it done.", "dev", [
@@ -119,7 +120,6 @@ S = {
     ("camera", "Newer Canon cameras (CR3)", "The programs handle CR3 files from newer bodies, including the R series. Tested on sample frames; not yet with a real body."),
     ("layers", "Profile combinations", "Interleaving frames from several capture profiles in rounds. Not yet tested under the sky."),
     ("indi", "Newer INDI alongside the system one", "Alidade's set of newer INDI, with the system INDI kept as a fallback. Tested with the mount and the guide camera."),
-    ("lang", "English version of the programs", "The Alidade programs in English. We are testing them now; until then, the programs are in Czech."),
    ]),
   ]),
   ("planned", "03", "Planned", "We have a clear intention, but no date yet.", "plan", [
@@ -169,6 +169,7 @@ def page(lang, t):
 ''' + foot()
     for k, (p, n) in t["links"].items():
         html = html.replace("{" + k + "}", f'<a href="/{lang}/{p}/">{n}</a>')
+    html = html.replace("{mail}", '<a href="mailto:info@alidade.info">info@alidade.info</a>')
     return html
 
 def keep(x):
