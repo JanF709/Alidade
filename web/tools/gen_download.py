@@ -247,8 +247,7 @@ def prod_card(key, t, lang):
           <dt>{t["size"]}</dt><dd>{sz}</dd><dt>SHA-256</dt><dd><code class="hash">{d["sha"]}</code></dd></dl>
         <p class="fname"><code>{d["file"]}</code></p>
         <p class="ss-how">{t[key + "_how"]}</p>
-        <p class="ss-act"><a class="btn-primary" href="{rel}{d["file"]}">{svg("down")}{t[key + "_dl"]}</a>
-          <a class="ss-sum" href="{rel}SHA256SUMS.txt">{svg("file")}SHA256SUMS.txt</a></p>
+        <p class="ss-act"><a class="btn-primary" href="{rel}{d["file"]}">{svg("down")}{t[key + "_dl"]}</a></p>
       </div>
     </article>'''
 
@@ -298,7 +297,6 @@ def indi_card(t, lang):
         <dl class="meta"><dt>{t["ver"]}</dt><dd>{INDI["ver"]}</dd><dt>{t["rdate"]}</dt><dd>{INDI["date"][lang]}</dd></dl>
         <p class="ss-how">{t["indi_how"]}</p>
         <div class="ss-files">{rows}</div>
-        <p class="ss-act"><a class="ss-sum" href="{REL_INDI}SHA256SUMS.txt">{svg("file")}SHA256SUMS.txt</a></p>
       </div>
     </article>'''
 
