@@ -4,13 +4,13 @@
     <loc>https://alidade.info/en/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/"/>
   </url>
   <url>
     <loc>https://alidade.info/cs/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/"/>
   </url>
   <url>
     <loc>https://alidade.info/en/why/</loc>

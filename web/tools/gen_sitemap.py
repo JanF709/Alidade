@@ -12,8 +12,10 @@ def main():
     paths = [""] + [k + "/" for k, *_ in PAGES] + [k + "/" for k in EXTRA]
     rows = []
     for p in paths:
-        alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}/{l}/{p}"/>'
-                      for h, l in (("en", "en"), ("cs", "cs"), ("x-default", "en")))
+        # x-default úvodu = kořen (Worker z něj přesměruje podle jazyka prohlížeče; 17.12.2026)
+        alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>'
+                      for h, u in (("en", f"{SITE}/en/{p}"), ("cs", f"{SITE}/cs/{p}"),
+                                   ("x-default", f"{SITE}/en/{p}" if p else f"{SITE}/")))
         for lang in ("en", "cs"):
             rows.append(f'  <url>\n    <loc>{SITE}/{lang}/{p}</loc>{alt}\n  </url>')
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'

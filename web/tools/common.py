@@ -71,7 +71,7 @@ def head(lang, key, title, desc):
 <meta name="description" content="{desc}">
 {social(lang, key + "/", title, desc)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="en" href="/en/{key}/"><link rel="alternate" hreflang="cs" href="/cs/{key}/"><link rel="alternate" hreflang="x-default" href="/en/{key}/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/{key}/"><link rel="alternate" hreflang="cs" href="{SITE}/cs/{key}/"><link rel="alternate" hreflang="x-default" href="{SITE}/en/{key}/">
 <link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">

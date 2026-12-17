@@ -6,7 +6,7 @@ patička s kontaktem. Karty „Co Alidade umí“ a „Na čem běží“ odebr�
 (Honza: duplikovaly Funkce a Hardware; později sem přijde jen krátký popis).
 Texty odsouhlasené Honzou 10. 12. 2026 (varianta C + A). Fakta jen ověřená (15-TEST)."""
 import os
-from common import nbsp, social
+from common import nbsp, social, SITE
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
@@ -71,7 +71,7 @@ def page(lang):
 {social(lang, "", t["title"], t["desc"])}
 {ld(lang, t)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="en" href="/en/"><link rel="alternate" hreflang="cs" href="/cs/"><link rel="alternate" hreflang="x-default" href="/en/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/"><link rel="alternate" hreflang="cs" href="{SITE}/cs/"><link rel="alternate" hreflang="x-default" href="{SITE}/">
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
