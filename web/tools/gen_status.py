@@ -74,7 +74,7 @@ S = {
    (None, [
     ("cmos", "Astrokamery CMOS", "Snímání chlazenými astrokamerami přes INDI."),
     ("coords", "Souřadnice v ovládání montáže", "Zadání souřadnic cíle přímo v dotykovém ovládání montáže. Najetí s vycentrováním podle snímku má zatím vlastní okno (viz Ladíme)."),
-    ("mount", "Další montáže a ostření", "Přes INDI, podle zájmu. Nejdřív dokončujeme ostření, autofokus a najetí na cíl. {vote}."),
+    ("mount", "Další montáže a ostření", "Přes INDI, podle zájmu. {vote}."),
    ]),
   ]),
  ],
@@ -127,7 +127,7 @@ S = {
    (None, [
     ("cmos", "CMOS astro cameras", "Capture with cooled astro cameras over INDI."),
     ("coords", "Coordinates in mount control", "Entering target coordinates directly in the touch mount control. Slewing with centring from a frame has its own window for now (see Fine-tuning)."),
-    ("mount", "More mounts and focusers", "Through INDI, depending on interest. We are finishing focusing, autofocus and going to a target first. {vote}."),
+    ("mount", "More mounts and focusers", "Through INDI, depending on interest. {vote}."),
    ]),
   ]),
  ],

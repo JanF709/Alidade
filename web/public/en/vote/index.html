@@ -30,25 +30,24 @@
   <section class="section">
     <p class="label">Vote</p>
     <h1>Vote for more devices</h1>
-    <p class="lead">Today Alidade supports Sky-Watcher mounts through the EQMod driver and motorised focusers using the Moonlite protocol. Using something else? Give us your vote.</p>
-    <form class="card vt-form" id="vt-form" novalidate data-m-pick="Choose at least one mount or focuser." data-m-other="Please enter the manufacturer and model." data-m-mail="Please check your email address." data-m-needmail="To lend a device or help with testing, please enter your email." data-m-bot="Please confirm that you are not a robot." data-m-fail="Your vote could not be sent right now. Please try again later, or write to us at <a href=&quot;mailto:info@alidade.info&quot;>info@alidade.info</a>." data-m-sending="Sending…" data-m-send="Send vote">
+    <p class="lead">Today Alidade supports Sky-Watcher mounts through the EQMod driver and motorised focusers using the Moonlite protocol. Using something else? Choose from the list.</p>
+    <form class="card vt-form" id="vt-form" novalidate data-m-pick="Choose at least one mount or focuser." data-m-other="Please enter the manufacturer and model." data-m-mail="Please enter a valid email address." data-m-bot="Please confirm that you are not a robot." data-m-fail="Your vote could not be sent right now. Please try again later, or write to us at <a href=&quot;mailto:info@alidade.info&quot;>info@alidade.info</a>." data-m-sending="Sending…" data-m-send="Send vote">
       <div class="vt-groups">
         <fieldset class="vt-group"><legend>Mount</legend><label class="vt-opt"><input type="checkbox" name="montaz" value="zwo-am"><span>ZWO AM3 / AM5</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="celestron"><span>Celestron</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="ioptron"><span>iOptron</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="jiny" data-other="vt-montaz_jina"><span>Another manufacturer</span></label><input class="vt-other" id="vt-montaz_jina" name="montaz_jina" type="text" maxlength="120" placeholder="Enter the manufacturer and model" aria-label="Enter the manufacturer and model" hidden></fieldset>
         <fieldset class="vt-group"><legend>Focuser</legend><label class="vt-opt"><input type="checkbox" name="ostreni" value="zwo-eaf"><span>ZWO EAF</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="myfp2"><span>myFocuserPro2 and similar (e.g. Gemini)</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="pegasus"><span>Pegasus Astro</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="jiny" data-other="vt-ostreni_jine"><span>Another manufacturer</span></label><input class="vt-other" id="vt-ostreni_jine" name="ostreni_jine" type="text" maxlength="120" placeholder="Enter the manufacturer and model" aria-label="Enter the manufacturer and model" hidden></fieldset>
       </div>
       <div class="rg-field">
-        <label for="vt-email">Email <span class="rg-opt">(optional)</span></label>
-        <input id="vt-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="vt-email-hint">
-        <p class="rg-hint" id="vt-email-hint">We will let you know how support is coming along.</p>
+        <label for="vt-email">Email</label>
+        <input id="vt-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="vt-email-hint" required>
+        <p class="rg-hint" id="vt-email-hint">We will reply and let you know whether we have added support for the device you chose.</p>
       </div>
       <div class="vt-checks">
-        <label class="vt-opt"><input type="checkbox" name="zapujcka" value="1"><span>I can lend you the device for testing.</span></label>
+        <label class="vt-opt vt-test"><input type="checkbox" name="zapujcka" value="1" aria-describedby="vt-lend-hint"><span><b>I can lend you the device for testing.</b><br><span class="rg-hint" id="vt-lend-hint">We are aware that the device has its value. The insured amount and any refundable deposit will always be agreed individually.</span></span></label>
         <label class="vt-opt vt-test"><input type="checkbox" name="testovani" value="1" aria-describedby="vt-test-hint"><span><b>I am willing to help with testing.</b><br><span class="rg-hint" id="vt-test-hint">We cannot try devices we do not have without your help. There is no need to worry about complicated setup: you get our full support and a clear explanation of what to do at each step and why. First our program only checks the device safely and works out how to communicate with it. Nothing moves and no settings are changed in this step. We will keep you informed about the next steps. You send us the results in a single file. We will get in touch once we start on your device.</span></span></label>
-        <p class="rg-hint vt-need" id="vt-need" hidden>To lend a device or help with testing, please enter your email, otherwise we cannot contact you.</p>
       </div>
       <div class="rg-hp" aria-hidden="true"><label for="vt-web">Web</label><input id="vt-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgM5AUNH8DuVOak" data-theme="dark" data-language="en" data-size="flexible"></div>
-      <p class="rg-priv">We use your email only to update you on support and to arrange testing or a loan. We delete it on request. More in <a href="/en/privacy/#vote">Data processing</a>.</p>
+      <p class="rg-priv">We use your email only to reply, to let you know about support for the device you chose and to arrange testing or a loan. We delete it on request. More in <a href="/en/privacy/#vote">Data processing</a>.</p>
       <p class="rg-err" id="vt-err" role="alert" hidden></p>
       <button class="btn-primary rg-send" type="submit" id="vt-send">Send vote</button>
     </form>
@@ -59,7 +58,7 @@
   </section>
   <section class="section">
     <h2>Why we support only these devices</h2>
-    <ul class="dl-list"><li>We first test every device ourselves on our own rig, often under the sky. We only support what we have verified.</li><li>We want to connect more mounts and focusers through INDI, which has drivers for most devices. Even so, it means a lot of work and testing.</li><li>Right now we are finishing focusing, autofocus and going to a target. Wider support comes after that.</li></ul>
+    <ul class="dl-list"><li>We first test every device ourselves on our own rig, often under the sky. We only support what we have verified.</li><li>We want to connect more mounts and focusers through INDI, which has drivers for most devices. Even so, it means a lot of work and testing.</li></ul>
   </section>
   <section class="section">
     <div class="card card-accent vt-need-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h2>Why we need your vote</h2><p>Without feedback we do not know what you actually use. When a device gets more votes, we will look into it.</p></div></div>

@@ -5,7 +5,7 @@ na accounts@alidade.info (stejně jako registrace). Web nic neukládá, tabulku 
 Klíče voleb (MONTAZE, OSTRENI) musí sedět s MONTAZE / OSTRENI v src/index.js.
 Fakta (Honza 18.12.2026): podpora jen Sky-Watcher přes EQMod a ostření s protokolem Moonlite; další
 zařízení přes INDI; nejdřív ostření, autofokus a najetí na cíl, rozšíření potom; při více hlasech se tím
-budeme zabývat; e-mail nepovinný (zpráva o stavu), zápůjčka a testování vyžadují e-mail. Bez termínů."""
+budeme zabývat; e-mail povinný (odpověď a zpráva, zda podpora vznikla — Honza 18.12.2026). Bez termínů."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
@@ -20,26 +20,25 @@ S = {
  title="Hlasování o dalších zařízeních – Alidade",
  desc="Alidade podporuje montáže Sky-Watcher (EQMod) a ostření s protokolem Moonlite. Hlasujte, jaká další zařízení přidat.",
  label="Hlasování", h1="Hlasujte o dalších zařízeních",
- lead="Alidade dnes podporuje montáže Sky-Watcher přes ovladač EQMod a motorové ostření s protokolem Moonlite. Používáte jiné? Dejte nám hlas.",
+ lead="Alidade dnes podporuje montáže Sky-Watcher přes ovladač EQMod a motorové ostření s protokolem Moonlite. Používáte jiné? Vyberte si ze seznamu.",
  myfp2="myFocuserPro2 a podobné (např. Gemini)",
  g_mount="Montáž", g_focus="Ostření", other="Jiný výrobce", other_ph="Napište výrobce a model",
- f_mail="E-mail", f_opt="nepovinné", f_mail_hint="Napíšeme vám, jak to s podporou vypadá.",
+ f_mail="E-mail", f_mail_hint="Odpovíme vám a dáme vědět, zda jsme podporu pro zvolené zařízení přidali.",
  f_lend="Zařízení vám můžu zapůjčit k vyzkoušení.",
+ f_lend_hint="Jsme si vědomi, že zařízení má svou cenu. Výši pojistné částky a případně vratné kauce budeme řešit vždy individuálně.",
  f_test="Jsem ochoten pomoci s testováním.",
  f_test_hint="Zařízení, která nemáme, bez vás nevyzkoušíme. Složitého nastavování se bát nemusíte: dostanete od nás plnou podporu a ke každému kroku přesné vysvětlení, co a proč udělat. Nejdřív zařízení jen bezpečně prověří náš program a zjistí, jak s ním komunikovat. V tomto kroku nedojde k žádnému pohybu či přepsání nastavení. O dalších krocích vás budeme informovat. Výsledky nám pošlete jedním souborem. Ozveme se, až se do vašeho zařízení pustíme.",
- f_need_mail="Pro zápůjčku a testování vyplňte e-mail, jinak se vám nemůžeme ozvat.",
- f_priv="E-mail použijeme jen ke zprávě o stavu podpory a k domluvě o testování nebo zápůjčce. Na požádání ho smažeme. Více ve {priv}.",
+ f_priv="E-mail použijeme jen k odpovědi, zprávě o podpoře zvoleného zařízení a k domluvě o testování nebo zápůjčce. Na požádání ho smažeme. Více ve {priv}.",
  priv_link="Zpracování údajů",
  f_send="Odeslat hlas", f_sending="Odesílám…",
  ok_h="Děkujeme za hlas", ok_p="Hlas jsme přijali. Pokud jste vyplnili e-mail, ozveme se vám se zprávou o stavu podpory.",
  e_pick="Vyberte aspoň jednu montáž nebo ostření.", e_other="Napište prosím výrobce a model.",
- e_mail="Zkontrolujte e-mail.", e_need_mail="Pro zápůjčku a testování vyplňte e-mail.",
+ e_mail="Vyplňte prosím platný e-mail.",
  e_bot="Potvrďte prosím ověření, že nejste robot.",
  e_fail="Hlas se teď nepodařilo odeslat. Zkuste to prosím později, nebo nám napište na {m}.",
  why_h="Proč podporujeme jen tato zařízení",
  why=["Každé zařízení nejdřív sami vyzkoušíme na vlastní sestavě, často pod oblohou. Podporujeme jen to, co máme ověřené.",
-      "Další montáže a ostření chceme připojit přes INDI, které pro většinu zařízení ovladače má. I tak to znamená hodně práce a zkoušení.",
-      "Teď dokončujeme ostření, autofokus a najetí na cíl. Rozšíření přijde potom."],
+      "Další montáže a ostření chceme připojit přes INDI, které pro většinu zařízení ovladače má. I tak to znamená hodně práce a zkoušení."],
  need_h="Proč potřebujeme váš hlas",
  need="Bez zpětné vazby nevíme, co opravdu používáte. Když se u nějakého zařízení sejde víc hlasů, budeme se jím zabývat.",
 ),
@@ -47,26 +46,25 @@ S = {
  title="Vote for more devices – Alidade",
  desc="Alidade supports Sky-Watcher mounts (EQMod) and focusers using the Moonlite protocol. Vote for the devices we should add next.",
  label="Vote", h1="Vote for more devices",
- lead="Today Alidade supports Sky-Watcher mounts through the EQMod driver and motorised focusers using the Moonlite protocol. Using something else? Give us your vote.",
+ lead="Today Alidade supports Sky-Watcher mounts through the EQMod driver and motorised focusers using the Moonlite protocol. Using something else? Choose from the list.",
  myfp2="myFocuserPro2 and similar (e.g. Gemini)",
  g_mount="Mount", g_focus="Focuser", other="Another manufacturer", other_ph="Enter the manufacturer and model",
- f_mail="Email", f_opt="optional", f_mail_hint="We will let you know how support is coming along.",
+ f_mail="Email", f_mail_hint="We will reply and let you know whether we have added support for the device you chose.",
  f_lend="I can lend you the device for testing.",
+ f_lend_hint="We are aware that the device has its value. The insured amount and any refundable deposit will always be agreed individually.",
  f_test="I am willing to help with testing.",
  f_test_hint="We cannot try devices we do not have without your help. There is no need to worry about complicated setup: you get our full support and a clear explanation of what to do at each step and why. First our program only checks the device safely and works out how to communicate with it. Nothing moves and no settings are changed in this step. We will keep you informed about the next steps. You send us the results in a single file. We will get in touch once we start on your device.",
- f_need_mail="To lend a device or help with testing, please enter your email, otherwise we cannot contact you.",
- f_priv="We use your email only to update you on support and to arrange testing or a loan. We delete it on request. More in {priv}.",
+ f_priv="We use your email only to reply, to let you know about support for the device you chose and to arrange testing or a loan. We delete it on request. More in {priv}.",
  priv_link="Data processing",
  f_send="Send vote", f_sending="Sending…",
  ok_h="Thank you for your vote", ok_p="We have received your vote. If you entered your email, we will send you an update on support.",
  e_pick="Choose at least one mount or focuser.", e_other="Please enter the manufacturer and model.",
- e_mail="Please check your email address.", e_need_mail="To lend a device or help with testing, please enter your email.",
+ e_mail="Please enter a valid email address.",
  e_bot="Please confirm that you are not a robot.",
  e_fail="Your vote could not be sent right now. Please try again later, or write to us at {m}.",
  why_h="Why we support only these devices",
  why=["We first test every device ourselves on our own rig, often under the sky. We only support what we have verified.",
-      "We want to connect more mounts and focusers through INDI, which has drivers for most devices. Even so, it means a lot of work and testing.",
-      "Right now we are finishing focusing, autofocus and going to a target. Wider support comes after that."],
+      "We want to connect more mounts and focusers through INDI, which has drivers for most devices. Even so, it means a lot of work and testing."],
  need_h="Why we need your vote",
  need="Without feedback we do not know what you actually use. When a device gets more votes, we will look into it.",
 ),
@@ -82,7 +80,7 @@ def group(name, title, items, t, other_id):
 
 def page(lang, t):
     priv = f'<a href="/{lang}/privacy/#vote">{t["priv_link"]}</a>'
-    msgs = dict(pick=t["e_pick"], other=t["e_other"], mail=t["e_mail"], needmail=t["e_need_mail"], bot=t["e_bot"],
+    msgs = dict(pick=t["e_pick"], other=t["e_other"], mail=t["e_mail"], bot=t["e_bot"],
                 fail=t["e_fail"].replace("{m}", mail_a("info@alidade.info")), sending=t["f_sending"], send=t["f_send"])
     data = " ".join(f'data-m-{k}="{v.replace(chr(34), "&quot;")}"' for k, v in msgs.items())
     why = "".join(f"<li>{p}</li>" for p in t["why"])
@@ -97,14 +95,13 @@ def page(lang, t):
         {group("ostreni", t["g_focus"], [(k, v) for k, v in OSTRENI], t, "vt-ostreni_jine")}
       </div>
       <div class="rg-field">
-        <label for="vt-email">{t["f_mail"]} <span class="rg-opt">({t["f_opt"]})</span></label>
-        <input id="vt-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="vt-email-hint">
+        <label for="vt-email">{t["f_mail"]}</label>
+        <input id="vt-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="vt-email-hint" required>
         <p class="rg-hint" id="vt-email-hint">{t["f_mail_hint"]}</p>
       </div>
       <div class="vt-checks">
-        <label class="vt-opt"><input type="checkbox" name="zapujcka" value="1"><span>{t["f_lend"]}</span></label>
+        <label class="vt-opt vt-test"><input type="checkbox" name="zapujcka" value="1" aria-describedby="vt-lend-hint"><span><b>{t["f_lend"]}</b><br><span class="rg-hint" id="vt-lend-hint">{t["f_lend_hint"]}</span></span></label>
         <label class="vt-opt vt-test"><input type="checkbox" name="testovani" value="1" aria-describedby="vt-test-hint"><span><b>{t["f_test"]}</b><br><span class="rg-hint" id="vt-test-hint">{t["f_test_hint"]}</span></span></label>
-        <p class="rg-hint vt-need" id="vt-need" hidden>{t["f_need_mail"]}</p>
       </div>
       <div class="rg-hp" aria-hidden="true"><label for="vt-web">Web</label><input id="vt-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="cf-turnstile" data-sitekey="{SITEKEY}" data-theme="dark" data-language="{lang}" data-size="flexible"></div>

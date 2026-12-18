@@ -73,8 +73,7 @@ async function hlasovani(request, env) {
   if (!montaze.length && !ostreni.length) return json({ ok: false, field: "vyber" }, 400);
   if (montaze.includes("jiny") && !montazJina) return json({ ok: false, field: "montaz_jina" }, 400);
   if (ostreni.includes("jiny") && !ostreniJine) return json({ ok: false, field: "ostreni_jine" }, 400);
-  if (email && !RE_MAIL.test(email)) return json({ ok: false, field: "email" }, 400);
-  if ((zapujcka || testovani) && !email) return json({ ok: false, field: "email" }, 400);
+  if (!RE_MAIL.test(email)) return json({ ok: false, field: "email" }, 400);   // e-mail povinný (Honza 18.12.2026)
   const chyba = await overTurnstile(request, env, fd);
   if (chyba === "bot") return json({ ok: false, field: "bot" }, 400);
   if (chyba) return json({ ok: false, error: chyba }, 503);
@@ -87,7 +86,7 @@ async function hlasovani(request, env) {
     "",
     `Montáž:     ${seznam(montaze, MONTAZE, montazJina)}`,
     `Ostření:    ${seznam(ostreni, OSTRENI, ostreniJine)}`,
-    `E-mail:     ${email || "—"}`,
+    `E-mail:     ${email}`,
     `Zápůjčka:   ${zapujcka ? "ano" : "ne"}`,
     `Testování:  ${testovani ? "ano" : "ne"}`,
     `Jazyk:      ${lang}`,
@@ -96,10 +95,9 @@ async function hlasovani(request, env) {
     "Řádek do tabulky (oddělený tabulátory):",
     [kdy, montaze.filter(k => k !== "jiny").join(", "), montazJina, ostreni.filter(k => k !== "jiny").join(", "), ostreniJine, email, zapujcka ? "ano" : "", testovani ? "ano" : "", lang].join("\t"),
     "",
-    email ? "Odpovědí na tento e-mail píšete přímo hlasujícímu (Reply-To)." : "Hlasující e-mail nevyplnil.",
+    "Odpovědí na tento e-mail píšete přímo hlasujícímu (Reply-To).",
   ].join("\n");
-  const zprava = { from: ODESILATEL_HLAS, to: PRIJEMCE, subject: `Hlasování: ${[...montaze, ...ostreni].length} voleb${testovani ? ", testování" : ""}${zapujcka ? ", zápůjčka" : ""}${nahled ? " [náhled]" : ""}`, text };
-  if (email) zprava.replyTo = email;
+  const zprava = { from: ODESILATEL_HLAS, to: PRIJEMCE, replyTo: email, subject: `Hlasování: ${[...montaze, ...ostreni].length} voleb${testovani ? ", testování" : ""}${zapujcka ? ", zápůjčka" : ""}${nahled ? " [náhled]" : ""}`, text };
   try { await env.EMAIL.send(zprava); }
   catch (e) {
     console.log("email error", e && e.code, e && e.message);
