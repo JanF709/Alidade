@@ -28,7 +28,7 @@ S = {
  f_test="Jsem ochoten pomoci s testováním.",
  f_test_hint="Zařízení, která nemáme, bez vás nevyzkoušíme. Testuje se po krocích: nejdřív jen spojení a čtení stavu, pak krátké pohyby za bezpečných podmínek. Výsledky nám pošlete jedním souborem. Ozveme se, až se do vašeho zařízení pustíme.",
  f_need_mail="Pro zápůjčku a testování vyplňte e-mail, jinak se vám nemůžeme ozvat.",
- f_priv="E-mail použijeme jen ke zprávě o stavu podpory a ke domluvě o testování nebo zápůjčce. Na požádání ho smažeme. Více ve {priv}.",
+ f_priv="E-mail použijeme jen ke zprávě o stavu podpory a k domluvě o testování nebo zápůjčce. Na požádání ho smažeme. Více ve {priv}.",
  priv_link="Zpracování údajů",
  f_send="Odeslat hlas", f_sending="Odesílám…",
  ok_h="Děkujeme za hlas", ok_p="Hlas jsme uložili. Pokud jste vyplnili e-mail, ozveme se vám se zprávou o stavu podpory.",
