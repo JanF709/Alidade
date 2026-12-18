@@ -6,14 +6,15 @@
 //    na /cs/register/ nebo /en/register/ a kód nechá v adrese.
 //  - POST /api/registrace: formulář registrace desky → ověření Turnstile → e-mail autorovi
 //    (Cloudflare Email Sending, binding EMAIL). Nic se neukládá.
-//  - POST /api/hlasovani: hlasování o dalších zařízeních → ověření Turnstile → řádek v D1 (binding DB).
-//  - /hlasovani-vysledky: souhrn hlasů pro autora; na ostrém webu chráněný heslem (Basic, secret
-//    VOTE_ADMIN — dokud není nastavený, stránka nejde otevřít), na náhledu bez hesla (jen testovací data).
+//  - POST /api/hlasovani: hlasování o dalších zařízeních → ověření Turnstile → e-mail autorovi
+//    (stejně jako registrace; hlasy si Honza vede v tabulce, web nic neukládá — 18.12.2026).
 // Náhled (SITE_ENV = "preview"): Worker běží pro všechny adresy, přidává hlavičku X-Robots-Tag
 // a na /robots.txt vrací Disallow: / (ostrý web má statický public/robots.txt se sitemapou).
 
 const PRIJEMCE = "accounts@alidade.info";
 const ODESILATEL = { email: "registrace@alidade.info", name: "Alidade – registrace" };
+// Hlasování jde ze stejné ověřené adresy (jen jiné jméno), na stejnou schránku.
+const ODESILATEL_HLAS = { email: "registrace@alidade.info", name: "Alidade – hlasování" };
 const RE_KOD = /^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/;
 const RE_MAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 // Testovací tajný klíč Cloudflaru (vždy projde) — vždy na náhledu; ostrý web bere secret TURNSTILE_SECRET.
@@ -28,7 +29,7 @@ function jazyk(request) {
   return l.startsWith("cs") || l.startsWith("sk") ? "cs" : "en";
 }
 
-// Hlasování: povolené volby (klíče musí sedět s formulářem v tools/gen_vote.py).
+// Hlasování: povolené volby (klíče musí sedět s formulářem v tools/gen_vote.py); názvy jdou do e-mailu.
 const MONTAZE = { "zwo-am": "ZWO AM3 / AM5", "celestron": "Celestron", "ioptron": "iOptron", "jiny": "Jiný výrobce" };
 const OSTRENI = { "zwo-eaf": "ZWO EAF", "myfp2": "myFocuserPro2 a podobné", "pegasus": "Pegasus Astro", "jiny": "Jiný výrobce" };
 
@@ -77,56 +78,34 @@ async function hlasovani(request, env) {
   const chyba = await overTurnstile(request, env, fd);
   if (chyba === "bot") return json({ ok: false, field: "bot" }, 400);
   if (chyba) return json({ ok: false, error: chyba }, 503);
-  if (!env.DB) return json({ ok: false, error: "db-config" }, 503);
-  try {
-    await env.DB.prepare(
-      "INSERT INTO hlasy (kdy, lang, montaze, montaz_jina, ostreni, ostreni_jine, email, zapujcka, testovani) VALUES (?,?,?,?,?,?,?,?,?)"
-    ).bind(new Date().toISOString(), lang, montaze.join(","), montazJina, ostreni.join(","), ostreniJine, email, zapujcka, testovani).run();
-  } catch (e) {
-    console.log("db error", e && e.message);
-    return json({ ok: false, error: "db" }, 503);
+  if (!env.EMAIL) return json({ ok: false, error: "email-config" }, 503);
+  const nahled = env.SITE_ENV === "preview";
+  const kdy = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
+  const seznam = (vyb, slovnik, jiny) => vyb.length ? vyb.map(k => k === "jiny" ? `${slovnik[k]}: ${jiny}` : slovnik[k]).join(", ") : "—";
+  const text = [
+    "Nový hlas o dalších zařízeních",
+    "",
+    `Montáž:     ${seznam(montaze, MONTAZE, montazJina)}`,
+    `Ostření:    ${seznam(ostreni, OSTRENI, ostreniJine)}`,
+    `E-mail:     ${email || "—"}`,
+    `Zápůjčka:   ${zapujcka ? "ano" : "ne"}`,
+    `Testování:  ${testovani ? "ano" : "ne"}`,
+    `Jazyk:      ${lang}`,
+    `Odesláno:   ${kdy}${nahled ? " (náhled webu)" : ""}`,
+    "",
+    "Řádek do tabulky (oddělený tabulátory):",
+    [kdy, montaze.filter(k => k !== "jiny").join(", "), montazJina, ostreni.filter(k => k !== "jiny").join(", "), ostreniJine, email, zapujcka ? "ano" : "", testovani ? "ano" : "", lang].join("\t"),
+    "",
+    email ? "Odpovědí na tento e-mail píšete přímo hlasujícímu (Reply-To)." : "Hlasující e-mail nevyplnil.",
+  ].join("\n");
+  const zprava = { from: ODESILATEL_HLAS, to: PRIJEMCE, subject: `Hlasování: ${[...montaze, ...ostreni].length} voleb${testovani ? ", testování" : ""}${zapujcka ? ", zápůjčka" : ""}${nahled ? " [náhled]" : ""}`, text };
+  if (email) zprava.replyTo = email;
+  try { await env.EMAIL.send(zprava); }
+  catch (e) {
+    console.log("email error", e && e.code, e && e.message);
+    return json({ ok: false, error: "email" }, 503);
   }
   return json({ ok: true });
-}
-
-const esc = (x) => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-async function vysledky(request, env) {
-  // Ostrý web: heslo (uživatel libovolný) = secret VOTE_ADMIN. Bez něj se výsledky neukážou vůbec.
-  if (env.SITE_ENV !== "preview") {
-    const heslo = env.VOTE_ADMIN || "";
-    if (!heslo) return new Response("Výsledky nejsou zapnuté: chybí secret VOTE_ADMIN.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
-    const auth = request.headers.get("authorization") || "";
-    let ok = false;
-    if (auth.startsWith("Basic ")) {
-      try { ok = atob(auth.slice(6)).split(":").slice(1).join(":") === heslo; } catch { ok = false; }
-    }
-    if (!ok) return new Response("Přihlaste se.", { status: 401, headers: { "www-authenticate": 'Basic realm="Alidade hlasovani", charset="UTF-8"', "content-type": "text/plain; charset=utf-8" } });
-  }
-  if (!env.DB) return new Response("Chybí databáze.", { status: 503 });
-  let results;
-  try { ({ results } = await env.DB.prepare("SELECT * FROM hlasy ORDER BY id DESC").all()); }
-  catch (e) { console.log("db error", e && e.message); return new Response("Databázi se nepodařilo přečíst.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } }); }
-  const pocet = (pole, slovnik) => {
-    const c = Object.fromEntries(Object.keys(slovnik).map(k => [k, 0]));
-    for (const h of results) for (const k of (h[pole] || "").split(",")) if (k in c) c[k]++;
-    return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(slovnik[k])}</td><td class="n">${n}</td></tr>`).join("");
-  };
-  const jine = (pole) => results.filter(h => h[pole]).map(h => `<li>${esc(h[pole])} <small>${esc(h.kdy.slice(0, 10))}</small></li>`).join("") || "<li>—</li>";
-  const kontakty = results.filter(h => h.email).map(h => `<tr><td>${esc(h.email)}</td><td>${esc(h.lang)}</td><td>${h.testovani ? "ano" : ""}</td><td>${h.zapujcka ? "ano" : ""}</td>` +
-    `<td>${esc([h.montaze, h.montaz_jina].filter(Boolean).join(" · "))}</td><td>${esc([h.ostreni, h.ostreni_jine].filter(Boolean).join(" · "))}</td><td>${esc(h.kdy.slice(0, 10))}</td></tr>`).join("");
-  const html = `<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Výsledky hlasování – Alidade</title>
-<style>body{font:15px/1.5 system-ui,sans-serif;background:#0a0f1e;color:#eef2f9;margin:0;padding:24px;max-width:1100px}
-h1{font-size:26px}h2{font-size:19px;margin-top:28px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #2a3555;padding:6px 8px;text-align:left;vertical-align:top}
-th{color:#a7b0c4;font-weight:600}.n{text-align:right;font-weight:600;width:80px}small{color:#a7b0c4}.wrap{overflow-x:auto}</style></head><body>
-<h1>Výsledky hlasování${env.SITE_ENV === "preview" ? " (náhled, testovací data)" : ""}</h1>
-<p>Hlasů celkem: <b>${results.length}</b></p>
-<h2>Montáže</h2><table>${pocet("montaze", MONTAZE)}</table><h2>Jiná montáž</h2><ul>${jine("montaz_jina")}</ul>
-<h2>Ostření</h2><table>${pocet("ostreni", OSTRENI)}</table><h2>Jiné ostření</h2><ul>${jine("ostreni_jine")}</ul>
-<h2>Kontakty (chtějí zprávu o stavu)</h2><div class="wrap"><table><tr><th>E-mail</th><th>Jazyk</th><th>Testování</th><th>Zápůjčka</th><th>Montáž</th><th>Ostření</th><th>Datum</th></tr>${kontakty || '<tr><td colspan="7">—</td></tr>'}</table></div>
-</body></html>`;
-  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 }
 
 async function registrace(request, env) {
@@ -208,8 +187,7 @@ export default {
       response = await registrace(request, env);
     } else if (path === "/api/hlasovani") {
       response = await hlasovani(request, env);
-    } else if (path === "/hlasovani-vysledky") {
-      response = await vysledky(request, env);
+
     } else {
       response = await env.ASSETS.fetch(request);
     }

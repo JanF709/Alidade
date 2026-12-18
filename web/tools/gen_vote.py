@@ -1,7 +1,7 @@
 """Stránka Hlasování / Vote (public/{en,cs}/vote/) — hlasování o dalších montážích a ostřeních.
     python3 web/tools/gen_vote.py
-Formulář odesílá /vote.js na POST /api/hlasovani (src/index.js): ověří Turnstile a uloží hlas do D1
-(databáze alidade-hlasovani, schéma web/db/hlasovani.sql). Výsledky pro autora na /hlasovani-vysledky.
+Formulář odesílá /vote.js na POST /api/hlasovani (src/index.js): ověří Turnstile a pošle hlas e-mailem
+na accounts@alidade.info (stejně jako registrace). Web nic neukládá, tabulku vede Honza (18.12.2026).
 Klíče voleb (MONTAZE, OSTRENI) musí sedět s MONTAZE / OSTRENI v src/index.js.
 Fakta (Honza 18.12.2026): podpora jen Sky-Watcher přes EQMod a ostření s protokolem Moonlite; další
 zařízení přes INDI; nejdřív ostření, autofokus a najetí na cíl, rozšíření potom; při více hlasech se tím
@@ -26,12 +26,12 @@ S = {
  f_mail="E-mail", f_opt="nepovinné", f_mail_hint="Napíšeme vám, jak to s podporou vypadá.",
  f_lend="Zařízení vám můžu zapůjčit k vyzkoušení.",
  f_test="Jsem ochoten pomoci s testováním.",
- f_test_hint="Zařízení, která nemáme, bez vás nevyzkoušíme. Testuje se po krocích: nejdřív jen spojení a čtení stavu, pak krátké pohyby za bezpečných podmínek. Výsledky nám pošlete jedním souborem. Ozveme se, až se do vašeho zařízení pustíme.",
+ f_test_hint="Zařízení, která nemáme, bez vás nevyzkoušíme. Složitého nastavování se bát nemusíte: dostanete od nás plnou podporu a ke každému kroku přesné vysvětlení, co a proč udělat. Nejdřív zařízení jen bezpečně prověří náš program, zjistí, jak s ním mluvit, a ničím nepohne. Pak přijdou krátké pohyby za bezpečných podmínek. Výsledky nám pošlete jedním souborem. Ozveme se, až se do vašeho zařízení pustíme.",
  f_need_mail="Pro zápůjčku a testování vyplňte e-mail, jinak se vám nemůžeme ozvat.",
  f_priv="E-mail použijeme jen ke zprávě o stavu podpory a k domluvě o testování nebo zápůjčce. Na požádání ho smažeme. Více ve {priv}.",
  priv_link="Zpracování údajů",
  f_send="Odeslat hlas", f_sending="Odesílám…",
- ok_h="Děkujeme za hlas", ok_p="Hlas jsme uložili. Pokud jste vyplnili e-mail, ozveme se vám se zprávou o stavu podpory.",
+ ok_h="Děkujeme za hlas", ok_p="Hlas jsme přijali. Pokud jste vyplnili e-mail, ozveme se vám se zprávou o stavu podpory.",
  e_pick="Vyberte aspoň jednu montáž nebo ostření.", e_other="Napište prosím výrobce a model.",
  e_mail="Zkontrolujte e-mail.", e_need_mail="Pro zápůjčku a testování vyplňte e-mail.",
  e_bot="Potvrďte prosím ověření, že nejste robot.",
@@ -53,12 +53,12 @@ S = {
  f_mail="Email", f_opt="optional", f_mail_hint="We will let you know how support is coming along.",
  f_lend="I can lend you the device for testing.",
  f_test="I am willing to help with testing.",
- f_test_hint="We cannot try devices we do not have without your help. Testing goes step by step: first only the connection and reading the status, then short moves under safe conditions. You send us the results in a single file. We will get in touch once we start on your device.",
+ f_test_hint="We cannot try devices we do not have without your help. There is no need to worry about complicated setup: you get our full support and a clear explanation of what to do at each step and why. First our program only checks the device safely, works out how to talk to it and does not move anything. Then come short moves under safe conditions. You send us the results in a single file. We will get in touch once we start on your device.",
  f_need_mail="To lend a device or help with testing, please enter your email, otherwise we cannot contact you.",
  f_priv="We use your email only to update you on support and to arrange testing or a loan. We delete it on request. More in {priv}.",
  priv_link="Data processing",
  f_send="Send vote", f_sending="Sending…",
- ok_h="Thank you for your vote", ok_p="We have saved your vote. If you entered your email, we will send you an update on support.",
+ ok_h="Thank you for your vote", ok_p="We have received your vote. If you entered your email, we will send you an update on support.",
  e_pick="Choose at least one mount or focuser.", e_other="Please enter the manufacturer and model.",
  e_mail="Please check your email address.", e_need_mail="To lend a device or help with testing, please enter your email.",
  e_bot="Please confirm that you are not a robot.",

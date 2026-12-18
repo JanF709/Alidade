@@ -1,5 +1,5 @@
 // Hlasování o dalších zařízeních: pole „Jiný výrobce“, kontrola formuláře a odeslání na POST /api/hlasovani
-// (Worker ověří Turnstile a uloží hlas do D1). Texty hlášek jsou v data-m-* formuláře (web/tools/gen_vote.py).
+// (Worker ověří Turnstile a pošle hlas e-mailem). Texty hlášek jsou v data-m-* formuláře (web/tools/gen_vote.py).
 (function () {
   var f = document.getElementById("vt-form");
   if (!f) return;
