@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hlasování o dalších zařízeních – Alidade, software pro astrofotografii</title>
+<meta name="description" content="Alidade podporuje montáže Sky-Watcher (EQMod) a ostření s protokolem Moonlite. Hlasujte, jaká další zařízení přidat.">
+<link rel="canonical" href="https://alidade.info/cs/vote/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alidade"><meta property="og:locale" content="cs_CZ"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://alidade.info/cs/vote/"><meta property="og:title" content="Hlasování o dalších zařízeních – Alidade, software pro astrofotografii"><meta property="og:description" content="Alidade podporuje montáže Sky-Watcher (EQMod) a ostření s protokolem Moonlite. Hlasujte, jaká další zařízení přidat.">
+<meta property="og:image" content="https://alidade.info/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Alidade">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://alidade.info/en/vote/"><link rel="alternate" hreflang="cs" href="https://alidade.info/cs/vote/"><link rel="alternate" hreflang="x-default" href="https://alidade.info/en/vote/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/cs/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Hlavní menu"><a class="nav-reg" href="/cs/register/">Registrace desky</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/cs/why/">Proč Alidade</a><a href="/cs/features/">Funkce</a></div></div><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Začínáme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Začínáme</p><a href="/cs/hardware/">Hardware</a><a href="/cs/download/">Ke stažení</a><a href="/cs/install/">Instalace</a><a href="/cs/firmware/">Firmware focuseru</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-dev">Vývoj<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-dev"><p class="nav-gname">Vývoj</p><a href="/cs/status/">Stav vývoje</a><a href="/cs/bugs/">Hlášení chyb</a><a href="/cs/testing/">Testování</a><a href="/cs/vote/" aria-current="page">Hlasování</a></div></div><a class="nav-solo" href="/cs/support/">Podpora</a></nav>
+  <a class="reg-btn" href="/cs/register/">Registrace desky</a>
+  <nav class="lang" aria-label="Language"><a href="/en/vote/">EN</a><a href="/cs/vote/" aria-current="page">CZ</a></nav>
+</header>
+<main class="page vt">
+  <section class="section">
+    <p class="label">Hlasování</p>
+    <h1>Hlasujte o dalších zařízeních</h1>
+    <p class="lead">Alidade dnes podporuje montáže Sky-Watcher přes ovladač EQMod a motorové ostření s protokolem Moonlite. Používáte jiné? Dejte nám hlas.</p>
+    <form class="card vt-form" id="vt-form" novalidate data-m-pick="Vyberte aspoň jednu montáž nebo ostření." data-m-other="Napište prosím výrobce a model." data-m-mail="Zkontrolujte e-mail." data-m-needmail="Pro zápůjčku a testování vyplňte e-mail." data-m-bot="Potvrďte prosím ověření, že nejste robot." data-m-fail="Hlas se teď nepodařilo odeslat. Zkuste to prosím později, nebo nám napište na <a href=&quot;mailto:info@alidade.info&quot;>info@alidade.info</a>." data-m-sending="Odesílám…" data-m-send="Odeslat hlas">
+      <div class="vt-groups">
+        <fieldset class="vt-group"><legend>Montáž</legend><label class="vt-opt"><input type="checkbox" name="montaz" value="zwo-am"><span>ZWO AM3 / AM5</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="celestron"><span>Celestron</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="ioptron"><span>iOptron</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="jiny" data-other="vt-montaz_jina"><span>Jiný výrobce</span></label><input class="vt-other" id="vt-montaz_jina" name="montaz_jina" type="text" maxlength="120" placeholder="Napište výrobce a model" aria-label="Napište výrobce a model" hidden></fieldset>
+        <fieldset class="vt-group"><legend>Ostření</legend><label class="vt-opt"><input type="checkbox" name="ostreni" value="zwo-eaf"><span>ZWO EAF</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="myfp2"><span>myFocuserPro2 a podobné (např. Gemini)</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="pegasus"><span>Pegasus Astro</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="jiny" data-other="vt-ostreni_jine"><span>Jiný výrobce</span></label><input class="vt-other" id="vt-ostreni_jine" name="ostreni_jine" type="text" maxlength="120" placeholder="Napište výrobce a model" aria-label="Napište výrobce a model" hidden></fieldset>
+      </div>
+      <div class="rg-field">
+        <label for="vt-email">E-mail <span class="rg-opt">(nepovinné)</span></label>
+        <input id="vt-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="vt-email-hint">
+        <p class="rg-hint" id="vt-email-hint">Napíšeme vám, jak to s podporou vypadá.</p>
+      </div>
+      <div class="vt-checks">
+        <label class="vt-opt"><input type="checkbox" name="zapujcka" value="1"><span>Zařízení vám můžu zapůjčit k vyzkoušení.</span></label>
+        <label class="vt-opt vt-test"><input type="checkbox" name="testovani" value="1" aria-describedby="vt-test-hint"><span><b>Jsem ochoten pomoci s testováním.</b><br><span class="rg-hint" id="vt-test-hint">Zařízení, která nemáme, bez vás nevyzkoušíme. Testuje se po krocích: nejdřív jen spojení a čtení stavu, pak krátké pohyby za bezpečných podmínek. Výsledky nám pošlete jedním souborem. Ozveme se, až se do vašeho zařízení pustíme.</span></span></label>
+        <p class="rg-hint vt-need" id="vt-need" hidden>Pro zápůjčku a testování vyplňte e-mail, jinak se vám nemůžeme ozvat.</p>
+      </div>
+      <div class="rg-hp" aria-hidden="true"><label for="vt-web">Web</label><input id="vt-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgM5AUNH8DuVOak" data-theme="dark" data-language="cs" data-size="flexible"></div>
+      <p class="rg-priv">E-mail použijeme jen ke zprávě o stavu podpory a ke domluvě o testování nebo zápůjčce. Na požádání ho smažeme. Více ve <a href="/cs/privacy/#vote">Zpracování údajů</a>.</p>
+      <p class="rg-err" id="vt-err" role="alert" hidden></p>
+      <button class="btn-primary rg-send" type="submit" id="vt-send">Odeslat hlas</button>
+    </form>
+    <div class="card card-accent rg-ok" id="vt-ok" role="status" tabindex="-1" hidden>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span>
+      <div><h2>Děkujeme za hlas</h2><p>Hlas jsme uložili. Pokud jste vyplnili e-mail, ozveme se vám se zprávou o stavu podpory.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Proč podporujeme jen tato zařízení</h2>
+    <ul class="dl-list"><li>Každé zařízení nejdřív sami vyzkoušíme na vlastní sestavě, často pod oblohou. Podporujeme jen to, co máme ověřené.</li><li>Další montáže a ostření chceme připojit přes INDI, které pro většinu zařízení ovladače má. I tak to znamená hodně práce a zkoušení.</li><li>Teď dokončujeme ostření, autofokus a najetí na cíl. Rozšíření přijde potom.</li></ul>
+  </section>
+  <section class="section">
+    <div class="card card-accent vt-need-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h2>Proč potřebujeme váš hlas</h2><p>Bez zpětné vazby nevíme, co opravdu používáte. Když se u nějakého zařízení sejde víc hlasů, budeme se jím zabývat.</p></div></div>
+  </section>
+<nav class="jnav-wrap" aria-label="Předchozí / Další"><a class="jnav prev" href="/cs/testing/" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span><small>Předchozí</small>Testování</span></a><a class="jnav next" href="/cs/support/" rel="next"><span><small>Další</small>Podpora</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></nav>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+<script src="/vote.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>

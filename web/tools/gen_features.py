@@ -3,7 +3,7 @@
 Snímky oken: public/img/features/<klíč>.png — když soubor chybí, karta ukáže ikonu."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import head, header, foot, nbsp, write, PUBLIC
+from common import head, header, foot, nbsp, write, PUBLIC, vote_a
 
 IMG = os.path.join(PUBLIC, "img", "features")
 PHOTOS = {"cmos"}   # fotky (ne snímky oken): vyplní celou plochu karty
@@ -58,13 +58,13 @@ S = {
     ("pruvodce-fotoaparatu", "camera", "Průvodce fotoaparátem", "Tři krátké testy: zjištění těla, zkušební snímek a dlouhá expozice. Výsledkem je profil fotoaparátu, se kterým počítají další programy.", False),
     ("vzhled", "moon", "Vzhled pro noc", "Všechna okna mají společný vzhled ve třech variantách: Noc, Světlý a Noční vidění. Přepíná se na jednom místě pro všechny programy.", False),
   ]),
-  ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímá podpora montáží Sky-Watcher.", [
+  ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímá podpora montáží Sky-Watcher přes ovladač EQMod. Používáte jinou montáž? {vote}.", [
     ("montaz", "mount", "Ovládání montáže", "Velká tlačítka pro tablet i telefon: držíte a montáž jede, pustíte a stojí. Vypadlo spojení při přejezdu? Bezpečnostní pojistka montáž zastaví.\n\nProgram montáž sám připojí, zjistí rychlost komunikace a nastaví polohu a čas, do nastavení INDI nemusíte.", False),
     ("centrovani", "target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí krátký snímek a pomocí plate solvingu (určení polohy na obloze podle hvězd ve snímku) zjistí, kam skutečně míří.\n\nOdchylku opravuje, dokud není cíl uprostřed. Cíl zadáte souřadnicemi nebo starším snímkem.", True),
     ("watney", "star", "Watney", "Plate solving přímo na desce, bez připojení k internetu. Umí hlídat složku se snímky a vycentrovat mapu v Cartes du Ciel.\n\nK dispozici jsou katalogy hvězd pro různá zorná pole: základní nainstaluje System Setup, další podle ohniska přidáte v Součástech. Samotný solver Watney není dílem Alidade, jeho autorem je Jussi Saarivirta. Alidade ho pouze nainstaluje, ale uživatelské rozhraní je naše práce.", False),
     ("gamepad", "gamepad", "Gamepad", "Montáž i ostření ovládáte ovladačem 8BitDo Zero 2 přes Bluetooth. Po spuštění je zamčený, tlačítko STOP funguje vždy.", False),
   ]),
-  ("focus", "03", "Ostření", "Ostření s okamžitou zpětnou vazbou, ručně i automaticky.", None, [
+  ("focus", "03", "Ostření", "Ostření s okamžitou zpětnou vazbou, ručně i automaticky.", "Motorové ostření s protokolem Moonlite. Používáte jiné? {vote}.", [
     ("focuser", "focus", "Motorové ostření", "Okno ostření s protokolem Moonlite: hrubý, normální a jemný krok, jízda na pozici, limity a STOP. Ovládat jde i gamepadem.", False),
     ("bahtinov", "mask", "Bahtinov asistent", "Ve snímači vyhodnotí snímek hvězdy přes Bahtinovovu masku a ukáže odchylku v pixelech. Nalezené paprsky jsou vidět přímo v náhledu.", False),
     ("autofokus", "auto", "Autofokus", "Zaostří sám podle Bahtinovovy masky nebo podle velikosti hvězd (HFR).\n\nPro každý dalekohled si udělá vlastní kalibraci.", True),
@@ -108,13 +108,13 @@ S = {
     ("pruvodce-fotoaparatu", "camera", "Camera wizard", "Three short tests: detecting the body, a test frame and a long exposure. The result is a camera profile that the other programs rely on.", False),
     ("vzhled", "moon", "Night look", "All windows share one look in three variants: Night, Light and Night vision. You switch it in one place for every program.", False),
   ]),
-  ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct support for Sky-Watcher mounts.", [
+  ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct support for Sky-Watcher mounts through the EQMod driver. Using a different mount? {vote}.", [
     ("montaz", "mount", "Mount control", "Large buttons for tablet and phone: hold and the mount moves, let go and it stops. Connection lost during a slew? A safety guard stops the mount.\n\nThe program connects the mount itself, detects the baud rate and sets location and time, so you never need to touch the INDI settings.", False),
     ("centrovani", "target", "Slew and centre", "The mount slews to the target, takes a short frame and uses plate solving (finding the sky position from the stars in the frame) to see where it really points.\n\nIt corrects the offset until the target is centred. Enter the target as coordinates or use an earlier frame.", True),
     ("watney", "star", "Watney", "Plate solving right on the board, no internet connection needed. It can watch a folder of frames and centre the chart in Cartes du Ciel.\n\nStar catalogues for different fields of view are available: System Setup installs the basic one, and you add more to match your focal length under Components. The Watney solver itself is not part of Alidade; its author is Jussi Saarivirta. Alidade only installs it, but the user interface is our own work.", False),
     ("gamepad", "gamepad", "Gamepad", "Drive the mount and focuser with an 8BitDo Zero 2 controller over Bluetooth. It starts locked, and the STOP button always works.", False),
   ]),
-  ("focus", "03", "Focusing", "Focusing with instant feedback, by hand or automatically.", None, [
+  ("focus", "03", "Focusing", "Focusing with instant feedback, by hand or automatically.", "Motorised focusers using the Moonlite protocol. Using a different one? {vote}.", [
     ("focuser", "focus", "Motorised focuser", "A focuser window using the Moonlite protocol: coarse, normal and fine steps, go to position, limits and STOP. It also works from the gamepad.", False),
     ("bahtinov", "mask", "Bahtinov assistant", "Inside the capture program it evaluates a star frame taken through a Bahtinov mask and shows the offset in pixels. The detected spikes are drawn right in the preview.", False),
     ("autofokus", "auto", "Autofocus", "Focuses on its own using a Bahtinov mask or star size (HFR).\n\nIt creates its own calibration for each telescope.", True),
@@ -193,5 +193,5 @@ def page(lang, t):
 
 S["cs"] = nbsp(S["cs"])
 for lang, t in S.items():
-    write(lang, "features", page(lang, t))
+    write(lang, "features", page(lang, t).replace("{vote}", vote_a(lang)))
 print("ok")

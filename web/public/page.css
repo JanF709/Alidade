@@ -475,3 +475,22 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .dl-steps .card>div{display:flex;flex-direction:column;align-items:flex-start}
 .dl-steps .card>div>p:not(.num){margin-bottom:10px}
 .dl-steps .card .dev,.dl-steps .card .avail{margin-top:auto}
+/* Hlasování (vote) */
+.vt-form{margin-top:32px;max-width:720px;display:grid;gap:22px;padding:28px}
+.vt-groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vt-group{margin:0;padding:0;border:0;display:grid;gap:8px;align-content:start;min-width:0}
+.vt-group legend{font:600 18px/26px var(--font-display);color:var(--star-50);margin-bottom:6px;padding:0}
+.vt-opt{display:flex;gap:10px;align-items:flex-start;min-height:32px;cursor:pointer;color:var(--star-50)}
+.vt-opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--nebula);cursor:pointer}
+.vt-opt input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.vt-other{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--space-900);color:var(--star-50);font:400 16px/24px var(--font-sans)}
+.vt-other:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.vt-other[aria-invalid="true"]{border-color:var(--dusk)}
+.vt-checks{display:grid;gap:12px}
+.vt-test .rg-hint{display:inline-block;margin-top:4px}
+.vt-need{color:var(--amber)}
+.vt-need-card h2{font-size:21px;line-height:28px;margin:0 0 8px}
+@media (max-width:640px){.vt-groups{grid-template-columns:1fr}.vt-form{padding:20px}}
+.vt [hidden]{display:none!important}
+.vt-checks .vt-need{color:var(--amber)}
+.note a{color:var(--nebula);text-underline-offset:3px}

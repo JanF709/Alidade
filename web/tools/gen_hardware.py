@@ -5,7 +5,7 @@ Vlastní fotka public/img/hardware/<klíč>.jpg|png by se použila jen u karty b
 Na fotkách nezveřejňovat lidi ani osobní údaje."""
 import os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import head, header, foot, nbsp, write, PUBLIC
+from common import head, header, foot, nbsp, write, PUBLIC, vote_a
 from hw_illus import ILL   # ilustrace zařízení (mají přednost před fotkou)
 
 IMG = os.path.join(PUBLIC, "img", "hardware")
@@ -70,6 +70,7 @@ S = {
    ("wifi", "wifi", "USB WiFi modul", "Ověřený je TP-Link Archer T3U: umí pásmo 5\u00a0GHz i vlastní síť desky. Modul musí mít ovladač přímo v systému, nic se neinstaluje.", False),
    ("cmos", "cmos", "Astrokamery CMOS", "Podporu chlazených astrokamer přes INDI připravujeme.", True),
  ]),
+ vote_note="Podporujeme montáže Sky-Watcher přes ovladač EQMod a ostření s protokolem Moonlite. Používáte jiné zařízení? {vote}.",
  s3=("wiring", "03", "Zapojení", "Zde je doporučené zapojení."),
  dia=dict(bat="Autobaterie", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Fotoaparát", mount="Montáž", hub="Napájený USB hub",
           guide="Pointační kamera", foc="Ostření", pm="PoleMaster", wifi="WiFi modul", tab="Tablet / telefon", oled="Displej OLED",
@@ -119,6 +120,7 @@ S = {
    ("wifi", "wifi", "USB Wi-Fi adapter", "The TP-Link Archer T3U is tested: it supports 5\u00a0GHz and the board's own network. The adapter must have its driver built into the system; nothing gets installed.", False),
    ("cmos", "cmos", "CMOS astro cameras", "Support for cooled astro cameras via INDI is in preparation.", True),
  ]),
+ vote_note="We support Sky-Watcher mounts through the EQMod driver and focusers using the Moonlite protocol. Using a different device? {vote}.",
  s3=("wiring", "03", "Connections", "Here is the recommended layout."),
  dia=dict(bat="Car battery", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Camera", mount="Mount", hub="Powered USB hub",
           guide="Guide camera", foc="Focuser", pm="PoleMaster", wifi="Wi-Fi adapter", tab="Tablet / phone", oled="OLED display",
@@ -250,7 +252,7 @@ def page(lang, t):
     <p class="lead">{t["lead"]}</p>
     <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["note"]}</p></div>
   </section>
-{gallery(t["s1"], t, chr(10) + "    " + grid(t["small"]))}{gallery(t["s2"], t)}  <section class="feat" id="{s3[0]}" aria-labelledby="h-{s3[0]}">
+{gallery(t["s1"], t, chr(10) + "    " + grid(t["small"]))}{gallery(t["s2"], t, chr(10) + f'    <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["vote_note"]}</p></div>')}  <section class="feat" id="{s3[0]}" aria-labelledby="h-{s3[0]}">
     {top(s3, t, False)}
     <figure class="figure">
       {diagram(t["dia"])}
@@ -276,5 +278,5 @@ if __name__ == "__main__":
     S["cs"] = nbsp(S["cs"])
     S = {k: keep(v) for k, v in S.items()}
     for lang, t in S.items():
-        write(lang, "hardware", page(lang, t))
+        write(lang, "hardware", page(lang, t).replace("{vote}", vote_a(lang)))
     print("ok")

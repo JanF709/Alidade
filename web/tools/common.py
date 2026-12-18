@@ -15,6 +15,7 @@ PAGES = [
     ("status", "Stav vývoje", "Development status"),
     ("bugs", "Hlášení chyb", "Bug reports"),
     ("testing", "Testování", "Testing"),
+    ("vote", "Hlasování", "Vote"),
     ("support", "Podpora", "Support"),
 ]
 # Menu ve skupinách (Honza 4.12.2026 — celé menu se nevešlo). Skupina = (klíč, název CS, název EN, [klíče stránek]).
@@ -26,11 +27,15 @@ GROUPS = [
     ("about", "Alidade", "Alidade", ["why", "features"]),
     ("start", "Začínáme", "Get started", ["hardware", "download", "install", "firmware"]),
     # Vývoj: věci kolem vývoje (Honza 4.12.2026) — později i „Hledáme testery“
-    ("dev", "Vývoj", "Development", ["status", "bugs", "testing"]),
+    ("dev", "Vývoj", "Development", ["status", "bugs", "testing", "vote"]),
 ]
 # Karty Předchozí / Další na konci stránky: všechny stránky menu v pořadí PAGES (Honza 16.12.2026,
 # dřív jen cesta Proč Alidade → Instalace). Registrace a Zpracování údajů v PAGES nejsou, takže je nemají.
 JOURNEY = [k for k, _, _ in PAGES]
+
+def vote_a(lang):
+    """Odkaz na stránku Hlasování (značka {vote} v textech, doplnit až po nbsp())."""
+    return f'<a href="/{lang}/vote/">{"Hlasujte o\u00a0dalších zařízeních" if lang == "cs" else "Vote for more devices"}</a>'
 
 def nbsp(x):
     """Čeština: jednopísmenné předložky a spojky nenechávat na konci řádku."""

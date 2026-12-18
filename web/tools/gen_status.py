@@ -9,7 +9,7 @@ Odkazy v textech jsou zástupné značky {feat} {hw} {dl} {inst} (doplní se až
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_download import SETUP
-from common import head, header, foot, nbsp, write
+from common import head, header, foot, nbsp, write, vote_a
 from gen_features import I as I_FEAT
 from gen_hardware import I as I_HW
 
@@ -24,8 +24,8 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-UPDATED = {"cs": "16. 12. 2026", "en": "16 December 2026"}
-UPDATED_ISO = "2026-12-16"
+UPDATED = {"cs": "18. 12. 2026", "en": "18 December 2026"}
+UPDATED_ISO = "2026-12-18"
 
 # Oddíl: (klíč, číslo, nadpis, úvod, [(podnadpis nebo None, [(ikona, nadpis, text)])])
 S = {
@@ -74,6 +74,7 @@ S = {
    (None, [
     ("cmos", "Astrokamery CMOS", "Snímání chlazenými astrokamerami přes INDI."),
     ("coords", "Souřadnice v ovládání montáže", "Zadání souřadnic cíle přímo v dotykovém ovládání montáže. Najetí s vycentrováním podle snímku má zatím vlastní okno (viz Ladíme)."),
+    ("mount", "Další montáže a ostření", "Přes INDI, podle zájmu. Nejdřív dokončujeme ostření, autofokus a najetí na cíl. {vote}."),
    ]),
   ]),
  ],
@@ -126,6 +127,7 @@ S = {
    (None, [
     ("cmos", "CMOS astro cameras", "Capture with cooled astro cameras over INDI."),
     ("coords", "Coordinates in mount control", "Entering target coordinates directly in the touch mount control. Slewing with centring from a frame has its own window for now (see Fine-tuning)."),
+    ("mount", "More mounts and focusers", "Through INDI, depending on interest. We are finishing focusing, autofocus and going to a target first. {vote}."),
    ]),
   ]),
  ],
@@ -170,6 +172,7 @@ def page(lang, t):
     for k, (p, n) in t["links"].items():
         html = html.replace("{" + k + "}", f'<a href="/{lang}/{p}/">{n}</a>')
     html = html.replace("{mail}", '<a href="mailto:info@alidade.info">info@alidade.info</a>')
+    html = html.replace("{vote}", vote_a(lang))
     return html
 
 def keep(x):

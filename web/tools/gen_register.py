@@ -16,7 +16,7 @@ from common import head, header, foot, nbsp, write
 # Tajný klíč je secret TURNSTILE_SECRET ve Workeru alidade. Mimo alidade.info (náhled) přepne
 # register.js na testovací klíč Cloudflaru a Worker náhledu ověřuje testovacím secretem.
 SITEKEY = "0x4AAAAAAGgM5AUNH8DuVOak"
-UPDATED = {"cs": "9. 12. 2026", "en": "9 December 2026"}
+UPDATED = {"cs": "18. 12. 2026", "en": "18 December 2026"}
 MAIL = "accounts@alidade.info"
 
 S = {
@@ -48,15 +48,16 @@ S = {
  # Zpracování údajů
  p_title="Zpracování osobních údajů – Alidade", p_desc="Jak Alidade nakládá s osobními údaji z registrace desky, hlášení chyb a kontaktu.",
  p_label="Zpracování údajů", p_h1="Zpracování osobních údajů",
- p_lead="Při registraci desky a při hlášení chyb od vás dostáváme několik údajů. Tady najdete, jaké to jsou, k čemu je používáme a jaká máte práva.",
+ p_lead="Při registraci desky, hlasování a hlášení chyb od vás dostáváme několik údajů. Tady najdete, jaké to jsou, k čemu je používáme a jaká máte práva.",
  p_upd="Naposledy aktualizováno",
  p_sec=[
   ("Kdo údaje zpracovává", ["Jan Filip, autor programů Alidade. Kontakt: {info}."]),
   ("Jaké údaje", ["Jméno, e-mailová adresa a kód desky. Případně i to, co sami napíšete do poznámky.", "Když nahlásíte chybu, také obsah vaší zprávy a přiložené logy z desky.", "Když nám napíšete e-mail, vaši adresu a obsah zprávy."]),
   ("K čemu je používáme", ["Vydání licence pro vaši desku.", "Evidence registrovaných desek.", "Informace k aktualizacím programů Alidade.", "Hledání příčiny nahlášených chyb.", "Odpověď na vaše dotazy."]),
   ("Jak dlouho je uchováváme", ["Dokud nepožádáte o jejich smazání. Stačí napsat na {info}.", "Logy z hlášení chyb smažeme po vyřešení problému, nejpozději do 3 měsíců."]),
-  ("Komu je předáváme", ["Údaje nikomu nepředáváme. Technicky je zpracovávají Cloudflare (provoz webu, ochrana formuláře proti robotům a odeslání formuláře) a Seznam (e-mailová schránka)."]),
-  ("Web", ["Web nepoužívá cookies ani nástroje pro sledování návštěvnosti. Písma jsou uložená přímo u webu. Formulář registrace chrání Cloudflare Turnstile, který kvůli ověření zpracovává technické údaje o prohlížeči."]),
+  ("Hlasování o dalších zařízeních", ["Při hlasování ukládáme vaše volby a datum. E-mail je nepovinný. Pokud ho vyplníte, použijeme ho jen ke zprávě o stavu podpory a k domluvě o testování nebo zápůjčce, pokud je zaškrtnete.", "Hlasy jsou uložené v databázi Cloudflare v Evropské unii. E-mail smažeme, kdykoli o to požádáte na {info}."], "vote"),
+  ("Komu je předáváme", ["Údaje nikomu nepředáváme. Technicky je zpracovávají Cloudflare (provoz webu, ochrana formulářů proti robotům, odeslání formuláře registrace a uložení hlasů) a Seznam (e-mailová schránka)."]),
+  ("Web", ["Web nepoužívá cookies ani nástroje pro sledování návštěvnosti. Písma jsou uložená přímo u webu. Formuláře registrace a hlasování chrání Cloudflare Turnstile, který kvůli ověření zpracovává technické údaje o prohlížeči."]),
   ("Vaše práva", ["Máte právo na přístup ke svým údajům, jejich opravu a smazání a právo vznést námitku. Napište nám na {info}.", "Pokud si myslíte, že s údaji nenakládáme správně, můžete se obrátit na Úřad pro ochranu osobních údajů (uoou.gov.cz)."]),
  ],
 ),
@@ -87,15 +88,16 @@ S = {
  priv_link="Data processing",
  p_title="Personal data processing – Alidade", p_desc="How Alidade handles personal data from board registration, bug reports and contact.",
  p_label="Data processing", p_h1="Personal data processing",
- p_lead="When you register a board or report a bug, we receive a few details from you. Here is what they are, what we use them for and what your rights are.",
+ p_lead="When you register a board, vote or report a bug, we receive a few details from you. Here is what they are, what we use them for and what your rights are.",
  p_upd="Last updated",
  p_sec=[
   ("Who processes the data", ["Jan Filip, author of the Alidade programs. Contact: {info}."]),
   ("What data", ["Name, email address and board code, plus anything you write in the note.", "When you report a bug, also the content of your message and the logs from your board that you attach.", "When you email us, your address and the content of your message."]),
   ("What we use it for", ["Issuing the licence for your board.", "Keeping a record of registered boards.", "Information about updates to the Alidade programs.", "Finding the cause of reported bugs.", "Replying to your questions."]),
   ("How long we keep it", ["Until you ask us to delete it. Just write to {info}.", "Logs from bug reports are deleted once the problem is solved, within 3 months at the latest."]),
-  ("Who we share it with", ["We do not share your data with anyone. Technically it is processed by Cloudflare (website hosting, protecting the form against bots and sending the form) and Seznam (email mailbox)."]),
-  ("Website", ["The website uses no cookies and no visitor tracking tools. Fonts are hosted on the website itself. The registration form is protected by Cloudflare Turnstile, which processes technical browser data for the check."]),
+  ("Voting on more devices", ["When you vote, we store your choices and the date. Email is optional. If you enter it, we use it only to update you on support and to arrange testing or a loan if you tick those options.", "Votes are stored in a Cloudflare database in the European Union. We delete your email whenever you ask us to at {info}."], "vote"),
+  ("Who we share it with", ["We do not share your data with anyone. Technically it is processed by Cloudflare (website hosting, protecting the forms against bots, sending the registration form and storing votes) and Seznam (email mailbox)."]),
+  ("Website", ["The website uses no cookies and no visitor tracking tools. Fonts are hosted on the website itself. The registration and voting forms are protected by Cloudflare Turnstile, which processes technical browser data for the check."]),
   ("Your rights", ["You have the right to access, correct and delete your data and to object to its processing. Write to us at {info}.", "If you believe we are not handling your data correctly, you can contact the Czech data protection authority (Úřad pro ochranu osobních údajů, uoou.gov.cz)."]),
  ],
 ),
@@ -170,19 +172,20 @@ def register(lang, t):
 
 def privacy(lang, t):
     secs = ""
-    for i, (h, ps) in enumerate(t["p_sec"]):
+    for i, (h, ps, *sid) in enumerate(t["p_sec"]):
         if i == 2:                                   # „K čemu je používáme“ jako odrážky
             body = '<ul class="dl-list">' + "".join(f"<li>{p}</li>" for p in ps) + "</ul>"
         else:
             body = "".join(f"<p>{p}</p>" for p in ps)
-        secs += f'<section class="pv-sec"><h2>{h}</h2>{body}</section>\n'
+        idattr = f' id="{sid[0]}"' if sid else ""
+        secs += f'<section class="pv-sec"{idattr}><h2>{h}</h2>{body}</section>\n'
     secs = secs.replace("{info}", mail_a("info@alidade.info"))
     return head(lang, "privacy", t["p_title"], t["p_desc"]) + header(lang, "privacy") + f'''<main class="page pv">
   <section class="section">
     <p class="label">{t["p_label"]}</p>
     <h1>{t["p_h1"]}</h1>
     <p class="lead">{t["p_lead"]}</p>
-    <p class="dv-upd">{t["p_upd"]}: <time datetime="2026-12-09">{UPDATED[lang]}</time></p>
+    <p class="dv-upd">{t["p_upd"]}: <time datetime="2026-12-18">{UPDATED[lang]}</time></p>
   </section>
   <section class="section pv-body">
 {secs}  </section>

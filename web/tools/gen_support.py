@@ -34,7 +34,7 @@ S = {
   ("Proč Alidade nenastaví všechno za vás, třeba velikost ikon?",
    "Do systému zasahujeme co nejméně a nastavujeme jen to, co sestava nutně potřebuje. Vzhled plochy necháváme na vás. Ikonám na ploše doporučujeme velikost 44 (na Rock Pi 4A: Nastavení → Plocha → Velikost ikon)."),
   ("Plánujete podporu dalších zařízení?",
-   "Co chystáme, najdete na stránce {status}. Chybí tam zařízení, které používáte? Napište nám na {mail}, pomůže nám to s plánováním."),
+   "Dnes podporujeme montáže Sky-Watcher přes ovladač EQMod a ostření s protokolem Moonlite. Používáte jiné? Dejte hlas na stránce {vote}. Co chystáme, najdete na stránce {status}."),
   ("Proč je registrace povinná, když je Alidade zdarma?",
    "Registrace je zdarma a zabere vám pár minut. Nám ale řekne, kolik lidí Alidade skutečně používá a jaký je o ni zájem. Podle toho se rozhodujeme, kam směřovat další vývoj. Údaje z registrace nikomu nepředáváme, podrobnosti najdete na stránce {priv}."),
   ("Nepřišla vám licence?",
@@ -73,7 +73,7 @@ S = {
   ("Why doesn't Alidade set everything up for you, such as icon size?",
    "We change as little of the system as possible and set only what the rig really needs. The look of the desktop is up to you. For desktop icons we recommend size 44 (on Rock Pi 4A: Settings → Desktop → Icon size)."),
   ("Do you plan to support other devices?",
-   "What we are preparing is on the {status} page. Is a device you use missing? Write to us at {mail}; it helps us plan."),
+   "Today we support Sky-Watcher mounts through the EQMod driver and focusers using the Moonlite protocol. Using something else? Vote on the {vote} page. What we are preparing is on the {status} page."),
   ("Why is registration required if Alidade is free?",
    "Registration is free and takes you a few minutes. For us, though, it shows how many people actually use Alidade and how much interest there is. That helps us decide where to focus further development. We do not share registration data with anyone; details are on the {priv} page."),
   ("Your licence has not arrived?",
@@ -100,6 +100,7 @@ MAIL = "info@alidade.info"
 def links(lang, t, s):
     for k, slug in (("hw", "hardware"), ("status", "status"), ("testing", "testing"), ("bugs", "bugs"), ("reg", "register"), ("priv", "privacy")):
         s = s.replace("{" + k + "}", f'<a href="/{lang}/{slug}/">{t["n_" + k]}</a>')
+    s = s.replace("{vote}", f'<a href="/{lang}/vote/">{"Hlasování" if lang == "cs" else "Vote"}</a>')
     return s.replace("{mail}", f'<a href="mailto:{MAIL}">{MAIL}</a>')
 
 def page(lang, t):

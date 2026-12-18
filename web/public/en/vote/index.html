@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vote for more devices – Alidade astrophotography software</title>
+<meta name="description" content="Alidade supports Sky-Watcher mounts (EQMod) and focusers using the Moonlite protocol. Vote for the devices we should add next.">
+<link rel="canonical" href="https://alidade.info/en/vote/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alidade"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:url" content="https://alidade.info/en/vote/"><meta property="og:title" content="Vote for more devices – Alidade astrophotography software"><meta property="og:description" content="Alidade supports Sky-Watcher mounts (EQMod) and focusers using the Moonlite protocol. Vote for the devices we should add next.">
+<meta property="og:image" content="https://alidade.info/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Alidade">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://alidade.info/en/vote/"><link rel="alternate" hreflang="cs" href="https://alidade.info/cs/vote/"><link rel="alternate" hreflang="x-default" href="https://alidade.info/en/vote/">
+<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="brand" href="/en/"><img src="/logo-small.svg" alt="" width="36" height="36"><span>ALIDADE</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Main menu"><a class="nav-reg" href="/en/register/">Register board</a><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-about">Alidade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-about"><p class="nav-gname">Alidade</p><a href="/en/why/">Why Alidade</a><a href="/en/features/">Features</a></div></div><div class="nav-grp"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-start">Get started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-start"><p class="nav-gname">Get started</p><a href="/en/hardware/">Hardware</a><a href="/en/download/">Download</a><a href="/en/install/">Installation</a><a href="/en/firmware/">Focuser firmware</a></div></div><div class="nav-grp here"><button type="button" class="nav-top" aria-expanded="false" aria-controls="grp-dev">Development<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-drop" id="grp-dev"><p class="nav-gname">Development</p><a href="/en/status/">Development status</a><a href="/en/bugs/">Bug reports</a><a href="/en/testing/">Testing</a><a href="/en/vote/" aria-current="page">Vote</a></div></div><a class="nav-solo" href="/en/support/">Support</a></nav>
+  <a class="reg-btn" href="/en/register/">Register board</a>
+  <nav class="lang" aria-label="Language"><a href="/en/vote/" aria-current="page">EN</a><a href="/cs/vote/">CZ</a></nav>
+</header>
+<main class="page vt">
+  <section class="section">
+    <p class="label">Vote</p>
+    <h1>Vote for more devices</h1>
+    <p class="lead">Today Alidade supports Sky-Watcher mounts through the EQMod driver and motorised focusers using the Moonlite protocol. Using something else? Give us your vote.</p>
+    <form class="card vt-form" id="vt-form" novalidate data-m-pick="Choose at least one mount or focuser." data-m-other="Please enter the manufacturer and model." data-m-mail="Please check your email address." data-m-needmail="To lend a device or help with testing, please enter your email." data-m-bot="Please confirm that you are not a robot." data-m-fail="Your vote could not be sent right now. Please try again later, or write to us at <a href=&quot;mailto:info@alidade.info&quot;>info@alidade.info</a>." data-m-sending="Sending…" data-m-send="Send vote">
+      <div class="vt-groups">
+        <fieldset class="vt-group"><legend>Mount</legend><label class="vt-opt"><input type="checkbox" name="montaz" value="zwo-am"><span>ZWO AM3 / AM5</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="celestron"><span>Celestron</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="ioptron"><span>iOptron</span></label><label class="vt-opt"><input type="checkbox" name="montaz" value="jiny" data-other="vt-montaz_jina"><span>Another manufacturer</span></label><input class="vt-other" id="vt-montaz_jina" name="montaz_jina" type="text" maxlength="120" placeholder="Enter the manufacturer and model" aria-label="Enter the manufacturer and model" hidden></fieldset>
+        <fieldset class="vt-group"><legend>Focuser</legend><label class="vt-opt"><input type="checkbox" name="ostreni" value="zwo-eaf"><span>ZWO EAF</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="myfp2"><span>myFocuserPro2 and similar (e.g. Gemini)</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="pegasus"><span>Pegasus Astro</span></label><label class="vt-opt"><input type="checkbox" name="ostreni" value="jiny" data-other="vt-ostreni_jine"><span>Another manufacturer</span></label><input class="vt-other" id="vt-ostreni_jine" name="ostreni_jine" type="text" maxlength="120" placeholder="Enter the manufacturer and model" aria-label="Enter the manufacturer and model" hidden></fieldset>
+      </div>
+      <div class="rg-field">
+        <label for="vt-email">Email <span class="rg-opt">(optional)</span></label>
+        <input id="vt-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="vt-email-hint">
+        <p class="rg-hint" id="vt-email-hint">We will let you know how support is coming along.</p>
+      </div>
+      <div class="vt-checks">
+        <label class="vt-opt"><input type="checkbox" name="zapujcka" value="1"><span>I can lend you the device for testing.</span></label>
+        <label class="vt-opt vt-test"><input type="checkbox" name="testovani" value="1" aria-describedby="vt-test-hint"><span><b>I am willing to help with testing.</b><br><span class="rg-hint" id="vt-test-hint">We cannot try devices we do not have without your help. Testing goes step by step: first only the connection and reading the status, then short moves under safe conditions. You send us the results in a single file. We will get in touch once we start on your device.</span></span></label>
+        <p class="rg-hint vt-need" id="vt-need" hidden>To lend a device or help with testing, please enter your email, otherwise we cannot contact you.</p>
+      </div>
+      <div class="rg-hp" aria-hidden="true"><label for="vt-web">Web</label><input id="vt-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgM5AUNH8DuVOak" data-theme="dark" data-language="en" data-size="flexible"></div>
+      <p class="rg-priv">We use your email only to update you on support and to arrange testing or a loan. We delete it on request. More in <a href="/en/privacy/#vote">Data processing</a>.</p>
+      <p class="rg-err" id="vt-err" role="alert" hidden></p>
+      <button class="btn-primary rg-send" type="submit" id="vt-send">Send vote</button>
+    </form>
+    <div class="card card-accent rg-ok" id="vt-ok" role="status" tabindex="-1" hidden>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span>
+      <div><h2>Thank you for your vote</h2><p>We have saved your vote. If you entered your email, we will send you an update on support.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Why we support only these devices</h2>
+    <ul class="dl-list"><li>We first test every device ourselves on our own rig, often under the sky. We only support what we have verified.</li><li>We want to connect more mounts and focusers through INDI, which has drivers for most devices. Even so, it means a lot of work and testing.</li><li>Right now we are finishing focusing, autofocus and going to a target. Wider support comes after that.</li></ul>
+  </section>
+  <section class="section">
+    <div class="card card-accent vt-need-card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h2>Why we need your vote</h2><p>Without feedback we do not know what you actually use. When a device gets more votes, we will look into it.</p></div></div>
+  </section>
+<nav class="jnav-wrap" aria-label="Previous / Next"><a class="jnav prev" href="/en/testing/" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span><small>Previous</small>Testing</span></a><a class="jnav next" href="/en/support/" rel="next"><span><small>Next</small>Support</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></nav>
+</main>
+<script src="/stars.js"></script>
+<script src="/menu.js"></script>
+<script src="/vote.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>
