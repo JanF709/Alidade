@@ -32,11 +32,13 @@ BALIK = dict(public=False, ver="", date={"cs": "", "en": ""}, file="", size=0, s
 # Sada INDI 2.2.3 (soubor .indi pro každou desku; Release s tagem INDI_2.2.3: obě sady + SHA256SUMS.txt).
 # Bez SDK QHY / SVBony (stáhne je aktualizátor 0.10.2 z indi-3rdparty, téma INDI §2a). public=False:
 # karta bez tlačítek, ověřovač sady nezná. Otisky z .sha256 na Disku (Zdrojáky / INDI 2.2.3, 16. 12. 2026).
-INDI = dict(public=False, ver="2.2.3", date={"cs": "16. 12. 2026", "en": "16 December 2026"}, files=[
+# Poslední položka = zveřejnit tuto sadu (19. 12. 2026: Rock Pi ověřená čistou instalací záložní, denní 101;
+# RPi 5 zatím jen simulace → „Připravujeme“, dokud ji Honza neověří).
+INDI = dict(public=True, ver="2.2.3", date={"cs": "16. 12. 2026", "en": "16 December 2026"}, files=[
     ("rock", "alidade-indi-2.2.3-rockpi4-resolute-arm64-20261216-2159-sdk-z-indi.indi", 53298101,
-     "4e114fe80c583c014b4f3b1a5b7643f0a24b07092c4518a774f1809b2d1e8ec8"),
+     "4e114fe80c583c014b4f3b1a5b7643f0a24b07092c4518a774f1809b2d1e8ec8", True),
     ("rpi", "alidade-indi-2.2.3-rpi5-trixie-arm64-20261216-2159-sdk-z-indi.indi", 52264617,
-     "38b89861583f5bee2e7bb1c0226fde07ca45f873fde80faaddbc0d32444ca86b")])
+     "38b89861583f5bee2e7bb1c0226fde07ca45f873fde80faaddbc0d32444ca86b", False)])
 ANY_PUBLIC = SETUP["public"] or BALIK["public"] or INDI["public"]
 PROD = {"ss": (SETUP, REL_SS, "gear"), "bl": (BALIK, REL_BL, "box")}
 
@@ -118,6 +120,7 @@ S = {
  indi_p="INDI 2.2.3 s ovladači kamer. Spouštěč INDI ji používá přednostně, INDI ze systému zůstává jako záložní.",
  indi_how="Stáhněte sadu pro svou desku a otevřete ji dvojklikem, otevře se v Aktualizaci programů. Ovladače kamer QHY a SVBony si při instalaci stáhne z projektu INDI, deska proto musí být připojená k internetu.",
  indi_soon="Odkaz ke stažení doplníme po dokončení testů.",
+ indi_soon_b="Sadu pro tuto desku ještě testujeme.",
  indi_dl="Stáhnout", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
  lic=["Obrazy systému nejsou součástí Alidade. Jsou to nezměněné obrazy projektů Armbian a Raspberry Pi se svobodným softwarem pod licencí GNU GPL a dalšími.",
       "Zdrojový kód k obrazu Armbianu vám na požádání poskytneme (nabídka platí 3\u00a0roky). Podrobnosti jsou v souboru {origin}.",
@@ -181,6 +184,7 @@ S = {
  indi_p="INDI 2.2.3 with camera drivers. The INDI launcher uses it first; the system INDI stays as a fallback.",
  indi_how="Download the set for your board and double-click it; it opens in Program updates. During installation it downloads the QHY and SVBony camera drivers from the INDI project, so the board must be connected to the internet.",
  indi_soon="We will add the download link once testing is finished.",
+ indi_soon_b="We are still testing the set for this board.",
  indi_dl="Download", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
  lic=["The system images are not part of Alidade. They are unmodified images from the Armbian and Raspberry Pi projects, containing free software under the GNU GPL and other licences.",
       "We will provide the source code for the Armbian image on request (the offer is valid for 3 years). Details are in the {origin} file.",
@@ -258,7 +262,8 @@ def checker(t, lang):
     for k, (d, _, _) in PROD.items():
         if d["public"]: kn[d["sha"]] = f'{t[k + "_h"]} {d["ver"]}'
     if INDI["public"]:
-        for b, f, size, sha in INDI["files"]: kn[sha] = f'{t["indi_h"]} ({t["indi_b"][b]})'
+        for b, f, size, sha, pub in INDI["files"]:
+            if pub: kn[sha] = f'{t["indi_h"]} ({t["indi_b"][b]})'
     known = json.dumps(kn)
     msg = json.dumps({k: t[k] for k in ("chk_run", "chk_ok", "chk_bad", "chk_err", "chk_old")}, ensure_ascii=False)
     return f'''<div class="card card-accent chk" id="chk" data-known='{html.escape(known)}' data-msg='{html.escape(msg)}'>
@@ -286,7 +291,11 @@ def indi_card(t, lang):
         <p class="ss-how">{t["indi_how"]}</p><p class="ss-how">{t["indi_soon"]}</p></div>
     </article>'''
     rows = ""
-    for b, f, size, sha in INDI["files"]:
+    for b, f, size, sha, pub in INDI["files"]:
+        if not pub:
+            rows += (f'<div class="ss-file"><h4>{t["indi_b"][b]}</h4><p><span class="dev">{t["prep"]}</span></p>'
+                     f'<p class="ss-how">{t["indi_soon_b"]}</p></div>')
+            continue
         mb = size / 1048576
         sz = f"{mb:.1f} MB".replace(".", ",") if lang == "cs" else f"{mb:.1f} MB"
         rows += (f'<div class="ss-file"><h4>{t["indi_b"][b]}</h4><dl class="meta"><dt>{t["size"]}</dt><dd>{sz}</dd>'
