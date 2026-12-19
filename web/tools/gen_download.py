@@ -232,7 +232,8 @@ def board(b, t, lang):
     </article>'''
 
 def prod_card(key, t, lang):
-    """Karta System Setupu (ss) nebo balíku (bl); bez public jen popis a „odkaz doplníme“."""
+    """Karta System Setupu (ss) nebo balíku (bl); bez public jen popis a „odkaz doplníme“.
+    Zveřejněná karta je bez štítku „K dispozici“ — tlačítko Stáhnout to říká samo (Honza 19.12.2026)."""
     d, rel, ic = PROD[key]
     if not d["public"]:
         return f'''<article class="card dl-ss">
@@ -246,7 +247,7 @@ def prod_card(key, t, lang):
     sz = f"{mb:.1f} MB".replace(".", ",") if lang == "cs" else f"{mb:.1f} MB"
     return f'''<article class="card card-accent dl-ss">
       <span class="ico">{svg(ic)}</span>
-      <div class="body"><span class="avail">{t["avail"]}</span><h3>{t[key + "_h"]}</h3><p>{t[key + "_p"]}</p>
+      <div class="body"><h3>{t[key + "_h"]}</h3><p>{t[key + "_p"]}</p>
         <dl class="meta"><dt>{t["ver"]}</dt><dd>{d["ver"]}</dd><dt>{t["rdate"]}</dt><dd>{d["date"][lang]}</dd>
           <dt>{t["size"]}</dt><dd>{sz}</dd><dt>SHA-256</dt><dd><code class="hash">{d["sha"]}</code></dd></dl>
         <p class="fname"><code>{d["file"]}</code></p>
@@ -302,7 +303,7 @@ def indi_card(t, lang):
                  f'<dt>SHA-256</dt><dd><code class="hash">{sha}</code></dd></dl><p class="fname"><code>{f}</code></p>'
                  f'<p class="ss-act"><a class="btn-primary" href="{REL_INDI}{f}">{svg("down")}{t["indi_dl"]}</a></p></div>')
     return f'''<article class="card card-accent dl-ss">{head_}
-      <div class="body"><span class="avail">{t["avail"]}</span><h3>{t["indi_h"]}</h3><p>{t["indi_p"]}</p>
+      <div class="body"><h3>{t["indi_h"]}</h3><p>{t["indi_p"]}</p>
         <dl class="meta"><dt>{t["ver"]}</dt><dd>{INDI["ver"]}</dd><dt>{t["rdate"]}</dt><dd>{INDI["date"][lang]}</dd></dl>
         <p class="ss-how">{t["indi_how"]}</p>
         <div class="ss-files">{rows}</div>
