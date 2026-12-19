@@ -34,7 +34,7 @@ BALIK = dict(public=False, ver="", date={"cs": "", "en": ""}, file="", size=0, s
 # karta bez tlačítek, ověřovač sady nezná. Otisky z .sha256 na Disku (Zdrojáky / INDI 2.2.3, 16. 12. 2026).
 # Poslední položka = zveřejnit tuto sadu (19. 12. 2026: Rock Pi ověřená čistou instalací záložní, denní 101;
 # RPi 5 zatím jen simulace → „Připravujeme“, dokud ji Honza neověří).
-INDI = dict(public=False, ver="2.2.3", date={"cs": "16. 12. 2026", "en": "16 December 2026"}, files=[
+INDI = dict(public=True, ver="2.2.3", date={"cs": "16. 12. 2026", "en": "16 December 2026"}, files=[
     ("rock", "alidade-indi-2.2.3-rockpi4-resolute-arm64-20261216-2159-sdk-z-indi.indi", 53298101,
      "4e114fe80c583c014b4f3b1a5b7643f0a24b07092c4518a774f1809b2d1e8ec8", True),
     ("rpi", "alidade-indi-2.2.3-rpi5-trixie-arm64-20261216-2159-sdk-z-indi.indi", 52264617,
