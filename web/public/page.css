@@ -494,3 +494,17 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .vt [hidden]{display:none!important}
 .vt-checks .vt-need{color:var(--amber)}
 .note a{color:var(--nebula);text-underline-offset:3px}
+/* Ke stažení — sada INDI: deska = jeden snímek galerie, šipky jako na Funkce (19.12.2026) */
+.ss-gal{margin:20px 0 0}
+.ss-gal-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ss-gal-top .label{margin:0}
+.ss-gal .track.one{margin-top:12px;grid-auto-columns:100%}
+.ss-gal .fcard.ss-slide{flex-direction:row;background:var(--space-900)}
+.ss-gal .ss-slide .shot{aspect-ratio:auto;width:220px;flex:0 0 220px;border-bottom:0;border-right:1.5px solid var(--line)}
+.ss-gal .ss-slide .body{min-width:0}
+.ss-gal .ss-slide h4{margin:0 0 6px;font-size:16px}
+@media (max-width:760px){
+  .ss-gal .fcard.ss-slide{flex-direction:column}
+  .ss-gal .ss-slide .shot{width:auto;flex:none;aspect-ratio:16/10;border-right:0;border-bottom:1.5px solid var(--line)}
+}
+@media (max-width:640px){.ss-gal .track.one{grid-auto-columns:88%;gap:12px;margin-right:0;padding-right:0}}   /* vykoukne další deska = jde táhnout */

@@ -58,6 +58,7 @@ I = {  # 24px ikony, tah currentColor
  "gear": '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
  "box": '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/>',
  "disk": '<path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 3v4M12 3v4M15 3v3"/>',
+ "prev": '<path d="M15 5l-7 7 7 7"/>', "next": '<path d="M9 5l7 7-7 7"/>',
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
@@ -118,7 +119,8 @@ S = {
  si=("indi", "05", "Sada INDI 2.2.3", "Volitelná novější verze INDI. Instaluje se až po balíku programů."),
  indi_h="Sada INDI 2.2.3",
  indi_p="INDI 2.2.3 s ovladači kamer. Spouštěč INDI ji používá přednostně, INDI ze systému zůstává jako záložní.",
- indi_how="Stáhněte sadu pro svou desku a otevřete ji dvojklikem, otevře se v Aktualizaci programů. Ovladače kamer QHY a SVBony si při instalaci stáhne z projektu INDI, deska proto musí být připojená k internetu.",
+ indi_how="Stáhněte sadu pro svou desku a otevřete ji dvojklikem, otevře se v Aktualizaci programů. Ovladače kamer QHY a SVBony si při instalaci stáhne z projektu INDI, deska proto musí být připojená k internetu. Ovladače ostatních kamer a zařízení jsou v sadě už přiložené; kamery ZWO a Player One používají INDI ze systému.",
+ indi_pick="Vyberte desku", prev="Předchozí deska", next="Další deska",
  indi_soon="Odkaz ke stažení doplníme po dokončení testů.",
  indi_soon_b="Sadu pro tuto desku ještě testujeme.",
  indi_dl="Stáhnout", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
@@ -182,7 +184,8 @@ S = {
  si=("indi", "05", "INDI 2.2.3 set", "An optional newer version of INDI. Install it after the program package."),
  indi_h="INDI 2.2.3 set",
  indi_p="INDI 2.2.3 with camera drivers. The INDI launcher uses it first; the system INDI stays as a fallback.",
- indi_how="Download the set for your board and double-click it; it opens in Program updates. During installation it downloads the QHY and SVBony camera drivers from the INDI project, so the board must be connected to the internet.",
+ indi_how="Download the set for your board and double-click it; it opens in Program updates. During installation it downloads the QHY and SVBony camera drivers from the INDI project, so the board must be connected to the internet. Drivers for the other cameras and devices are already included in the set; ZWO and Player One cameras use the system INDI.",
+ indi_pick="Choose your board", prev="Previous board", next="Next board",
  indi_soon="We will add the download link once testing is finished.",
  indi_soon_b="We are still testing the set for this board.",
  indi_dl="Download", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
@@ -291,22 +294,31 @@ def indi_card(t, lang):
       <div class="body"><span class="dev">{t["prep"]}</span><h3>{t["indi_h"]}</h3><p>{t["indi_p"]}</p>
         <p class="ss-how">{t["indi_how"]}</p><p class="ss-how">{t["indi_soon"]}</p></div>
     </article>'''
+    # 19.12.2026 (Honza): každá deska = jeden snímek galerie, šipky vlevo / vpravo jako na stránce Funkce
+    # (posouvání řídí menu.js pro .gallery, na mobilu tažením)
+    ill = {"rock": "rockpi", "rpi": "rpi5"}
     rows = ""
     for b, f, size, sha, pub in INDI["files"]:
+        obr = f'<div class="shot ill"><svg viewBox="0 0 240 150" aria-hidden="true">{ILL[ill[b]]}</svg></div>'
         if not pub:
-            rows += (f'<div class="ss-file"><h4>{t["indi_b"][b]}</h4><p><span class="dev">{t["prep"]}</span></p>'
-                     f'<p class="ss-how">{t["indi_soon_b"]}</p></div>')
+            rows += (f'<article class="fcard ss-slide">{obr}<div class="body"><span class="dev">{t["prep"]}</span>'
+                     f'<h4>{t["indi_b"][b]}</h4><p class="ss-how">{t["indi_soon_b"]}</p></div></article>')
             continue
         mb = size / 1048576
         sz = f"{mb:.1f} MB".replace(".", ",") if lang == "cs" else f"{mb:.1f} MB"
-        rows += (f'<div class="ss-file"><h4>{t["indi_b"][b]}</h4><dl class="meta"><dt>{t["size"]}</dt><dd>{sz}</dd>'
+        rows += (f'<article class="fcard ss-slide">{obr}<div class="body"><h4>{t["indi_b"][b]}</h4>'
+                 f'<dl class="meta"><dt>{t["size"]}</dt><dd>{sz}</dd>'
                  f'<dt>SHA-256</dt><dd><code class="hash">{sha}</code></dd></dl><p class="fname"><code>{f}</code></p>'
-                 f'<p class="ss-act"><a class="btn-primary" href="{REL_INDI}{f}">{svg("down")}{t["indi_dl"]}</a></p></div>')
+                 f'<p class="ss-act"><a class="btn-primary" href="{REL_INDI}{f}">{svg("down")}{t["indi_dl"]}</a></p></div></article>')
+    rows = (f'<div class="gallery ss-gal"><div class="ss-gal-top"><p class="label">{t["indi_pick"]}</p>'
+            f'<div class="g-nav"><button class="g-prev" type="button" aria-label="{t["prev"]}">{svg("prev")}</button>'
+            f'<button class="g-next" type="button" aria-label="{t["next"]}">{svg("next")}</button></div></div>'
+            f'<div class="track one" tabindex="0" aria-label="{t["indi_h"]}">{rows}</div></div>')
     return f'''<article class="card card-accent dl-ss">{head_}
       <div class="body"><h3>{t["indi_h"]}</h3><p>{t["indi_p"]}</p>
         <dl class="meta"><dt>{t["ver"]}</dt><dd>{INDI["ver"]}</dd><dt>{t["rdate"]}</dt><dd>{INDI["date"][lang]}</dd></dl>
         <p class="ss-how">{t["indi_how"]}</p>
-        <div class="ss-files">{rows}</div>
+        {rows}
       </div>
     </article>'''
 
