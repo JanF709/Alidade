@@ -25,7 +25,7 @@ S = {
   ("Proč zdarma", [
     "Alidade je zdarma a není to podnikání. Registraci chceme proto, abychom věděli, kolik lidí Alidade používá. Vývoj můžete podpořit dobrovolným příspěvkem na stránce {sup}."]),
   ("Název", [
-    "Alidáda je zaměřovací pravítko s průhledítky, které bývalo součástí astrolábu a dalších starých měřicích přístrojů. Jejím motivem je i logo."]),
+    "Alidáda je zaměřovací pravítko s průhledítky, které bývalo součástí astrolábu a dalších starých měřicích přístrojů."]),
  ],
  who_h="Autor", who_p="Jan Filip",
  mail_h="Kontakt", mail_p="Dotazy, nápady i chyby v překladu posílejte na {info}.",
@@ -45,7 +45,7 @@ S = {
   ("Why it is free", [
     "Alidade is free and it is not a business. We ask for registration so that we know how many people use Alidade. You can support development with a voluntary contribution on the {sup} page."]),
   ("The name", [
-    "An alidade is a sighting rule with two sights, once part of the astrolabe and other old measuring instruments. The logo is based on it too."]),
+    "An alidade is a sighting rule with two sights, once part of the astrolabe and other old measuring instruments."]),
  ],
  who_h="Author", who_p="Jan Filip",
  mail_h="Contact", mail_p="Send questions, ideas and translation mistakes to {info}.",
