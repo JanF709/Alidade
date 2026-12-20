@@ -2,7 +2,7 @@
 na Ke stažení (oddíl Licence) a na Registraci desky.
     python3 web/tools/gen_licence.py
 Podmínky odsouhlasil Honza 20.12.2026: zdarma pro osobní a nekomerční použití a pro vzdělávací instituce,
-komerční využití po domluvě; sestavení počítače s Alidade se nezakazuje; šířit jen odkazem na web
+komerční využití po domluvě; sestavení počítače s Alidade jen pro osobní a vzdělávací účely, prodej = komerční; šířit jen odkazem na web
 (záruka nejnovější verze); zákaz úprav, zpětného překladu a obcházení licence; cizí programy mají své licence.
 Při změně textu přepsat UPDATED a UPDATED_ISO."""
 import os, sys
@@ -25,7 +25,8 @@ S = {
     "Kdokoli pro osobní a nekomerční použití, zdarma.",
     "Školy a další vzdělávací instituce, také zdarma.",
     "Komerční využití je možné jen po domluvě. Napište nám na {info}.",
-    "Počítač s Alidade si můžete sestavit sami. Každá deska potřebuje vlastní registraci."]),
+    "Počítač s Alidade, třeba podle našeho návrhu zapojení, si můžete sestavit pro osobní nebo vzdělávací účely. Každá deska potřebuje vlastní registraci.",
+    "Sestavování a prodej počítačů s Alidade je komerční využití. Bez domluvy není dovolené."]),
   ("Registrace a licence desky", [
     "Licence je zdarma a bez časového omezení. Platí pro jednu desku, ke které ji vydáme podle kódu desky z {reg}.",
     "Bez registrace se balík programů ani jeho aktualizace na desku nenainstalují."]),
@@ -60,7 +61,8 @@ S = {
     "Anyone, free of charge, for personal and non-commercial use.",
     "Schools and other educational institutions, also free of charge.",
     "Commercial use is possible only by agreement. Write to us at {info}.",
-    "You may build a computer with Alidade yourself. Each board needs its own registration."]),
+    "You may build a computer with Alidade, for example following our wiring design, for personal or educational purposes. Each board needs its own registration.",
+    "Building and selling computers with Alidade is commercial use and is not allowed without agreement."]),
   ("Registration and board licence", [
     "The licence is free and has no time limit. It applies to one board, for which we issue it based on the board code from {reg}.",
     "Without registration, neither the program package nor its updates will install on the board."]),
