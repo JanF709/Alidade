@@ -22,7 +22,7 @@ S = {
  note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
  foot="Kontakt", sup="Podpora",
- kw="astrofotografie, astrofotografická sestava, řízení montáže, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Zpracování údajů",
+ kw="astrofotografie, astrofotografická sestava, řízení montáže, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Zpracování údajů", lic="Licence",
 ),
 "en": dict(
  title="Alidade – astrophotography software for Rock Pi and Raspberry Pi",
@@ -34,7 +34,7 @@ S = {
  note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
  foot="Contact", sup="Support",
- kw="astrophotography, astrophotography rig, mount control, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Data processing",
+ kw="astrophotography, astrophotography rig, mount control, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Data processing", lic="Licence",
 )}
 S["cs"] = nbsp(S["cs"])
 
@@ -99,7 +99,7 @@ def page(lang):
 </div>
 </div>
 </main>
-<footer class="home-foot" aria-label="{t["foot"]}">{t["foot"]}: <a href="mailto:info@alidade.info">info@alidade.info</a> · <a href="/{lang}/support/">{t["sup"]}</a> · <a href="/{lang}/privacy/">{t["priv"]}</a></footer>
+<footer class="home-foot" aria-label="{t["foot"]}">{t["foot"]}: <a href="mailto:info@alidade.info">info@alidade.info</a> · <a href="/{lang}/support/">{t["sup"]}</a> · <a href="/{lang}/privacy/">{t["priv"]}</a> · <a href="/{lang}/licence/">{t["lic"]}</a></footer>
 <script src="/stars.js"></script>
 </body>
 </html>

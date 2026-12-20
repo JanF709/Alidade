@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/features/"/>
   </url>
   <url>
+    <loc>https://alidade.info/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/about/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/about/"/>
+  </url>
+  <url>
     <loc>https://alidade.info/en/hardware/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/hardware/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/hardware/"/>
@@ -83,6 +95,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/firmware/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/firmware/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/firmware/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/news/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/news/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/news/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/news/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/news/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/news/"/>
   </url>
   <url>
     <loc>https://alidade.info/en/status/</loc>
@@ -167,5 +191,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/en/licence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/licence/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/licence/"/>
+  </url>
+  <url>
+    <loc>https://alidade.info/cs/licence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alidade.info/en/licence/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://alidade.info/cs/licence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alidade.info/en/licence/"/>
   </url>
 </urlset>

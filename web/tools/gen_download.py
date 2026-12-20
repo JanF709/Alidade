@@ -6,7 +6,7 @@ soubory o původu v Release (PUVOD-A-LICENCE.txt, ORIGIN-AND-LICENSE.txt).
 System Setup je ve vlastním Release (tag System_Setup) — při nové verzi upravit SETUP
 (verze, datum, soubor, velikost v bajtech, SHA-256) a v Release nahradit ZIP i SHA256SUMS.txt.
 Ilustrace desek a SD karty jsou z hw_illus.py."""
-import os, sys, json, html
+import os, re, sys, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 from hw_illus import ILL
@@ -104,6 +104,8 @@ S = {
  card_h="Karta", card_p="Značková (SanDisk, Samsung), aspoň 32 GB.",
  first="Co dělat při prvním spuštění, najdete na stránce {inst}.",
  s4=("alidade", "04", "Alidade: System Setup a balík programů", "System Setup si stáhněte až po zápisu systému na kartu. Balík programů připravujeme."),
+ s4_wait_h="Programy Alidade zatím ke stažení nejsou",
+ s4_wait="System Setup připraví systém a nainstaluje INDI, PHD2, ovladače kamer a Watney. Samotné programy Alidade jsou v balíku programů, který zveřejníme s první verzí. Systém si tak můžete připravit už teď a balík doinstalujete, až bude k dispozici.",
  s4_prep="Obojí připravujeme. Až bude hotové, najdete to tady.",
  s4_both="System Setup si stáhněte až po zápisu systému na kartu, balík programů až po dokončení System Setupu.",
  ss_soon="Odkaz ke stažení doplníme, jakmile bude System Setup připravený k vydání.",
@@ -126,7 +128,7 @@ S = {
  indi_dl="Stáhnout", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
  lic=["Obrazy systému nejsou součástí Alidade. Jsou to nezměněné obrazy projektů Armbian a Raspberry Pi se svobodným softwarem pod licencí GNU GPL a dalšími.",
       "Zdrojový kód k obrazu Armbianu vám na požádání poskytneme (nabídka platí 3\u00a0roky). Podrobnosti jsou v souboru {origin}.",
-      "Alidade má svoji licenci. Licence cizích programů, které System Setup instaluje, jsou ve složce licence v ZIPu.",],
+      "Alidade má svoji licenci, podmínky najdete na stránce {lic}. Licence cizích programů, které System Setup instaluje, jsou ve složce licence v ZIPu.",],
 ),
 "en": dict(
  title="Download – Alidade",
@@ -169,6 +171,8 @@ S = {
  card_h="Card", card_p="Brand-name (SanDisk, Samsung), at least 32 GB.",
  first="What to do at first start is described on the {inst} page.",
  s4=("alidade", "04", "Alidade: System Setup and program package", "Download System Setup once the system is on the card. The program package is in preparation."),
+ s4_wait_h="The Alidade programs are not available for download yet",
+ s4_wait="System Setup prepares the system and installs INDI, PHD2, camera drivers and Watney. The Alidade programs themselves come in the program package, which we will publish with the first release. You can prepare the system now and add the package once it is available.",
  s4_prep="Both are in preparation and will be available here.",
  s4_both="Download System Setup once the system is on the card, and the program package once System Setup has finished.",
  ss_soon="We will add the download link once System Setup is ready for release.",
@@ -191,7 +195,7 @@ S = {
  indi_dl="Download", indi_b={"rock": "Rock Pi 4 + Armbian", "rpi": "Raspberry Pi 5 + Raspberry Pi OS"},
  lic=["The system images are not part of Alidade. They are unmodified images from the Armbian and Raspberry Pi projects, containing free software under the GNU GPL and other licences.",
       "We will provide the source code for the Armbian image on request (the offer is valid for 3 years). Details are in the {origin} file.",
-      "Alidade has its own licence. The licences of the third-party programs that System Setup installs are in the licence folder in the ZIP.",],
+      "Alidade has its own licence; see the {lic} page for the terms. The licences of the third-party programs that System Setup installs are in the licence folder in the ZIP.",],
 ),
 }
 
@@ -342,8 +346,10 @@ def page(lang, t):
           f'</div></div><p class="after">{t["first"]}</p>')
     reg_a = f'<a href="/{lang}/register/">{"Registrace desky" if lang == "cs" else "Board registration"}</a>'
     s4 = f'<div class="hw-grid cols-2 dl-four">{prod_card('ss', t, lang)}{prod_card('bl', t, lang)}</div><p class="after">{t["reg"].replace("{reg}", reg_a)}</p>'
+    if SETUP["public"] and not BALIK["public"]:   # co dál po System Setupu, dokud balík není venku (Honza 20.12.2026)
+        s4 += f'<div class="card note-c"><span class="ico">{svg("info")}</span><div><h3>{t["s4_wait_h"]}</h3><p>{t["s4_wait"]}</p></div></div>'
     si = f'<div class="hw-grid dl-indi">{indi_card(t, lang)}</div>'
-    s5 = "".join(f'<p>{x.format(origin=f"<a href={chr(34)}{REL}{o}{chr(34)}>{o}</a>")}</p>' for x in t["lic"])
+    s5 = "".join(f'<p>{x.format(origin=f"<a href={chr(34)}{REL}{o}{chr(34)}>{o}</a>", lic=f"<a href={chr(34)}/{lang}/licence/{chr(34)}>{chr(76)}icence</a>")}</p>' for x in t["lic"])
     return head(lang, "download", t["title"], t["desc"]) + header(lang, "download") + f'''<main class="page dl">
   <section class="section">
     <p class="label">{t["label"]}</p>
@@ -355,8 +361,8 @@ def page(lang, t):
 ''' + foot('<script src="/download.js"></script>\n')
 
 def keep(x):
-    """Názvy desek nelámat (Raspberry Pi 5, Rock Pi 4A)."""
-    if isinstance(x, str): return x.replace("Pi 5", "Pi 5").replace("Pi 4A", "Pi 4A").replace("Pi 4B", "Pi 4B")
+    """Názvy desek nelámat (Raspberry Pi 5, Rock Pi 4A, Rock Pi 4)."""
+    if isinstance(x, str): return re.sub(r"(Rock|Raspberry) Pi", "\\1\u00a0Pi", re.sub(r"Pi (\d)", "Pi\u00a0\\1", x))
     if isinstance(x, (list, tuple)): return type(x)(keep(i) for i in x)
     if isinstance(x, dict): return {k: keep(v) for k, v in x.items()}
     return x

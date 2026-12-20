@@ -100,6 +100,8 @@ S = {
  # 05 System Setup a balík
  s5=("setup", "05", "Alidade System Setup a balík programů", "System Setup si stáhněte na stránce {dl}. Balík programů připravujeme."),
  s5_prep="System Setup i balík programů připravujeme. Až budou hotové, najdete je na stránce {dl}. Postup spuštění je níže.",
+ wait_h="Programy Alidade zatím ke stažení nejsou",
+ wait_p="System Setup připraví systém a nainstaluje INDI, PHD2, ovladače kamer a Watney. Samotné programy Alidade jsou v balíku programů, který zveřejníme s první verzí. Systém si tak můžete připravit už teď a balík doinstalujete, až bude k dispozici.",
  start_h="Spuštění System Setupu",
  start=["Na počítači stáhněte ZIP ze stránky {dl} a rozbalte ho na flashku.",
         "Flashku zasuňte do desky a ve správci souborů otevřete rozbalenou složku.",
@@ -189,6 +191,8 @@ S = {
  lang_p="Set them in the system settings to suit where you are and what you use.",
  s5=("setup", "05", "Alidade System Setup and program package", "Download System Setup from the {dl} page. The program package is in preparation."),
  s5_prep="System Setup and the program package are in preparation and will be available on the {dl} page. How to start it is described below.",
+ wait_h="The Alidade programs are not available for download yet",
+ wait_p="System Setup prepares the system and installs INDI, PHD2, camera drivers and Watney. The Alidade programs themselves come in the program package, which we will publish with the first release. You can prepare the system now and add the package once it is available.",
  start_h="Starting System Setup",
  start=["On your computer, download the ZIP from the {dl} page and unpack it to a USB stick.",
         "Plug the stick into the board and open the unpacked folder in the file manager.",
@@ -262,6 +266,7 @@ def page(lang, t):
     # BALIK["public"]: úvod oddílu 05 a text karty balíku pak přepsat (kde se stáhne)
     s5 = (f'<h3 class="sub-h">{t["start_h"]}</h3>{ol(t["start"])}{code("bash instaluj.sh")}<p class="after">{t["start_note"]}</p>'
           f'<div class="hw-grid cols-2">{apps}</div>'
+          + (card("info", t["wait_h"], t["wait_p"], "card note-c") if SETUP["public"] and not BALIK["public"] else '') +
           f'<div class="hw-grid cols-2">' + card("clock", t["run_h"], ul(t["run"]), "card card-accent in-run")
           + card("vnc", t["vnc_h"], t["vnc_p"], "card card-accent") + '</div>')
     nx = "".join(card(ic, h, p) for ic, h, p in t["next"])

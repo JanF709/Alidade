@@ -1,0 +1,98 @@
+"""Stránka Novinky / What's new (public/{en,cs}/news/), skupina menu Vývoj (první, před Stavem vývoje).
+    python3 web/tools/gen_news.py
+Honza 20.12.2026: přehled vydaných verzí a novinek na webu, nejnovější nahoře. Jen to, co je opravdu
+venku (ke stažení nebo na webu); bez plánů — ty jsou na Stavu vývoje. Nová položka = nový řádek na začátek NEWS."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import head, header, foot, nbsp, write
+from gen_download import keep
+
+# (datum ISO, [texty CS], [texty EN]); odkazy jako značky {dl} {vote} {fw} {reg} {sup} {inst} {status}
+NEWS = [
+ ("2026-12-20",
+  ["Nový ZIP System Setupu: instalace měří rychlost a stabilitu internetu jen jednou. {dl}"],
+  ["New System Setup ZIP: the installation measures internet speed and stability only once. {dl}"]),
+ ("2026-12-19",
+  ["System Setup 0.8.53 s novější verzí programu Alidade Update. {dl}",
+   "Sada INDI 2.2.3 pro Rock Pi 4 ke stažení. Sadu pro Raspberry Pi 5 ještě testujeme. {dl}"],
+  ["System Setup 0.8.53 with a newer version of Alidade Update. {dl}",
+   "INDI 2.2.3 set for Rock Pi 4 available for download. The set for Raspberry Pi 5 is still being tested. {dl}"]),
+ ("2026-12-18",
+  ["Hlasování o dalších montážích a ostřeních, které by Alidade měla podporovat. {vote}"],
+  ["Vote on which mounts and focusers Alidade should support next. {vote}"]),
+ ("2026-12-16",
+  ["System Setup poprvé ke stažení (verze 0.8.52), v češtině i angličtině. Ovladače kamer QHY a SVBony stahuje z projektu INDI. {dl}"],
+  ["System Setup available for download for the first time (version 0.8.52), in Czech and English. It downloads the QHY and SVBony camera drivers from the INDI project. {dl}"]),
+ ("2026-12-11",
+  ["Stránka Podpora: časté otázky a možnost podpořit vývoj. {sup}"],
+  ["Support page: frequently asked questions and a way to support development. {sup}"]),
+ ("2026-12-09",
+  ["Firmware focuseru 0.4 (beta) s nahráním do ESP32-C3 přímo z prohlížeče. {fw}"],
+  ["Focuser firmware 0.4 (beta), flashed to the ESP32-C3 straight from the browser. {fw}"]),
+ ("2026-12-04",
+  ["Registrace desky přes web. {reg}"],
+  ["Board registration on the web. {reg}"]),
+ ("2026-12-03",
+  ["Ověřené obrazy systému pro Rock Pi 4 a Raspberry Pi 5 ke stažení, návod k instalaci a přehled stavu vývoje. {dl}"],
+  ["Verified system images for Rock Pi 4 and Raspberry Pi 5 available for download, plus an installation guide and a development status overview. {dl}"]),
+ ("2026-12-02",
+  ["Spuštění webu alidade.info."],
+  ["The alidade.info website goes live."]),
+]
+
+MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+def fdate(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d}. {m}. {y}" if lang == "cs" else f"{d} {MON_EN[m-1]} {y}"
+
+LINKS = {
+ "cs": {"dl": ("download", "Ke stažení"), "vote": ("vote", "Hlasování"), "fw": ("firmware", "Firmware focuseru"),
+        "reg": ("register", "Registrace desky"), "sup": ("support", "Podpora"), "inst": ("install", "Instalace"), "status": ("status", "Stav vývoje")},
+ "en": {"dl": ("download", "Download"), "vote": ("vote", "Vote"), "fw": ("firmware", "Focuser firmware"),
+        "reg": ("register", "Board registration"), "sup": ("support", "Support"), "inst": ("install", "Installation"), "status": ("status", "Development status")},
+}
+
+S = {
+"cs": dict(
+ title="Novinky – Alidade",
+ desc="Co je v Alidade a na webu nového: vydané verze System Setupu, sady INDI, firmwaru a nové stránky.",
+ label="Novinky", h1="Novinky",
+ lead="Co je nového v Alidade a na webu, nejnovější nahoře. Co teprve připravujeme, najdete na stránce {status}.",
+),
+"en": dict(
+ title="What's new – Alidade",
+ desc="What is new in Alidade and on the website: released versions of System Setup, the INDI set, firmware and new pages.",
+ label="What's new", h1="What's new",
+ lead="What is new in Alidade and on the website, latest first. What we are still preparing is on the {status} page.",
+),
+}
+
+def link(lang, txt):
+    for k, (path, name) in LINKS[lang].items():
+        txt = txt.replace("{" + k + "}", f'<a href="/{lang}/{path}/">{name}</a>')
+    return txt
+
+def page(lang, t):
+    items = ""
+    for iso, cs, en in NEWS:
+        txts = cs if lang == "cs" else en
+        if lang == "cs": txts = nbsp(txts)
+        txts = keep(txts)
+        body = "".join(f"<p>{link(lang, x)}</p>" for x in txts)
+        items += f'<li class="nw-item"><time datetime="{iso}">{fdate(iso, lang)}</time><div class="nw-body">{body}</div></li>\n'
+    return head(lang, "news", t["title"], t["desc"]) + header(lang, "news") + f'''<main class="page dl nw">
+  <section class="section">
+    <p class="label">{t["label"]}</p>
+    <h1>{t["h1"]}</h1>
+    <p class="lead">{link(lang, t["lead"])}</p>
+    <ol class="nw-list">
+{items}    </ol>
+  </section>
+</main>
+''' + foot()
+
+if __name__ == "__main__":
+    S["cs"] = nbsp(S["cs"])
+    for lang, t in S.items():
+        write(lang, "news", page(lang, t))
+    print("ok")

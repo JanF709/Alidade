@@ -8,10 +8,12 @@ PUBLIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public"
 PAGES = [
     ("why", "Proč Alidade", "Why Alidade"),
     ("features", "Funkce", "Features"),
+    ("about", "O projektu", "About"),
     ("hardware", "Hardware", "Hardware"),
     ("download", "Ke stažení", "Download"),
     ("install", "Instalace", "Installation"),
     ("firmware", "Firmware focuseru", "Focuser firmware"),
+    ("news", "Novinky", "What's new"),
     ("status", "Stav vývoje", "Development status"),
     ("bugs", "Hlášení chyb", "Bug reports"),
     ("testing", "Testování", "Testing"),
@@ -24,10 +26,10 @@ PAGES = [
 SOLO = ["support"]
 
 GROUPS = [
-    ("about", "Alidade", "Alidade", ["why", "features"]),
+    ("about", "Alidade", "Alidade", ["why", "features", "about"]),
     ("start", "Začínáme", "Get started", ["hardware", "download", "install", "firmware"]),
     # Vývoj: věci kolem vývoje (Honza 4.12.2026) — později i „Hledáme testery“
-    ("dev", "Vývoj", "Development", ["status", "bugs", "testing", "vote"]),
+    ("dev", "Vývoj", "Development", ["news", "status", "bugs", "testing", "vote"]),
 ]
 # Karty Předchozí / Další na konci stránky: všechny stránky menu v pořadí PAGES (Honza 16.12.2026,
 # dřív jen cesta Proč Alidade → Instalace). Registrace a Zpracování údajů v PAGES nejsou, takže je nemají.

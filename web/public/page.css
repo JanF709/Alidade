@@ -508,3 +508,16 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
   .ss-gal .ss-slide .shot{width:auto;flex:none;aspect-ratio:16/10;border-right:0;border-bottom:1.5px solid var(--line)}
 }
 @media (max-width:640px){.ss-gal .track.one{grid-auto-columns:88%;gap:12px;margin-right:0;padding-right:0}}   /* vykoukne další deska = jde táhnout */
+
+/* Novinky (gen_news.py) */
+.nw-list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;border-left:1.5px solid var(--line)}
+.nw-item{position:relative;display:grid;grid-template-columns:150px 1fr;gap:16px;padding:0 0 24px 24px}
+.nw-item::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--nebula);box-shadow:0 0 0 3px var(--space-900)}
+.nw-item time{font-family:var(--font-display);font-weight:600;color:var(--nebula);white-space:nowrap}
+.nw-body p{margin:0 0 6px;max-width:68ch;text-wrap:pretty}
+.nw a:not([class]),.ab a:not([class]){color:var(--nebula);text-underline-offset:3px}
+@media (max-width:640px){.nw-item{grid-template-columns:1fr;gap:4px}}
+/* O projektu (gen_about.py) */
+.ab-grid{margin-top:24px}
+.ab-sec p{max-width:68ch;text-wrap:pretty}
+.ab .pv-body{padding-top:40px}

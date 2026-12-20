@@ -5,7 +5,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import PAGES, SITE
 
-EXTRA = ["register", "privacy"]           # stránky mimo menu
+EXTRA = ["register", "privacy", "licence"]           # stránky mimo menu
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "sitemap.xml")
 
 def main():
