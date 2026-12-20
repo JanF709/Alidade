@@ -7,6 +7,14 @@ patička s kontaktem. Karty „Co Alidade umí“ a „Na čem běží“ odebr�
 Texty odsouhlasené Honzou 10. 12. 2026 (varianta C + A). Fakta jen ověřená (15-TEST)."""
 import os
 from common import nbsp, social, SITE
+from gen_news import NEWS, fdate
+import re
+
+def latest(lang):
+    """Nejnovější novinka pro pruh na úvodu (Honza 20.12.2026): datum + první věta prvního textu, bez odkazů."""
+    iso, cs, en = NEWS[0]
+    txt = re.sub(r"\s*\{\w+\}", "", (cs if lang == "cs" else en)[0]).strip()
+    return fdate(iso, lang), (nbsp(txt) if lang == "cs" else txt)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
@@ -18,7 +26,7 @@ S = {
  claim="Od astrofotografa pro astrofotografy", sub="Kompletní řízení vaší astrofotografické sestavy",
  intro="Alidade je sada programů pro malý počítač přímo na sestavě. Montáž, fotoaparát, pointaci i ostření ovládáte z tabletu, celou noc a bez notebooku.",
  intro2="Klademe důraz na jednoduchost: do Alidade dáváme jen funkce, které při focení opravdu použijete. Žádné zbytečnosti, vše důkladně testujeme.",
- badge="Ve vývoji • Připravujeme první verzi",
+ badge="Ve vývoji • Připravujeme první verzi", news="Novinka",
  note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
  foot="Kontakt", sup="Podpora",
@@ -30,7 +38,7 @@ S = {
  claim="By an astrophotographer, for astrophotographers", sub="Complete control of your astrophotography rig",
  intro="Alidade is a suite of programs for a small computer right on your rig. Control the mount, camera, guiding and focusing from a tablet – all night, without a laptop.",
  intro2="We focus on simplicity: Alidade includes only the features you will actually use when imaging. No clutter, and we test everything thoroughly.",
- badge="In development • First release in preparation",
+ badge="In development • First release in preparation", news="News",
  note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
  foot="Contact", sup="Support",
@@ -59,6 +67,7 @@ ARR = '<span class="arr" aria-hidden="true">→</span>'
 
 def page(lang):
     t = S[lang]; o = "en" if lang == "cs" else "cs"
+    nd, nt = latest(lang)
     lang_nav = (f'<a href="/en/"{" aria-current=\"page\"" if lang=="en" else ""}>EN</a>'
                 f'<a href="/cs/"{" aria-current=\"page\"" if lang=="cs" else ""}>CZ</a>')
     return f'''<!doctype html>
@@ -84,6 +93,7 @@ def page(lang):
 </header>
 <main>
 <div class="hero">
+<a class="home-news" href="/{lang}/news/"><span class="hn-tag">{t["news"]}</span><span class="hn-date">{nd}</span><span class="hn-txt">{nt}</span>{ARR}</a>
 <img class="mark" src="/logo.svg" alt="" width="160" height="160">
 <h1 class="word">ALIDADE</h1>
 <p class="claim">{t["claim"]}</p>

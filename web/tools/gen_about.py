@@ -15,7 +15,7 @@ S = {
  title="O projektu – Alidade",
  desc="Kdo stojí za Alidade a jak vznikla: sada programů pro astrofotografii, kterou vyvíjí Jan Filip.",
  label="O projektu", h1="O projektu",
- lead="Za Alidade stojí Jan Filip. Původně ji psal pro vlastní astrofotografickou sestavu.",
+ lead="Jmenuji se Jan Filip a Alidade jsem původně napsal pro vlastní astrofotografickou sestavu.",
  sec=[
   ("Jak to začalo", [
     "Na začátku byl jeden Rock Pi 4A u dalekohledu, montáž Sky-Watcher, fotoaparát Canon a ostření s protokolem Moonlite. Cílem byla sestava, ke které v terénu stačí připojit napájení a montáž.",
@@ -35,7 +35,7 @@ S = {
  title="About – Alidade",
  desc="Who is behind Alidade and how it started: an astrophotography software suite developed by Jan Filip.",
  label="About", h1="About the project",
- lead="Alidade is made by Jan Filip. He originally wrote it for his own astrophotography setup.",
+ lead="My name is Jan Filip, and I originally wrote Alidade for my own astrophotography setup.",
  sec=[
   ("How it started", [
     "It began with a single Rock Pi 4A at the telescope, a Sky-Watcher mount, a Canon camera and a focuser using the Moonlite protocol. The aim was a setup that needs nothing more than power and the mount connected in the field.",

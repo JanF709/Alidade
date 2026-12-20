@@ -72,3 +72,10 @@ body:has(.home-foot) .hero{min-height:calc(100vh - 52px);min-height:calc(100svh 
 .hero .home-intro ~ .badge{margin-top:20px}
 .home-ctas{margin-top:32px}
 @media (min-width:641px) and (max-height:860px){.hero .mark{width:136px;height:136px}}
+/* Pruh nejnovější novinky na úvodu (gen_home.py, Honza 20.12.2026) */
+.home-news{display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap;justify-content:center;text-align:left;max-width:min(860px,100%);margin:0 0 28px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(18,26,46,.7);color:var(--star-300);font-size:14px;line-height:22px;text-decoration:none}
+.home-news:hover{border-color:var(--nebula);color:var(--star-50)}
+.home-news .hn-tag{color:var(--nebula);font-weight:600}
+.home-news .hn-date{color:var(--star-50);font-weight:600;white-space:nowrap}
+.home-news .arr{color:var(--nebula)}
+@media (max-width:640px){.home-news{flex-wrap:wrap;text-align:center;border-radius:12px;gap:4px 10px}}

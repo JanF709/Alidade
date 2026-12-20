@@ -40,6 +40,9 @@ NEWS = [
   ["The alidade.info website goes live."]),
 ]
 
+# Na stránce je vidět jen SHOWN nejnovějších záznamů, starší jsou pod rozbalovacím „Starší novinky“ (Honza 20.12.2026).
+SHOWN = 5
+
 MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 def fdate(iso, lang):
     y, m, d = (int(x) for x in iso.split("-"))
@@ -56,13 +59,13 @@ S = {
 "cs": dict(
  title="Novinky – Alidade",
  desc="Co je v Alidade a na webu nového: vydané verze System Setupu, sady INDI, firmwaru a nové stránky.",
- label="Novinky", h1="Novinky",
+ label="Novinky", h1="Novinky", older="Starší novinky",
  lead="Co je nového v Alidade a na webu, nejnovější nahoře. Co teprve připravujeme, najdete na stránce {status}.",
 ),
 "en": dict(
  title="What's new – Alidade",
  desc="What is new in Alidade and on the website: released versions of System Setup, the INDI set, firmware and new pages.",
- label="What's new", h1="What's new",
+ label="What's new", h1="What's new", older="Older news",
  lead="What is new in Alidade and on the website, latest first. What we are still preparing is on the {status} page.",
 ),
 }
@@ -73,13 +76,15 @@ def link(lang, txt):
     return txt
 
 def page(lang, t):
-    items = ""
-    for iso, cs, en in NEWS:
+    items = ""; older = ""
+    for i, (iso, cs, en) in enumerate(NEWS):
         txts = cs if lang == "cs" else en
         if lang == "cs": txts = nbsp(txts)
         txts = keep(txts)
         body = "".join(f"<p>{link(lang, x)}</p>" for x in txts)
-        items += f'<li class="nw-item"><time datetime="{iso}">{fdate(iso, lang)}</time><div class="nw-body">{body}</div></li>\n'
+        li = f'<li class="nw-item"><time datetime="{iso}">{fdate(iso, lang)}</time><div class="nw-body">{body}</div></li>\n'
+        if i < SHOWN: items += li
+        else: older += li
     return head(lang, "news", t["title"], t["desc"]) + header(lang, "news") + f'''<main class="page dl nw">
   <section class="section">
     <p class="label">{t["label"]}</p>
@@ -87,6 +92,7 @@ def page(lang, t):
     <p class="lead">{link(lang, t["lead"])}</p>
     <ol class="nw-list">
 {items}    </ol>
+    {f'<details class="nw-older"><summary>{t["older"]}</summary><ol class="nw-list">{older}</ol></details>' if older else ''}
   </section>
 </main>
 ''' + foot()

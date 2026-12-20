@@ -511,7 +511,7 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 
 /* Novinky (gen_news.py) */
 .nw-list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;border-left:1.5px solid var(--line)}
-.nw-item{position:relative;display:grid;grid-template-columns:150px 1fr;gap:16px;padding:0 0 24px 24px}
+.nw-item{position:relative;display:grid;grid-template-columns:176px 1fr;gap:16px;padding:0 0 24px 24px}
 .nw-item::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--nebula);box-shadow:0 0 0 3px var(--space-900)}
 .nw-item time{font-family:var(--font-display);font-weight:600;color:var(--nebula);white-space:nowrap}
 .nw-body p{margin:0 0 6px;max-width:68ch;text-wrap:pretty}
@@ -521,3 +521,12 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .ab-grid{margin-top:24px}
 .ab-sec p{max-width:68ch;text-wrap:pretty}
 .ab .pv-body{padding-top:40px}
+.nw-older{margin-top:8px}
+.nw-older summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:600;color:var(--star-50)}
+.nw-older summary:hover{border-color:var(--nebula)}
+.nw-older summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.nw-older[open] summary{margin-bottom:8px}
+.nw-older .nw-list{margin-top:16px}
+.nw-older summary::-webkit-details-marker{display:none}
+.nw-older summary::after{content:"";width:8px;height:8px;margin-left:12px;border-right:2px solid var(--nebula);border-bottom:2px solid var(--nebula);transform:translateY(-2px) rotate(45deg)}
+.nw-older[open] summary::after{transform:translateY(2px) rotate(-135deg)}
