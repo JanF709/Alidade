@@ -10,8 +10,10 @@ from gen_download import keep
 # (datum ISO, [texty CS], [texty EN]); odkazy jako značky {dl} {vote} {fw} {reg} {sup} {inst} {status}
 NEWS = [
  ("2026-12-20",
-  ["Nový ZIP System Setupu: instalace měří rychlost a stabilitu internetu jen jednou. {dl}"],
-  ["New System Setup ZIP: the installation measures internet speed and stability only once. {dl}"]),
+  ["Nový ZIP System Setupu s programem Alidade Update 0.10.8: při instalaci sady INDI ukazuje uplynulý čas a upozorní, že instalace trvá několik minut. Opravené anglické texty. {dl}",
+   "Instalace System Setupu měří rychlost a stabilitu internetu jen jednou."],
+  ["New System Setup ZIP with Alidade Update 0.10.8: while installing the INDI set it shows the elapsed time and warns that the installation takes several minutes. English texts fixed. {dl}",
+   "The System Setup installation measures internet speed and stability only once."]),
  ("2026-12-19",
   ["System Setup 0.8.53 instaluje ovladače všech podporovaných kamer vždy, bez ptaní. Program Alidade Update 0.10.3 má opravené anglické texty. {dl}",
    "Sada INDI 2.2.3 pro Rock Pi 4 ke stažení. Sadu pro Raspberry Pi 5 ještě testujeme. {dl}"],
