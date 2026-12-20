@@ -56,7 +56,7 @@ S = {
     ("system-setup", "setup", "System Setup", "Připraví desku jedním průvodcem: nainstaluje INDI s ovladači, PHD2, plate solving Watney a vzdálenou plochu. Na konci ukáže souhrn a další kroky.", False),
     ("udev", "usb", "Průvodce připojením zařízení", "Montáž, ostření i kamery přiřadí podle sériového čísla nebo výrobce. Programy je pak najdou vždy pod stejným jménem, ať jsou zapojené do kteréhokoli USB portu.", False),
     ("pruvodce-fotoaparatu", "camera", "Průvodce fotoaparátem", "Tři krátké testy: zjištění těla, zkušební snímek a dlouhá expozice. Výsledkem je profil fotoaparátu, se kterým počítají další programy.", False),
-    ("vzhled", "moon", "Vzhled pro noc", "Všechna okna mají společný vzhled ve třech variantách: Noc, Světlý a Noční vidění. Přepíná se na jednom místě pro všechny programy.", False),
+    ("vzhled", "moon", "Vzhled pro noc", "Všechna okna mají společný vzhled ve třech variantách: Noc, Světlý a Noční vidění. Přepíná se na jednom místě pro všechny programy, stejně jako jazyk: čeština, nebo angličtina.", False),
   ]),
   ("mount", "02", "Montáž a cíl", "Montáž ovládáte prstem a na cíl najedete přesně podle hvězd.", "Přímá podpora montáží Sky-Watcher přes ovladač EQMod. Používáte jinou montáž? {vote}.", [
     ("montaz", "mount", "Ovládání montáže", "Velká tlačítka pro tablet i telefon: držíte a montáž jede, pustíte a stojí. Vypadlo spojení při přejezdu? Bezpečnostní pojistka montáž zastaví.\n\nProgram montáž sám připojí, zjistí rychlost komunikace a nastaví polohu a čas, do nastavení INDI nemusíte.", False),
@@ -106,7 +106,7 @@ S = {
     ("system-setup", "setup", "System Setup", "Prepares the board in one wizard: installs INDI with drivers, PHD2, Watney plate solving and remote desktop. At the end it shows a summary and the next steps.", False),
     ("udev", "usb", "Device connection wizard", "Assigns the mount, focuser and cameras by serial number or manufacturer. Programs then always find them under the same name, whichever USB port they are plugged into.", False),
     ("pruvodce-fotoaparatu", "camera", "Camera wizard", "Three short tests: detecting the body, a test frame and a long exposure. The result is a camera profile that the other programs rely on.", False),
-    ("vzhled", "moon", "Night look", "All windows share one look in three variants: Night, Light and Night vision. You switch it in one place for every program.", False),
+    ("vzhled", "moon", "Night look", "All windows share one look in three variants: Night, Light and Night vision. You switch it in one place for every program, together with the language: Czech or English.", False),
   ]),
   ("mount", "02", "Mount and target", "Control the mount with your finger and land precisely on target, guided by the stars.", "Direct support for Sky-Watcher mounts through the EQMod driver. Using a different mount? {vote}.", [
     ("montaz", "mount", "Mount control", "Large buttons for tablet and phone: hold and the mount moves, let go and it stops. Connection lost during a slew? A safety guard stops the mount.\n\nThe program connects the mount itself, detects the baud rate and sets location and time, so you never need to touch the INDI settings.", False),
