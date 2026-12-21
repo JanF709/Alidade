@@ -24,8 +24,8 @@ S = {
 "cs": dict(
  title="Alidade – software pro astrofotografii na Rock Pi a Raspberry Pi",
  desc="Alidade – software pro kompletní řízení astrofotografické sestavy na Rock Pi 4A a Raspberry Pi 5. Montáž, fotoaparát, pointaci i ostření ovládáte z tabletu.",
- claim="Od astrofotografa pro astrofotografy", sub="Kompletní řízení vaší astrofotografické sestavy",
- intro="Alidade je sada programů pro malý počítač přímo na sestavě. Montáž, fotoaparát, pointaci i ostření ovládáte z tabletu, celou noc a bez notebooku.",
+ claim="Od astrofotografa pro astrofotografy", sub="Montáž, fotoaparát, pointace i ostření z tabletu – celou noc a bez notebooku.",
+ intro="Alidade je sada programů pro minipočítač na dalekohledu. Obsahuje jen to, co při focení skutečně využijete, vše důkladně otestované.",
  intro2="Klademe důraz na jednoduchost: do Alidade dáváme jen funkce, které při focení opravdu použijete. Žádné zbytečnosti, vše důkladně testujeme.",
  badge="Ve vývoji • Připravujeme první verzi", news="Novinka",
  note="Web teprve budujeme, další stránky postupně přibývají.",
@@ -36,8 +36,8 @@ S = {
 "en": dict(
  title="Alidade – astrophotography software for Rock Pi and Raspberry Pi",
  desc="Alidade – software for complete control of your astrophotography rig on Rock Pi 4A and Raspberry Pi 5. Control the mount, camera, guiding and focusing from a tablet.",
- claim="By an astrophotographer, for astrophotographers", sub="Complete control of your astrophotography rig",
- intro="Alidade is a suite of programs for a small computer right on your rig. Control the mount, camera, guiding and focusing from a tablet – all night, without a laptop.",
+ claim="By an astrophotographer, for astrophotographers", sub="Mount, camera, guiding and focuser from a tablet – all night, without a laptop.",
+ intro="Alidade is a program suite for a mini computer on your telescope. It contains only what you really use when imaging, all thoroughly tested.",
  intro2="We focus on simplicity: Alidade includes only the features you will actually use when imaging. No clutter, and we test everything thoroughly.",
  badge="In development • First release in preparation", news="News",
  note="This website is still being built; more pages are on the way.",
@@ -100,7 +100,6 @@ def page(lang):
 <p class="claim">{t["claim"]}</p>
 <p class="sub">{t["sub"]}</p>
 <p class="home-intro">{t["intro"]}</p>
-<p class="home-intro home-intro2">{t["intro2"]}</p>
 <span class="badge">{t["badge"]}</span>
 <p class="home-note">{t["note"]}</p>
 <div class="home-ctas">
