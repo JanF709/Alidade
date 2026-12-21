@@ -24,8 +24,8 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-UPDATED = {"cs": "18. 12. 2026", "en": "18 December 2026"}
-UPDATED_ISO = "2026-12-18"
+UPDATED = {"cs": "21. 12. 2026", "en": "21 December 2026"}
+UPDATED_ISO = "2026-12-21"
 
 # Oddíl: (klíč, číslo, nadpis, úvod, [(podnadpis nebo None, [(ikona, nadpis, text)])])
 S = {
@@ -40,7 +40,7 @@ S = {
   ("works", "01", "Funguje", "Vyzkoušeno na vlastní sestavě s deskou Rock Pi 4A a systémem Armbian Xfce. Podrobnosti najdete na stránkách {feat} a {hw}.", "ok", [
    (None, [
     ("board", "Rock Pi 4A s Armbianem Xfce", "Celou noc řídí sestavu s velkou rezervou výkonu: montáž, pointaci, snímání i vzdálenou plochu."),
-    ("mount", "Montáž Sky-Watcher přes EQMod", "Ověřeno na AZ-EQ5 GT připojené USB kabelem do hlavy montáže."),
+    ("mount", "Montáž Sky-Watcher přes EQMod", "Ověřeno na AZ-EQ5 GT připojené USB kabelem do hlavy montáže. EQ6 s kabelem EQDIR se připojí a hlásí, přejezdy ještě vyzkoušíme."),
     ("guide", "Pointace v PHD2", "Korekce jdou do montáže přes INDI, kabel ST4 není potřeba. Pointační kamera QHY5-II-M."),
     ("dither", "Dithering", "Snímač po nastaveném počtu snímků posune pole o pár pixelů a počká, až se pointace ustálí."),
     ("alarm", "Alarmy pointace", "Ztrátu hvězdy ukáže stavový displej na sestavě."),
@@ -93,7 +93,7 @@ S = {
   ("works", "01", "Works", "Tested on our own rig with a Rock Pi 4A board and Armbian Xfce. See the {feat} and {hw} pages for details.", "ok", [
    (None, [
     ("board", "Rock Pi 4A with Armbian Xfce", "Runs the rig all night with plenty of performance to spare: mount, guiding, capture and remote desktop."),
-    ("mount", "Sky-Watcher mount via EQMod", "Tested on an AZ-EQ5 GT connected by USB cable to the mount head."),
+    ("mount", "Sky-Watcher mount via EQMod", "Tested on an AZ-EQ5 GT connected by USB cable to the mount head. An EQ6 with an EQDIR cable connects and reports its position; slews are still to be tested."),
     ("guide", "Guiding in PHD2", "Corrections go to the mount over INDI; no ST4 cable needed. Guide camera QHY5-II-M."),
     ("dither", "Dithering", "After a set number of frames the capture program shifts the field by a few pixels and waits for guiding to settle."),
     ("alarm", "Guiding alarms", "A lost star is shown on the status display on the rig."),

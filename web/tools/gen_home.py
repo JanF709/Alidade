@@ -14,6 +14,7 @@ def latest(lang):
     """Nejnovější novinka pro pruh na úvodu (Honza 20.12.2026): datum + první věta prvního textu, bez odkazů."""
     iso, cs, en = NEWS[0]
     txt = re.sub(r"\s*\{\w+\}", "", (cs if lang == "cs" else en)[0]).strip()
+    txt = re.split(r"(?<=[a-zá-ž)])\. ", txt, maxsplit=1)[0].rstrip(".") + "."   # jen první věta
     return fdate(iso, lang), (nbsp(txt) if lang == "cs" else txt)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
