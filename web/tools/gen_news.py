@@ -10,8 +10,8 @@ from gen_download import keep
 # (datum ISO, [texty CS], [texty EN]); odkazy jako značky {dl} {vote} {fw} {reg} {sup} {inst} {status}
 NEWS = [
  ("2026-12-21",
-  ["Montáž Sky-Watcher EQ6 s kabelem EQDIR: připojení ověřeno, montáž se hlásí a Ovládání montáže se k ní připojí samo. V Ovládání montáže jsme opravili pojistku pohybu. Přejezdy ještě vyzkoušíme. {hw}"],
-  ["Sky-Watcher EQ6 mount with an EQDIR cable: connection verified, the mount reports its position and Mount control connects to it on its own. We fixed the motion safety in Mount control. Slews are still to be tested. {hw}"]),
+  ["Montáž Sky-Watcher EQ6 s kabelem EQDIR: připojení ověřeno, montáž se hlásí a Ovládání montáže se k ní připojí samo. V Ovládání montáže jsme opravili pojistku pohybu. {hw}"],
+  ["Sky-Watcher EQ6 mount with an EQDIR cable: connection verified, the mount reports its position and Mount control connects to it on its own. We fixed the motion safety in Mount control. {hw}"]),
  ("2026-12-20",
   ["Nový ZIP System Setupu s programem Alidade Update 0.10.8: při instalaci sady INDI ukazuje uplynulý čas a upozorní, že instalace trvá několik minut. Opravené anglické texty. {dl}",
    "Instalace System Setupu měří rychlost a stabilitu internetu jen jednou."],
