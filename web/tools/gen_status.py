@@ -55,6 +55,7 @@ S = {
     ("gamepad", "Gamepad 8BitDo Zero 2", "Montáž i ostření ovládané přes Bluetooth."),
     ("flash", "Záloha snímků na USB", "Snímky z noci zkopíruje na flashku, aby šly pohodlně přenést do počítače."),
     ("key", "Registrace desky", "Registrace přes tento web je zdarma, licenci pro desku posíláme e-mailem."),
+    ("indi", "Novější INDI vedle systémového", "Sada INDI 2.2.3 od Alidade, systémové INDI zůstává jako záložní. Ověřeno na Rock Pi 4 s montáží a pointační kamerou, sadu pro Raspberry Pi 5 ještě testujeme."),
     ("lang", "Anglická verze programů", "Programy Alidade jsou v češtině i angličtině. Pokud v překladu najdete chybu, klidně nám napište na {mail}."),
    ]),
   ]),
@@ -68,7 +69,6 @@ S = {
     ("motor", "Jednotka ostření s ESP32-C3", "Nová verze naší jednotky s firmwarem, který nahrajete ze stránky Firmware focuseru. Pro motor 28BYJ-48 (ULN2003) i silnější NEMA17 (DRV8825), obě varianty ještě ladíme."),
     ("camera", "Novější fotoaparáty Canon (CR3)", "Soubory CR3 novějších těl včetně řady R programy umí. Vyzkoušeli jsme je na vzorových snímcích, se skutečným tělem zatím ne."),
     ("layers", "Kombinace profilů", "Prokládání snímků z více profilů snímání po kolech. Pod oblohou zatím nevyzkoušené."),
-    ("indi", "Novější INDI vedle systémového", "Sada novějšího INDI od Alidade, systémové INDI zůstává jako záložní. Vyzkoušeno s montáží a pointační kamerou."),
    ]),
   ]),
   ("planned", "03", "Chystáme", "Máme jasný záměr, termín zatím neuvádíme.", "plan", [
@@ -108,6 +108,7 @@ S = {
     ("gamepad", "8BitDo Zero 2 gamepad", "Mount and focuser controlled over Bluetooth."),
     ("flash", "Frame backup to USB", "Copies the night\'s frames to a USB stick so you can easily move them to a computer."),
     ("key", "Board registration", "Registration through this website is free; we email the licence for your board."),
+    ("indi", "Newer INDI alongside the system one", "Alidade's INDI 2.2.3 set, with the system INDI kept as a fallback. Tested on the Rock Pi 4 with the mount and the guide camera; the set for Raspberry Pi 5 is still being tested."),
     ("lang", "English version of the programs", "The Alidade programs are available in Czech and English. If you find a translation error, feel free to write to us at {mail}."),
    ]),
   ]),
@@ -121,7 +122,6 @@ S = {
     ("motor", "Focuser unit with ESP32-C3", "A new version of our unit, with firmware you can install from the Focuser firmware page. For the 28BYJ-48 motor (ULN2003) and the stronger NEMA17 (DRV8825); we are still fine-tuning both."),
     ("camera", "Newer Canon cameras (CR3)", "The programs handle CR3 files from newer bodies, including the R series. Tested on sample frames; not yet with a real body."),
     ("layers", "Profile combinations", "Interleaving frames from several capture profiles in rounds. Not yet tested under the sky."),
-    ("indi", "Newer INDI alongside the system one", "Alidade's set of newer INDI, with the system INDI kept as a fallback. Tested with the mount and the guide camera."),
    ]),
   ]),
   ("planned", "03", "Planned", "We have a clear intention, but no date yet.", "plan", [
