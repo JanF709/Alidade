@@ -1,6 +1,7 @@
 """Stránka Funkce (public/{en,cs}/features/). Texty CS/EN jsou tady, HTML se generuje:
     python3 web/tools/gen_features.py
-Snímky oken: public/img/features/<klíč>.png — když soubor chybí, karta ukáže ikonu."""
+Snímky oken: public/img/features/<klíč>.png — když soubor chybí, karta ukáže ikonu.
+Anglická stránka bere public/img/features/en/<klíč>.png, když existuje (jinak český)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC, vote_a
@@ -149,11 +150,14 @@ S = {
 def card(c, t):
     img, ic, h, txt, dev = c
     path = os.path.join(IMG, img + ".png")
+    sub = ""
+    if t is S["en"] and os.path.exists(os.path.join(IMG, "en", img + ".png")):   # anglický snímek okna, jinak český (Honza 22.12.2026)
+        sub = "en/"; path = os.path.join(IMG, "en", img + ".png")
     if os.path.exists(path):
         import hashlib
         v = hashlib.md5(open(path, "rb").read()).hexdigest()[:8]   # verze v adrese: nový obrázek = nová adresa (žádná stará kopie z mezipaměti)
         cls = "shot zoom photo" if img in PHOTOS else "shot zoom"
-        shot = f'<a class="{cls}" href="/img/features/{img}.png?v={v}"><img src="/img/features/{img}.png?v={v}" alt="{h}" loading="lazy"></a>'
+        shot = f'<a class="{cls}" href="/img/features/{sub}{img}.png?v={v}"><img src="/img/features/{sub}{img}.png?v={v}" alt="{h}" loading="lazy"></a>'
     else:
         shot = f'<div class="shot ph">{svg(ic)}</div>'
     badge = f'<span class="dev">{t["dev"]}</span>' if dev else ''
