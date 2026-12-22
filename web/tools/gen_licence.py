@@ -9,9 +9,12 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write
 
-UPDATED = {"cs": "20. 12. 2026", "en": "20 December 2026"}
-UPDATED_ISO = "2026-12-20"
+UPDATED = {"cs": "22. 12. 2026", "en": "22 December 2026"}
+UPDATED_ISO = "2026-12-22"
 INFO = '<a href="mailto:info@alidade.info">info@alidade.info</a>'
+# odkazy jen přes značky — nbsp() by v češtině dala pevnou mezeru i do „<a href“
+NGC = '<a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a>'
+CCBYSA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'
 
 S = {
 "cs": dict(
@@ -37,7 +40,8 @@ S = {
     "Nastavení programů si samozřejmě měnit můžete."]),
   ("Cizí programy", [
     "INDI, PHD2, EqmodGui, Watney a další programy, které System Setup instaluje, nejsou součástí Alidade. Řídí se vlastními licencemi (např. GNU GPL, LGPL nebo BSD) a tato licence je nijak neomezuje.",
-    "Jejich přehled najdete na desce v programu Credits &amp; Licences (Autoři a licence) a ve složce licence v ZIPu System Setupu."]),
+    "Jejich přehled najdete na desce v programu Credits &amp; Licences (Autoři a licence) a ve složce licence v ZIPu System Setupu.",
+    "Katalog objektů v Ovládání montáže vychází z databáze {ngc} (Mattia Verga), licence {ccbysa}, upraveno. Upravený katalog je pod stejnou licencí."]),
   ("Bez záruky", [
     "Alidade poskytujeme tak, jak je, bez záruky. Programy ovládají montáž, ostření a fotoaparát. Používání je na vaše riziko a za škody na vybavení ani za ztrátu dat neodpovídáme."]),
   ("Osobní údaje", [
@@ -73,7 +77,8 @@ S = {
     "You are of course free to change the program settings."]),
   ("Third-party programs", [
     "INDI, PHD2, EqmodGui, Watney and the other programs installed by System Setup are not part of Alidade. They are covered by their own licences (e.g. GNU GPL, LGPL or BSD), and this licence does not restrict them in any way.",
-    "You will find an overview on the board in Credits &amp; Licences and in the licence folder in the System Setup ZIP."]),
+    "You will find an overview on the board in Credits &amp; Licences and in the licence folder in the System Setup ZIP.",
+    "The object catalogue in Mount Control is based on the {ngc} database (Mattia Verga), licensed under {ccbysa}, modified. The modified catalogue is under the same licence."]),
   ("No warranty", [
     "Alidade is provided as is, without warranty. The programs control the mount, the focuser and the camera. You use them at your own risk, and we are not liable for damage to equipment or loss of data."]),
   ("Personal data", [
@@ -96,7 +101,8 @@ def page(lang, t):
     secs = (secs.replace("{info}", INFO)
                 .replace("{reg}", f'<a href="/{lang}/register/">{t["reg_name"]}</a>')
                 .replace("{dl}", f'<a href="/{lang}/download/">{t["dl_name"]}</a>')
-                .replace("{priv}", f'<a href="/{lang}/privacy/">{t["priv_name"]}</a>'))
+                .replace("{priv}", f'<a href="/{lang}/privacy/">{t["priv_name"]}</a>')
+                .replace("{ngc}", NGC).replace("{ccbysa}", CCBYSA))
     return head(lang, "licence", t["title"], t["desc"]) + header(lang, "licence") + f'''<main class="page pv">
   <section class="section">
     <p class="label">{t["label"]}</p>
