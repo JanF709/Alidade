@@ -48,7 +48,7 @@ S = {
  label="Hardware", h1="Co Alidade potřebuje",
  lead="Místo notebooku na stolku stačí malý počítač připevněný přímo na dalekohledu. Zařízení k němu vedou krátké kabely a celou sestavu ovládáte z tabletu nebo telefonu.",
  note="Vše na této stránce jsme ověřili na vlastní sestavě. Co teprve zkoušíme, má štítek Ve vývoji. Stránku průběžně doplňujeme.",
- dev="Ve vývoji", prev="Předchozí", next="Další", n="04",
+ dev="Ve vývoji", prev="Předchozí", next="Další", n="05",
  s1=("pc", "01", "Řídicí počítač", "Jednodeskový počítač s Linuxem, uložený v krabičce na montáži.", [
    ("rockpi", "board", "Rock Pi 4A", "Doporučená a ověřená deska. Systém Armbian Xfce běží z modulu eMMC, snímky se ukládají na disk NVMe.\n\nRock Pi 4A nemá vestavěnou WiFi ani Bluetooth, obojí řeší malé USB moduly.", False),
    ("rpi5", "board", "Raspberry Pi 5", "Systém Raspberry Pi OS (64bit). Instalace i programy Alidade už fungují, zapojení v krabičce, displej a napájení teprve ověřujeme.\n\nVestavěná WiFi může být v kovové krabičce stíněná, pak pomůže USB modul.", True),
@@ -59,7 +59,10 @@ S = {
    ("power", "Napájení", "Rock Pi napájíme z autobaterie přes měnič na 9 V do USB-C. Raspberry Pi 5 potřebuje 5 V s velkým odběrem, tedy jiný měnič, třeba ve formě rozšiřující desky (HAT).", False),
    ("clock", "Hodiny s baterií (RTC)", "Bez internetu zajišťuje správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032. Raspberry Pi 5: s nabíjecím článkem jde zapnout nabíjení, s běžným ho nechte vypnuté (program RTC kontrola).", False),
  ],
- s2=("devices", "02", "Podporovaná zařízení", "Co jsme vyzkoušeli pod oblohou a co připravujeme.", [
+ sbox=("box", "02", "Krabička", "Jak může hotový počítač na montáži vypadat.",
+   "Návrh", "Rock Pi 4A s diskem NVMe v hliníkové krabičce Hammond 1455N1602. Čela navrhujeme pro 3D tisk.\n\nVpředu je displej OLED, síť, USB, vypínač a vstup napájení. Vzadu konektory GX12, ze kterých napájíte zařízení na montáži. Krabičku teprve stavíme, návrh se ještě může změnit.",
+   ("Krabička zepředu", "Krabička zezadu s konektory GX12", "Uvnitř: Rock Pi 4A s rozšiřující deskou pro disk NVMe")),
+ s2=("devices", "03", "Podporovaná zařízení", "Co jsme vyzkoušeli pod oblohou a co připravujeme.", [
    ("montaz", "mount", "Montáže Sky-Watcher", "Ovladač EQMod, připojení USB kabelem do hlavy montáže nebo kabelem EQMOD (EQDIR, TTL 5 V, ne RS-232), bez ručního ovladače. Rychlost komunikace program zjistí sám.\n\nOvěřeno na AZ-EQ5 GT (USB v hlavě montáže) a EQ6 (kabel EQDIR).", False),
    ("canon", "camera", "Fotoaparáty Canon EOS", "Snímač Alidade ovládá fotoaparát přímo, bez INDI. Pro každé tělo vytvoří profil Průvodce fotoaparátem.\n\nPodporu souborů CR3 novějších těl včetně řady R připravujeme, zatím je vyzkoušená na vzorových snímcích. Pokud jste majitelem těla s CR3, dejte nám vědět.", False),
    ("pointace", "guide", "Pointační kamera a PHD2", "Pointace běží v PHD2 s kamerami, které podporuje INDI. Ověřili jsme ji s kamerou QHY5-II-M.\n\nKorekce jdou do montáže přes INDI, kabel ST4 není potřeba.", False),
@@ -71,7 +74,7 @@ S = {
    ("cmos", "cmos", "Astrokamery CMOS", "Podporu chlazených astrokamer přes INDI připravujeme.", True),
  ]),
  vote_note="Podporujeme montáže Sky-Watcher přes ovladač EQMod a ostření s protokolem Moonlite. Používáte jiné zařízení? {vote}.",
- s3=("wiring", "03", "Zapojení", "Zde je doporučené zapojení."),
+ s3=("wiring", "04", "Zapojení", "Zde je doporučené zapojení."),
  dia=dict(bat="Autobaterie", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Fotoaparát", mount="Montáž", hub="Napájený USB hub",
           guide="Pointační kamera", foc="Ostření", pm="PoleMaster", wifi="WiFi modul", tab="Tablet / telefon", oled="Displej OLED",
           nvme="Disk NVMe", gp="pro gamepad", bt="Bluetooth adaptér", pwr="napájení"),
@@ -82,7 +85,7 @@ S = {
    ("hub", "Ostatní do napájeného hubu", "Pointační kamera, ostření, PoleMaster a Bluetooth adaptér pro gamepad. Hub bez vlastního napájení nestačí: napětí na USB klesne a zařízení vypadávají.", False),
    ("nowifi", "Výjimka: WiFi modul přímo do USB2", "Tady na portu opravdu záleží. V USB3 ho ruší provoz na sběrnici a spojení slábne v pásmu 2,4 i 5\u00a0GHz. Do hubu ho nedávejte, aby se k desce šlo připojit, i když hub nenaběhne.", "warn"),
  ],
- s4=("not-needed", "04", "Co nepotřebujete", "Sestava s Alidade je menší a levnější, než možná čekáte."),
+ s4=("not-needed", "05", "Co nepotřebujete", "Sestava s Alidade je menší a levnější, než možná čekáte."),
  nots=[
    ("no", "Notebook ani licenci Windows", "Řídicí počítač je malá deska se svobodným systémem Linux.", False),
    ("no", "Dlouhé kabely", "Deska je přímo na dalekohledu. Ovládáte ji z tabletu nebo telefonu přes WiFi.", False),
@@ -98,7 +101,7 @@ S = {
  label="Hardware", h1="What Alidade needs",
  lead="Instead of a laptop on a table, a small computer mounted right on the telescope is all it takes. Short cables run to the devices, and you control the whole rig from a tablet or phone.",
  note="Everything on this page has been tested on our own rig. Anything still being tried carries an In development label. We keep adding to this page.",
- dev="In development", prev="Previous", next="Next", n="04",
+ dev="In development", prev="Previous", next="Next", n="05",
  s1=("pc", "01", "Control computer", "A single-board computer running Linux, in a case on the mount.", [
    ("rockpi", "board", "Rock Pi 4A", "The recommended and tested board. Armbian Xfce runs from an eMMC module, and frames are saved to an NVMe drive.\n\nRock Pi 4A has no built-in Wi-Fi or Bluetooth; small USB adapters handle both.", False),
    ("rpi5", "board", "Raspberry Pi 5", "Raspberry Pi OS (64-bit). Installation and the Alidade programs already work; mounting in a case, the display and power are still being tested.\n\nBuilt-in Wi-Fi can be shielded by a metal case; a USB adapter then helps.", True),
@@ -109,7 +112,10 @@ S = {
    ("power", "Power", "We power the Rock Pi from a car battery through a 9 V converter into USB-C. Raspberry Pi 5 needs 5 V at a high current, so a different converter, for example as an expansion board (HAT).", False),
    ("clock", "Battery-backed clock (RTC)", "Without internet, only the clock battery ensures the correct time. With the wrong time, the mount misses the target. Rock Pi 4A: CR2032 cell. Raspberry Pi 5: with a rechargeable cell you can turn charging on, with an ordinary one keep it off (RTC check program).", False),
  ],
- s2=("devices", "02", "Supported devices", "What we have tested under the sky and what is in preparation.", [
+ sbox=("box", "02", "Enclosure", "What the finished computer on the mount can look like.",
+   "Design", "Rock Pi 4A with an NVMe drive in a Hammond 1455N1602 aluminium enclosure. We design the end panels for 3D printing.\n\nThe front has an OLED display, network, USB, a power switch and the power input. The back has GX12 connectors that power the devices on the mount. We are still building the enclosure, so the design may change.",
+   ("Enclosure from the front", "Enclosure from the back with GX12 connectors", "Inside: Rock Pi 4A with the expansion board for an NVMe drive")),
+ s2=("devices", "03", "Supported devices", "What we have tested under the sky and what is in preparation.", [
    ("montaz", "mount", "Sky-Watcher mounts", "The EQMod driver, connected by a USB cable into the mount head or by an EQMOD cable (EQDIR, 5 V TTL, not RS-232), no hand controller. The program detects the baud rate itself.\n\nTested on the AZ-EQ5 GT (USB in the mount head) and the EQ6 (EQDIR cable).", False),
    ("canon", "camera", "Canon EOS cameras", "The Alidade capture program drives the camera directly, without INDI. The camera wizard creates a profile for each body.\n\nSupport for CR3 files from newer bodies, including the R series, is in preparation and so far tested on sample frames. If you own a body that shoots CR3, let us know.", False),
    ("pointace", "guide", "Guide camera and PHD2", "Guiding runs in PHD2 with cameras supported by INDI. We have tested it with a QHY5-II-M.\n\nCorrections go to the mount via INDI, so no ST4 cable is needed.", False),
@@ -121,7 +127,7 @@ S = {
    ("cmos", "cmos", "CMOS astro cameras", "Support for cooled astro cameras via INDI is in preparation.", True),
  ]),
  vote_note="We support Sky-Watcher mounts through the EQMod driver and focusers using the Moonlite protocol. Using a different device? {vote}.",
- s3=("wiring", "03", "Connections", "Here is the recommended layout."),
+ s3=("wiring", "04", "Connections", "Here is the recommended layout."),
  dia=dict(bat="Car battery", board1="Rock Pi 4A", board2="Raspberry Pi 5", cam="Camera", mount="Mount", hub="Powered USB hub",
           guide="Guide camera", foc="Focuser", pm="PoleMaster", wifi="Wi-Fi adapter", tab="Tablet / phone", oled="OLED display",
           nvme="NVMe drive", gp="for the gamepad", bt="Bluetooth adapter", pwr="power"),
@@ -132,7 +138,7 @@ S = {
    ("hub", "Everything else into a powered hub", "The guide camera, focuser, PoleMaster and the Bluetooth adapter for the gamepad. A hub without its own power supply is not enough: the USB voltage drops and devices disconnect.", False),
    ("nowifi", "Exception: Wi-Fi adapter straight into USB2", "Here the port really matters. In USB3, bus traffic interferes and the link weakens on both 2.4 and 5\u00a0GHz. Keep it out of the hub, so you can still reach the board if the hub fails to start.", "warn"),
  ],
- s4=("not-needed", "04", "What you don't need", "A rig with Alidade is smaller and cheaper than you might expect."),
+ s4=("not-needed", "05", "What you don't need", "A rig with Alidade is smaller and cheaper than you might expect."),
  nots=[
    ("no", "A laptop or a Windows licence", "The control computer is a small board running free Linux.", False),
    ("no", "Long cables", "The board sits right on the telescope. You control it from a tablet or phone over Wi-Fi.", False),
@@ -186,6 +192,23 @@ def gallery(sec, t, after=""):
     <div class="track{' two' if len(cards) == 2 else ''}" tabindex="0" aria-label="{sec[2]}">
       {"".join(fcard(c, t) for c in cards)}
     </div>{after}
+  </section>
+'''
+
+def boxsec(sec, t):
+    key, num, h, intro, badge, txt, alts = sec
+    def img(n, a, cls):
+        p = os.path.join(IMG, f"krabicka-{n}.webp")
+        v = hashlib.md5(open(p, "rb").read()).hexdigest()[:8]
+        src = f"/img/hardware/krabicka-{n}.webp?v={v}"
+        return f'<a class="zoom bx-shot {cls}" href="{src}"><img src="{src}" alt="{a}" loading="lazy"></a>'
+    ps = "".join(f"<p>{x}</p>" for x in txt.split("\n\n"))
+    return f'''  <section class="feat" id="{key}" aria-labelledby="h-{key}">
+    {top(sec, t, False)}
+    <div class="bx-grid">
+      {img("predni", alts[0], "bx-main")}{img("zadni", alts[1], "")}{img("vnitrek", alts[2], "")}
+    </div>
+    <div class="card bx-text"><div><span class="dev">{badge}</span>{ps}</div></div>
   </section>
 '''
 
@@ -252,7 +275,7 @@ def page(lang, t):
     <p class="lead">{t["lead"]}</p>
     <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["note"]}</p></div>
   </section>
-{gallery(t["s1"], t, chr(10) + "    " + grid(t["small"]))}{gallery(t["s2"], t, chr(10) + f'    <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["vote_note"]}</p></div>')}  <section class="feat" id="{s3[0]}" aria-labelledby="h-{s3[0]}">
+{gallery(t["s1"], t, chr(10) + "    " + grid(t["small"]))}{boxsec(t["sbox"], t)}{gallery(t["s2"], t, chr(10) + f'    <div class="card card-accent note"><span class="ico">{svg("info")}</span><p>{t["vote_note"]}</p></div>')}  <section class="feat" id="{s3[0]}" aria-labelledby="h-{s3[0]}">
     {top(s3, t, False)}
     <figure class="figure">
       {diagram(t["dia"])}

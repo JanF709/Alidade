@@ -9,6 +9,9 @@ from gen_download import keep
 
 # (datum ISO, [texty CS], [texty EN]); odkazy jako značky {dl} {vote} {fw} {reg} {sup} {inst} {status}
 NEWS = [
+ ("2026-12-23",
+  ["Na stránce Hardware je návrh krabičky: Rock Pi 4A s diskem NVMe v hliníkové krabičce s čely pro 3D tisk. {hw}"],
+  ["The Hardware page now shows an enclosure design: Rock Pi 4A with an NVMe drive in an aluminium enclosure with 3D-printed end panels. {hw}"]),
  ("2026-12-21",
   ["Montáž Sky-Watcher EQ6 s kabelem EQDIR: připojení ověřeno, montáž se hlásí a Ovládání montáže se k ní připojí samo. V Ovládání montáže jsme opravili pojistku pohybu. {hw}"],
   ["Sky-Watcher EQ6 mount with an EQDIR cable: connection verified, the mount reports its position and Mount control connects to it on its own. We fixed the motion safety in Mount control. {hw}"]),

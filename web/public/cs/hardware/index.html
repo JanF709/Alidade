@@ -35,7 +35,7 @@
   </section>
   <section class="feat gallery" id="pc" aria-labelledby="h-pc">
     <div class="feat-top">
-      <div><p class="label">01 / 04</p><h2 id="h-pc">Řídicí počítač</h2><p class="muted">Jednodeskový počítač s Linuxem, uložený v krabičce na montáži.</p></div>
+      <div><p class="label">01 / 05</p><h2 id="h-pc">Řídicí počítač</h2><p class="muted">Jednodeskový počítač s Linuxem, uložený v krabičce na montáži.</p></div>
       <div class="g-nav"><button class="g-prev" type="button" aria-label="Předchozí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="g-next" type="button" aria-label="Další"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
     <div class="track two" tabindex="0" aria-label="Řídicí počítač">
@@ -79,9 +79,19 @@
 
 S Rock Pi 4A je ověřený Patriot P320. Patriot P310 není podporován: způsobuje zamrznutí systému, které vede k nucenému restartu desky. Jiný disk před použitím vyzkoušejte.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V6M17 8V6M7 13.5h3M15 12v3M13.5 13.5h3"/></svg></span><div><h3>Napájení</h3><p>Rock Pi napájíme z autobaterie přes měnič na 9 V do USB-C. Raspberry Pi 5 potřebuje 5 V s velkým odběrem, tedy jiný měnič, třeba ve formě rozšiřující desky (HAT).</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><h3>Hodiny s baterií (RTC)</h3><p>Bez internetu zajišťuje správný čas jen baterie hodin. Se špatným časem montáž najede mimo cíl. Rock Pi 4A: článek CR2032. Raspberry Pi 5: s nabíjecím článkem jde zapnout nabíjení, s běžným ho nechte vypnuté (program RTC kontrola).</p></div></div></div>
   </section>
+  <section class="feat" id="box" aria-labelledby="h-box">
+    <div class="feat-top">
+      <div><p class="label">02 / 05</p><h2 id="h-box">Krabička</h2><p class="muted">Jak může hotový počítač na montáži vypadat.</p></div>
+      
+    </div>
+    <div class="bx-grid">
+      <a class="zoom bx-shot bx-main" href="/img/hardware/krabicka-predni.webp?v=79a14c2d"><img src="/img/hardware/krabicka-predni.webp?v=79a14c2d" alt="Krabička zepředu" loading="lazy"></a><a class="zoom bx-shot " href="/img/hardware/krabicka-zadni.webp?v=4130b94b"><img src="/img/hardware/krabicka-zadni.webp?v=4130b94b" alt="Krabička zezadu s konektory GX12" loading="lazy"></a><a class="zoom bx-shot " href="/img/hardware/krabicka-vnitrek.webp?v=5718140c"><img src="/img/hardware/krabicka-vnitrek.webp?v=5718140c" alt="Uvnitř: Rock Pi 4A s rozšiřující deskou pro disk NVMe" loading="lazy"></a>
+    </div>
+    <div class="card bx-text"><div><span class="dev">Návrh</span><p>Rock Pi 4A s diskem NVMe v hliníkové krabičce Hammond 1455N1602. Čela navrhujeme pro 3D tisk.</p><p>Vpředu je displej OLED, síť, USB, vypínač a vstup napájení. Vzadu konektory GX12, ze kterých napájíte zařízení na montáži. Krabičku teprve stavíme, návrh se ještě může změnit.</p></div></div>
+  </section>
   <section class="feat gallery" id="devices" aria-labelledby="h-devices">
     <div class="feat-top">
-      <div><p class="label">02 / 04</p><h2 id="h-devices">Podporovaná zařízení</h2><p class="muted">Co jsme vyzkoušeli pod oblohou a co připravujeme.</p></div>
+      <div><p class="label">03 / 05</p><h2 id="h-devices">Podporovaná zařízení</h2><p class="muted">Co jsme vyzkoušeli pod oblohou a co připravujeme.</p></div>
       <div class="g-nav"><button class="g-prev" type="button" aria-label="Předchozí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="g-next" type="button" aria-label="Další"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
     <div class="track" tabindex="0" aria-label="Podporovaná zařízení">
@@ -186,7 +196,7 @@ S Rock Pi 4A je ověřený Patriot P320. Patriot P310 není podporován: způs
   </section>
   <section class="feat" id="wiring" aria-labelledby="h-wiring">
     <div class="feat-top">
-      <div><p class="label">03 / 04</p><h2 id="h-wiring">Zapojení</h2><p class="muted">Zde je doporučené zapojení.</p></div>
+      <div><p class="label">04 / 05</p><h2 id="h-wiring">Zapojení</h2><p class="muted">Zde je doporučené zapojení.</p></div>
       
     </div>
     <figure class="figure">
@@ -197,7 +207,7 @@ S Rock Pi 4A je ověřený Patriot P320. Patriot P310 není podporován: způs
   </section>
   <section class="feat" id="not-needed" aria-labelledby="h-not-needed">
     <div class="feat-top">
-      <div><p class="label">04 / 04</p><h2 id="h-not-needed">Co nepotřebujete</h2><p class="muted">Sestava s Alidade je menší a levnější, než možná čekáte.</p></div>
+      <div><p class="label">05 / 05</p><h2 id="h-not-needed">Co nepotřebujete</h2><p class="muted">Sestava s Alidade je menší a levnější, než možná čekáte.</p></div>
       
     </div>
     <div class="hw-grid cols-2"><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><h3>Notebook ani licenci Windows</h3><p>Řídicí počítač je malá deska se svobodným systémem Linux.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><h3>Dlouhé kabely</h3><p>Deska je přímo na dalekohledu. Ovládáte ji z tabletu nebo telefonu přes WiFi.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><h3>Kabel ST4</h3><p>Pointační korekce posílá PHD2 do montáže přes INDI.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><h3>Ruční ovladač montáže</h3><p>Montáž Sky-Watcher se připojí přímo: USB kabelem do hlavy, nebo kabelem EQMOD, kde port USB chybí. Kdyby vám ruční ovladač přesto chyběl, můžete použít gamepad.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><h3>Internet v terénu</h3><p>Plate solving (určení polohy na obloze podle hvězd ve snímku) i vzdálená plocha fungují v místní síti bez internetu. Když nejste v dosahu žádné známé sítě, deska spustí vlastní WiFi síť a tablet se připojí k ní. Stačí ve WiFi profilech zapnout hlídač WiFi.</p></div></div><div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><div><h3>Monitor a klávesnici</h3><p>Jen při instalaci. Potom desku ovládáte přes vzdálenou plochu (VNC).</p></div></div></div>
