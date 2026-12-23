@@ -532,10 +532,10 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .nw-older[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 /* Hardware – krabička (návrh) */
 .bx-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:32px}
-.bx-shot{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,var(--line) 0%,var(--space-800) 72%);border:1.5px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.bx-shot.bx-main{grid-row:1 / 3;padding:32px}
+.bx-shot{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,var(--line) 0%,var(--space-800) 72%);border:1.5px solid var(--line);border-radius:12px;padding:4px;min-width:0}
+.bx-shot.bx-main{grid-row:1 / 3;padding:12px}
 .bx-shot img{display:block;width:100%;height:auto}
 .bx-shot:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .bx-text{margin-top:16px}
 .bx-text p{margin:12px 0 0;max-width:68ch}
-@media (max-width:640px){.bx-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.bx-shot.bx-main{grid-row:auto;grid-column:1 / 3;padding:16px}}
+@media (max-width:640px){.bx-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.bx-shot.bx-main{grid-row:auto;grid-column:1 / 3;padding:4px}}
