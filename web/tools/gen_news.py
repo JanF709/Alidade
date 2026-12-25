@@ -98,7 +98,7 @@ def page(lang, t):
         li = f'<li class="nw-item"><time datetime="{iso}">{fdate(iso, lang)}</time><div class="nw-body">{body}</div></li>\n'
         if i < SHOWN: items += li
         else: older += li
-    return head(lang, "news", t["title"], t["desc"]) + header(lang, "news") + f'''<main class="page dl nw">
+    return head(lang, "news", t["title"], t["desc"]) + header(lang, "news") + f'''<main class="page dl nwp">
   <section class="section">
     <p class="label">{t["label"]}</p>
     <h1>{t["h1"]}</h1>
