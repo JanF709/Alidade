@@ -9,6 +9,11 @@ from gen_download import keep
 
 # (datum ISO, [texty CS], [texty EN]); odkazy jako značky {dl} {vote} {fw} {reg} {sup} {inst} {status}
 NEWS = [
+ ("2026-12-25",
+  ["Nový ZIP System Setupu s programem Alidade Update 0.10.10. {dl}",
+   "Když se nepodaří stáhnout ovladače kamer, okno už nezůstane viset, a po výpadku proudu při výměně sady INDI se vrátí ta původní."],
+  ["New System Setup ZIP with Alidade Update 0.10.10. {dl}",
+   "The update window no longer hangs when the camera drivers cannot be downloaded, and if the power fails while the INDI set is being replaced, the previous set is restored."]),
  ("2026-12-23",
   ["Na stránce Hardware je návrh krabičky: Rock Pi 4A s diskem NVMe v hliníkové krabičce s čely pro 3D tisk. {hw}"],
   ["The Hardware page now shows an enclosure design: Rock Pi 4A with an NVMe drive in an aluminium enclosure with 3D-printed end panels. {hw}"]),
