@@ -450,7 +450,16 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 .sp-ask .card{max-width:860px}
 /* Samostatná položka menu (Podpora, 11. 12. 2026): na širokém okně jako tlačítko skupiny, v kartě Menu oddělená čarou */
 @media (max-width:1099px){.mainnav .nav-solo{margin-top:8px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:16px}}
-.sp-abroad{display:block;margin-top:12px}
+.sp-pay{margin-top:16px;font-size:15px}
+.sp-pay .sp-abroad{margin:16px 0 0;color:var(--star-50);font-weight:600}
+.sp-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px}
+.sp-k{color:var(--star-300)}
+.sp-copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line-strong);border-radius:6px;background:none;color:var(--star-50);font:600 14px var(--font-sans);cursor:pointer;transition:border-color .2s,background-color .2s}
+.sp-copy[hidden]{display:none}
+@media (max-width:639px){.sp-pay .sp-acc{font-size:13px;white-space:normal}}
+.sp-copy:hover{border-color:var(--nebula);background:var(--nebula-soft)}
+.sp-copy:focus-visible{outline:2px solid var(--nebula);outline-offset:2px}
+.sp-copy.is-ok{border-color:var(--aurora);color:var(--aurora)}
 .sp-acc{font-family:var(--font-mono);color:var(--star-50);white-space:nowrap}
 /* Ke stažení: karta System Setupu (04) */
 .hw-grid.dl-four{grid-template-columns:1fr 1fr}

@@ -53,6 +53,7 @@ S = {
  don_qr_alt="QR platba na dobrovolný příspěvek",
  don_qr_hint="Naskenujte v aplikaci své banky (jen české banky). Částku zvolte sami.",
  don_acc="Číslo účtu", don_abroad="Platba ze zahraničí",
+ don_copy="Kopírovat", don_copied="Zkopírováno", don_copyerr="Nepodařilo se",
  ask_h="Nenašli jste odpověď?",
  ask_p="Napište nám na {mail}. Chybu v programech nahlaste přes stránku {bugs}.",
  n_hw="Hardware", n_status="Stav vývoje", n_testing="Testování", n_bugs="Hlášení chyb", n_reg="Registrace desky", n_priv="Zpracování údajů",
@@ -92,12 +93,14 @@ S = {
  don_qr_alt="QR payment for a voluntary contribution",
  don_qr_hint="Scan it in your banking app (Czech banks). You choose the amount.",
  don_acc="Account number (Czech format)", don_abroad="Payment from abroad",
+ don_copy="Copy", don_copied="Copied", don_copyerr="Copy failed",
  ask_h="Didn't find an answer?",
  ask_p="Write to us at {mail}. Report a bug in the programs through the {bugs} page.",
  n_hw="Hardware", n_status="Development status", n_testing="Testing", n_bugs="Bug reports", n_reg="Register board", n_priv="Data processing",
 ),
 }
 MAIL = "info@alidade.info"
+ICON_COPY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>'
 
 def links(lang, t, s):
     for k, slug in (("hw", "hardware"), ("status", "status"), ("testing", "testing"), ("bugs", "bugs"), ("reg", "register"), ("priv", "privacy")):
@@ -109,7 +112,12 @@ def page(lang, t):
     L = lambda s: links(lang, t, s)
     faq = "".join(f'<div class="card sp-q"><div><h3>{q}</h3><p>{L(a)}</p></div></div>' for q, a in t["faq"])
     if QR:
-        qr = f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}<br>{t["don_acc"]}: <span class="sp-acc">{UCET}</span><span class="sp-abroad">{t["don_abroad"]}:<br>IBAN <span class="sp-acc">{IBAN}</span><br>BIC <span class="sp-acc">{BIC}</span></span></figcaption></figure>'
+        # řádek s údajem a tlačítkem Kopírovat (copy.js); IBAN se kopíruje bez mezer
+        row = lambda name, val: (f'<div class="sp-row"><span class="sp-k">{name}</span><span class="sp-acc">{val}</span>'
+            f'<button type="button" class="sp-copy" hidden data-copy="{val.replace(" ", "")}" data-ok="{t["don_copied"]}" data-err="{t["don_copyerr"]}" aria-label="{t["don_copy"]}: {name}">'
+            f'{ICON_COPY}<span class="cp-t" aria-live="polite">{t["don_copy"]}</span></button></div>')
+        qr = (f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}</figcaption></figure>'
+              f'<div class="sp-pay">{row(t["don_acc"], UCET)}<p class="sp-abroad">{t["don_abroad"]}</p>{row("IBAN", IBAN)}{row("BIC", BIC)}</div>')
     else:
         qr = f'<p class="sp-soon">{t["don_qr_soon"]}</p>'
     sec = lambda n, h, hid: f'<div class="feat-top"><div><p class="label">{n}</p><h2 id="{hid}">{h}</h2></div></div>'
@@ -131,7 +139,7 @@ def page(lang, t):
     <div class="card"><span class="ico">{ICON_MAIL}</span><div><h3>{t["ask_h"]}</h3><p>{L(t["ask_p"])}</p></div></div>
   </section>
 </main>
-''' + foot()
+''' + foot('<script src="/copy.js"></script>\n')
 
 if __name__ == "__main__":
     S["cs"] = nbsp(S["cs"])
