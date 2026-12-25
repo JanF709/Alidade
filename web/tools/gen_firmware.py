@@ -56,7 +56,7 @@ S = {
       "Firmware je určený pro desku ESP32-C3 Super Mini. Jiné čipy než ESP32-C3 nahrávání odmítne.",
       "Při aktualizaci bez Erase device zůstane v desce uložená pozice i nastavení. Se zaškrtnutým Erase device se smažou a focuser je potřeba znovu srovnat.",
       "Okno pro nahrávání je jen v angličtině.",
-      "Firmware je součástí Alidade a pro osobní použití je zdarma. Pokud máte zájem o komerční využití, kontaktujte nás na info@alidade.info."],
+      "Firmware je součástí Alidade a pro osobní použití je zdarma. Pokud máte zájem o komerční využití, kontaktujte nás na {mail}."],
  s3=("wiring", "03", "Zapojení", "Vyberte motor. Firmware pozná variantu při startu podle propojky SEL."),
  tabs=[("stepdir", "NEMA17 + DRV8825"), ("uln", "28BYJ-48 + ULN2003")],
  tab_lbl="Varianta zapojení", hint="Schéma posunete prstem do strany.",
@@ -97,7 +97,7 @@ S = {
       "The firmware is made for the ESP32-C3 Super Mini board. The installer refuses chips other than the ESP32-C3.",
       "When you update without Erase device, the position and settings stored in the board are kept. With Erase device ticked they are deleted and the focuser has to be set up again.",
       "The installation window is in English only.",
-      "The firmware is part of Alidade and is free for personal use. If you are interested in commercial use, please contact us at info@alidade.info."],
+      "The firmware is part of Alidade and is free for personal use. If you are interested in commercial use, please contact us at {mail}."],
  s3=("wiring", "03", "Wiring", "Choose your motor. The firmware detects the variant at start-up from the SEL jumper."),
  tabs=[("stepdir", "NEMA17 + DRV8825"), ("uln", "28BYJ-48 + ULN2003")],
  tab_lbl="Wiring variant", hint="Swipe the diagram sideways.",
@@ -138,6 +138,7 @@ def page(lang, t):
           + "".join(card(*c) for c in t["what"]) + '</div></div>')
     steps = '<ol class="dl-list">' + "".join(f"<li>{x}</li>" for x in t["steps"]) + '</ol>'
     req = '<ul class="in-list">' + "".join(f"<li>{x}</li>" for x in t["req"]) + '</ul>'
+    req = req.replace("{mail}", '<a href="mailto:info@alidade.info">info@alidade.info</a>')   # až po nbsp(), jinak se rozbije <a href
     btn = (f'<esp-web-install-button manifest="{MANIFEST}">'
            f'<button slot="activate" class="btn-primary">{svg("down")}{t["btn"]}</button>'
            f'<p slot="unsupported" class="fw-warn">{t["unsupported"]}</p>'

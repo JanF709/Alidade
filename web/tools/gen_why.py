@@ -43,7 +43,7 @@ T = {
   ],
   h2b="A smaller, simpler rig", pb="The goal: a compact, low-power control computer without long cables.",
   dia=dict(l="Typical setup", r="With Alidade", pc="Laptop / mini PC", lic="+ Windows licence", cam="Camera", mount="Mount", foc="Focuser", guide="Guide camera",
-           pwr="Power hungry", board="Rock Pi / Raspberry Pi", w12=["Low power","Free operating system","Right on the telescope"], tab="Tablet / phone", wifi="Wi-Fi"),
+           pwr="Power hungry", b3=["Higher cost","Suffers in damp and frost"], a3=["Lower cost","Protected in a case"], board="Rock Pi / Raspberry Pi", w12=["Low power","Free operating system","Right on the telescope"], tab="Tablet / phone", wifi="Wi-Fi"),
   cap="Left: a laptop with long cables to every device. Right: a small board on the telescope, controlled wirelessly.",
   ch="Alidade is in development", cp="We prepare and test every version under real skies.", badge="In development",
   home="/en/", other="/cs/why/"),
@@ -69,14 +69,24 @@ T = {
   ],
   h2b="Menší a jednodušší sestava", pb="Cíl: kompaktní řídicí počítač s nízkou spotřebou a bez zbytečně dlouhých kabelů.",
   dia=dict(l="Běžná sestava", r="S Alidade", pc="Notebook / mini PC", lic="+ licence Windows", cam="Fotoaparát", mount="Montáž", foc="Ostření", guide="Pointační kamera",
-           pwr="Vysoká spotřeba", board="Rock Pi / Raspberry Pi", w12=["Malá spotřeba","Systém zdarma","Přímo u dalekohledu"], tab="Tablet / telefon", wifi="WiFi"),
+           pwr="Vysoká spotřeba", b3=["Vyšší cena","Trpí vlhkem a mrazem"], a3=["Nižší cena","Chráněná v krabičce"], board="Rock Pi / Raspberry Pi", w12=["Malá spotřeba","Systém zdarma","Přímo u dalekohledu"], tab="Tablet / telefon", wifi="WiFi"),
   cap="Vlevo: notebook s dlouhými kabely ke každému zařízení. Vpravo: malá deska na dalekohledu ovládaná bezdrátově.",
   ch="Alidade je ve vývoji", cp="Každou verzi připravujeme a testujeme pod skutečnou oblohou.", badge="Ve vývoji",
   home="/cs/", other="/en/why/"),
 }
 
+# Srovnání pod počítačem: spotřeba, cena, odolnost venku (Honza 25. 12. 2026; bez částek, ceny rychle zastarají)
+FACT_ICONS = ('<path class="{c}" d="M3-10l-8 13h6l-3 8 11-13H3l3-8z"/>',                                    # blesk
+              '<path class="{c}" fill-rule="evenodd" d="M0-9a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM-1.4-5h2.8v10h-2.8z"/>',   # mince
+              '<path class="{c}" d="M0-10c5 6 7 8.500 7 12a7 7 0 0 1-14 0c0-3.500 2-6 7-12z"/>')              # kapka
+
+def facts(x, y, cls, texts):
+    return "".join(f'<rect class="box" x="{x}" y="{y+i*38}" width="204" height="32" rx="8"/>'
+                   f'<g transform="translate({x+20} {y+i*38+16})">{FACT_ICONS[i].replace("{c}", cls)}</g>'
+                   f'<text x="{x+38}" y="{y+i*38+21}" style="font-size:13px">{tx}</text>' for i, tx in enumerate(texts))
+
 def diagram(d):
-    # 960 x 360; left half typical, right half Alidade
+    # 960 x 408; left half typical, right half Alidade
     devs = [(d["cam"],70),(d["guide"],140),(d["foc"],210),(d["mount"],280)]
     left = [f'<text class="t t-before" x="24" y="32">{d["l"]}</text>',
             '<rect class="box" x="24" y="110" width="170" height="110" rx="10"/>',
@@ -84,9 +94,7 @@ def diagram(d):
             f'<text x="109" y="246" text-anchor="middle">{d["pc"]}</text>',
             f'<text x="109" y="266" text-anchor="middle" class="bad">{d["lic"]}</text>',
             '<path class="ln" d="M109 276v14"/>',
-            '<rect class="box" x="29" y="290" width="160" height="32" rx="8"/>',
-            '<path class="warn" d="M48 298l-6 11h5l-2 7 9-11h-5l2-7z"/>',
-            f'<text x="116" y="311" text-anchor="middle" style="font-size:13px">{d["pwr"]}</text>']
+            facts(7, 290, "warn", [d["pwr"]] + d["b3"])]
     for name, y in devs:
         left.append(f'<path class="ln" d="M194 165 C 260 165, 260 {y}, 330 {y}"/>')
         left.append(f'<rect class="box" x="330" y="{y-17}" width="126" height="34" rx="8"/>')
@@ -98,10 +106,8 @@ def diagram(d):
              f'<text x="728" y="232" text-anchor="middle">{d["board"]}</text>',
              f'<text x="728" y="252" text-anchor="middle" class="good">{d["w12"][1]}</text>',
              f'<text x="728" y="272" text-anchor="middle" class="good">{d["w12"][2]}</text>',
-             '<path class="ln-a" d="M728 282v10"/>',
-             '<rect class="box" x="648" y="292" width="160" height="32" rx="8"/>',
-             '<path class="hl" transform="translate(619 2)" d="M48 298l-6 11h5l-2 7 9-11h-5l2-7z"/>',
-             f'<text x="735" y="313" text-anchor="middle" style="font-size:13px">{d["w12"][0]}</text>']
+             '<path class="ln-a" d="M728 280v10"/>',
+             facts(626, 290, "hl", [d["w12"][0]] + d["a3"])]
     for i,(name,_) in enumerate(devs):
         y = 84 + i*52
         right.append(f'<rect class="box" x="512" y="{y-16}" width="124" height="32" rx="8"/>')
@@ -114,8 +120,8 @@ def diagram(d):
               '<rect class="hl" x="866" y="152" width="68" height="32" rx="6" opacity=".45"/>',
               '<rect class="hl" x="866" y="194" width="68" height="24" rx="6" opacity=".25"/>',
               f'<text x="900" y="262" text-anchor="middle">{d["tab"]}</text>',
-              '<path d="M490 40v290" stroke="var(--line)" stroke-width="1"/>']
-    return ('<svg class="dia" viewBox="0 0 960 345" role="img" aria-label="' + d["l"] + ' / ' + d["r"] + '">' + "".join(left+right) + '</svg>')
+              '<path d="M490 40v360" stroke="var(--line)" stroke-width="1"/>']
+    return ('<svg class="dia" viewBox="0 0 960 408" role="img" aria-label="' + d["l"] + ' / ' + d["r"] + '">' + "".join(left+right) + '</svg>')
 
 def page(lang, t):
     rows = []

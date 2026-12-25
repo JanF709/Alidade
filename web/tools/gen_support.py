@@ -9,6 +9,8 @@ from common import head, header, foot, nbsp, write
 
 QR = "/img/support/qr-podpora.png?v=4bc40f34a9"   # QR Platba (SPD) bez částky, zpráva PRISPEVEK NA VYVOJ ALIDADE (11.12.2026)
 UCET = "154605897/0600"
+IBAN = "CZ05 0600 0000 0001 5460 5897"   # pro platby ze zahraničí (25. 12. 2026); BIC podle číselníku ČNB
+BIC = "AGBACZPP"
 
 def _svg(d): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 ICON_HEART = _svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')
@@ -30,7 +32,7 @@ S = {
   ("Proč neuvádíte termíny?",
    "Každou funkci nejdřív ověřujeme na vlastní sestavě, často pod oblohou, a to záleží na počasí. Funkci vydáme, až spolehlivě funguje. Co je hotové a co ladíme, ukazuje stránka {status}."),
   ("Kdy bude další kolo testování?",
-   "Přihlášky jsou teď uzavřené. Další kolo oznámíme na stránce {testing}."),
+   "Přihlášky jsou nyní uzavřené. Další kolo oznámíme na stránce {testing}."),
   ("Proč Alidade nenastaví všechno za vás, třeba velikost ikon?",
    "Do systému zasahujeme co nejméně a nastavujeme jen to, co sestava nutně potřebuje. Vzhled plochy necháváme na vás. Ikonám na ploše doporučujeme velikost 44 (na Rock Pi 4A: Nastavení → Plocha → Velikost ikon)."),
   ("Plánujete podporu dalších zařízení?",
@@ -49,8 +51,8 @@ S = {
  don_card_p="Vývoj ale zabral stovky hodin. Dobrovolný příspěvek nás potěší, motivuje do další práce a pomůže pokrýt provoz webu. I malý příspěvek na kávu se při probdělých nocích pod hvězdami hodí.",
  don_qr_soon="QR platbu sem brzy doplníme.",
  don_qr_alt="QR platba na dobrovolný příspěvek",
- don_qr_hint="Naskenujte v aplikaci své banky. Částku zvolte sami.",
- don_acc="Číslo účtu",
+ don_qr_hint="Naskenujte v aplikaci své banky (jen české banky). Částku zvolte sami.",
+ don_acc="Číslo účtu", don_abroad="Platba ze zahraničí",
  ask_h="Nenašli jste odpověď?",
  ask_p="Napište nám na {mail}. Chybu v programech nahlaste přes stránku {bugs}.",
  n_hw="Hardware", n_status="Stav vývoje", n_testing="Testování", n_bugs="Hlášení chyb", n_reg="Registrace desky", n_priv="Zpracování údajů",
@@ -89,7 +91,7 @@ S = {
  don_qr_soon="We will add the QR payment here soon.",
  don_qr_alt="QR payment for a voluntary contribution",
  don_qr_hint="Scan it in your banking app (Czech banks). You choose the amount.",
- don_acc="Account number",
+ don_acc="Account number (Czech format)", don_abroad="Payment from abroad",
  ask_h="Didn't find an answer?",
  ask_p="Write to us at {mail}. Report a bug in the programs through the {bugs} page.",
  n_hw="Hardware", n_status="Development status", n_testing="Testing", n_bugs="Bug reports", n_reg="Register board", n_priv="Data processing",
@@ -107,7 +109,7 @@ def page(lang, t):
     L = lambda s: links(lang, t, s)
     faq = "".join(f'<div class="card sp-q"><div><h3>{q}</h3><p>{L(a)}</p></div></div>' for q, a in t["faq"])
     if QR:
-        qr = f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}<br>{t["don_acc"]}: <span class="sp-acc">{UCET}</span></figcaption></figure>'
+        qr = f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}<br>{t["don_acc"]}: <span class="sp-acc">{UCET}</span><span class="sp-abroad">{t["don_abroad"]}:<br>IBAN <span class="sp-acc">{IBAN}</span><br>BIC <span class="sp-acc">{BIC}</span></span></figcaption></figure>'
     else:
         qr = f'<p class="sp-soon">{t["don_qr_soon"]}</p>'
     sec = lambda n, h, hid: f'<div class="feat-top"><div><p class="label">{n}</p><h2 id="{hid}">{h}</h2></div></div>'

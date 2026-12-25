@@ -11,9 +11,9 @@ from gen_download import keep
 NEWS = [
  ("2026-12-25",
   ["Nový ZIP System Setupu s programem Alidade Update 0.10.10. {dl}",
-   "Když se nepodaří stáhnout ovladače kamer, okno už nezůstane viset, a po výpadku proudu při výměně sady INDI se vrátí ta původní."],
+   "Když se nepodaří stáhnout ovladače kamer, okno aktualizace už nezůstane viset. Když deska při výměně sady INDI ztratí napájení, stačí instalaci sady spustit znovu."],
   ["New System Setup ZIP with Alidade Update 0.10.10. {dl}",
-   "The update window no longer hangs when the camera drivers cannot be downloaded, and if the power fails while the INDI set is being replaced, the previous set is restored."]),
+   "The update window no longer hangs when the camera drivers cannot be downloaded. If the board loses power while the INDI set is being replaced, just run the set installation again."]),
  ("2026-12-23",
   ["Na stránce Hardware je návrh krabičky: Rock Pi 4A s diskem NVMe v hliníkové krabičce s čely pro 3D tisk. {hw}"],
   ["The Hardware page now shows an enclosure design: Rock Pi 4A with an NVMe drive in an aluminium enclosure with 3D-printed end panels. {hw}"]),
@@ -73,13 +73,13 @@ S = {
  title="Novinky – Alidade",
  desc="Co je v Alidade a na webu nového: vydané verze System Setupu, sady INDI, firmwaru a nové stránky.",
  label="Novinky", h1="Novinky", older="Starší novinky",
- lead="Co je nového v Alidade a na webu, nejnovější nahoře. Co teprve připravujeme, najdete na stránce {status}.",
+ lead="Co je nového v Alidade a na webu. Ukazujeme jen několik posledních novinek, předchozí najdete dole pod Starší novinky. Co teprve připravujeme, je na stránce {status}.",
 ),
 "en": dict(
  title="What's new – Alidade",
  desc="What is new in Alidade and on the website: released versions of System Setup, the INDI set, firmware and new pages.",
  label="What's new", h1="What's new", older="Older news",
- lead="What is new in Alidade and on the website, latest first. What we are still preparing is on the {status} page.",
+ lead="What is new in Alidade and on the website. We show only the latest few items; earlier ones are at the bottom under Older news. What we are still preparing is on the {status} page.",
 ),
 }
 
