@@ -52,7 +52,7 @@ S = {
  don_qr_soon="QR platbu sem brzy doplníme.",
  don_qr_alt="QR platba na dobrovolný příspěvek",
  don_qr_hint="Naskenujte v aplikaci své banky (jen české banky). Částku zvolte sami.",
- don_acc="Číslo účtu", don_abroad="Platba ze zahraničí",
+ don_acc="Číslo účtu", don_home="Pouze pro platby z ČR", don_abroad="Pro platby ze zahraničí",
  don_copy="Kopírovat", don_copied="Zkopírováno", don_copyerr="Nepodařilo se",
  ask_h="Nenašli jste odpověď?",
  ask_p="Napište nám na {mail}. Chybu v programech nahlaste přes stránku {bugs}.",
@@ -92,7 +92,7 @@ S = {
  don_qr_soon="We will add the QR payment here soon.",
  don_qr_alt="QR payment for a voluntary contribution",
  don_qr_hint="Scan it in your banking app (Czech banks). You choose the amount.",
- don_acc="Account number (Czech format)", don_abroad="Payment from abroad",
+ don_acc="Account number", don_home="Only for payments from the Czech Republic", don_abroad="For payments from abroad",
  don_copy="Copy", don_copied="Copied", don_copyerr="Copy failed",
  ask_h="Didn't find an answer?",
  ask_p="Write to us at {mail}. Report a bug in the programs through the {bugs} page.",
@@ -117,7 +117,7 @@ def page(lang, t):
             f'<button type="button" class="sp-copy" hidden data-copy="{val.replace(" ", "")}" data-ok="{t["don_copied"]}" data-err="{t["don_copyerr"]}" aria-label="{t["don_copy"]}: {name}">'
             f'{ICON_COPY}<span class="cp-t" aria-live="polite">{t["don_copy"]}</span></button></div>')
         qr = (f'<figure class="sp-qr"><img src="{QR}" alt="{t["don_qr_alt"]}" width="200" height="200"><figcaption>{t["don_qr_hint"]}</figcaption></figure>'
-              f'<div class="sp-pay">{row(t["don_acc"], UCET)}<p class="sp-abroad">{t["don_abroad"]}</p>{row("IBAN", IBAN)}{row("BIC", BIC)}</div>')
+              f'<div class="sp-pay"><p class="sp-abroad">{t["don_home"]}</p>{row(t["don_acc"], UCET)}<p class="sp-abroad">{t["don_abroad"]}</p>{row("IBAN", IBAN)}{row("BIC", BIC)}</div>')
     else:
         qr = f'<p class="sp-soon">{t["don_qr_soon"]}</p>'
     sec = lambda n, h, hid: f'<div class="feat-top"><div><p class="label">{n}</p><h2 id="{hid}">{h}</h2></div></div>'
