@@ -161,7 +161,17 @@ def foot(extra_js=""):
 </html>
 '''
 
+def label_skupiny(lang, key, html):
+    """Popisek nad H1 stejný jako H1 („Testování / Testování“) → skupina z menu (Vývoj, Začínáme, Alidade),
+    stránky mimo skupiny „Alidade“. Jiný popisek zůstává. Honza 25. 12. 2026."""
+    m = re.search(r'<p class="label">(.*?)</p>(.*?)<h1>(.*?)</h1>', html, re.S)
+    if not m or m[1].replace("\u00a0", " ") != m[3].replace("\u00a0", " "):
+        return html
+    gname = next((cs if lang == "cs" else en for _, cs, en, keys in GROUPS if key in keys), "Alidade")
+    return html[:m.start(1)] + gname + html[m.end(1):]
+
 def write(lang, key, html):
+    html = label_skupiny(lang, key, html)
     # Předchozí / Další na konec obsahu (jen stránky cesty). Lišta postupu journey_bar se nevkládá —
     # působila rušivě (Honza 4.12.2026); funkce zůstává pro případ návratu.
     if key in JOURNEY:
