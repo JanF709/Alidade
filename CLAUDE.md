@@ -6,7 +6,7 @@ Komunikace s Honzou: česky, tykat, stručně. Práci s kódem dělat pořádně
 
 ## Web (`web/`)
 
-Statický web na Cloudflare Workers (Static Assets) + malý Worker `web/src/index.js`, který jen přesměruje `/` na `/en/` nebo `/cs/` podle jazyka prohlížeče.
+Statický web na Cloudflare Workers (Static Assets) + malý Worker `web/src/index.js`, který přesměruje `/` na `/en/` nebo `/cs/` podle jazyka prohlížeče (302). Bez hlavičky Accept-Language (vyhledávače) trvale 301 na `/en/`; `x-default` = `/en/`; ostrý Worker nemá adresu workers.dev (26.12.2026, Google jinak úvod neindexoval).
 
 ```
 web/public/en/…      anglické stránky (výchozí jazyk)

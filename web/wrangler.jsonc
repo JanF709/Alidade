@@ -12,7 +12,9 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/", "/registrace", "/registrace/", "/registration", "/registration/", "/api/*"]
   },
-  "workers_dev": true,
+  // Ostrý web jen na alidade.info — adresa alidade.….workers.dev byla veřejná kopie celého webu (26.12.2026).
+  "workers_dev": false,
+  "preview_urls": false,
   // Formuláře registrace a hlasování posílají e-mail autorovi (Cloudflare Email Sending, doména alidade.info).
   // Tajný klíč Turnstile je secret TURNSTILE_SECRET (wrangler secret put), ne v gitu.
   "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["accounts@alidade.info"] }],
@@ -24,6 +26,7 @@
     "preview": {
       "name": "alidade-preview",
       "workers_dev": true,
+      "preview_urls": true,
       "routes": [],
       "vars": { "SITE_ENV": "preview" },
       "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["accounts@alidade.info"] }],

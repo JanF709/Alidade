@@ -2,6 +2,8 @@
 // Statické soubory jsou ve složce public/ (Cloudflare Workers Static Assets).
 // Ostrý web: Worker běží jen pro "/", "/registrace", "/registration" a "/api/*" (run_worker_first).
 //  - "/" přesměruje na jazykovou verzi (výchozí angličtina; čeština a slovenština prohlížeče vede na /cs/).
+//    Prohlížeč (posílá Accept-Language) dostane 302. Kdo jazyk neposílá (vyhledávače), dostane trvalé 301 na /en/ —
+//    s 302 si Google za hlavní adresu vybral kořen, který sám indexovat nejde, a úvod v něm chyběl (26.12.2026).
 //  - "/registrace?kod=…" (odkaz z programů na desce — adresa musí platit napořád) přesměruje
 //    na /cs/register/ nebo /en/register/ a kód nechá v adrese.
 //  - POST /api/registrace: formulář registrace desky → ověření Turnstile → e-mail autorovi
@@ -175,7 +177,15 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     let response;
     if (path === "/") {
-      response = Response.redirect(url.origin + "/" + jazyk(request) + "/", 302);
+      const zna = request.headers.get("accept-language") || url.searchParams.get("lang");
+      response = new Response(null, {
+        status: zna ? 302 : 301,
+        headers: {
+          location: url.origin + "/" + jazyk(request) + "/",
+          vary: "Accept-Language",
+          "cache-control": zna ? "no-store" : "public, max-age=3600",
+        },
+      });
     } else if (path === "/registrace" || path === "/registration") {
       response = Response.redirect(url.origin + "/" + jazyk(request) + "/register/" + url.search, 302);
     } else if (path === "/robots.txt" && env.SITE_ENV === "preview") {

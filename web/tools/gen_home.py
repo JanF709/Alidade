@@ -81,7 +81,7 @@ def page(lang):
 {social(lang, "", t["title"], t["desc"])}
 {ld(lang, t)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" hreflang="en" href="{SITE}/en/"><link rel="alternate" hreflang="cs" href="{SITE}/cs/"><link rel="alternate" hreflang="x-default" href="{SITE}/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/"><link rel="alternate" hreflang="cs" href="{SITE}/cs/"><link rel="alternate" hreflang="x-default" href="{SITE}/en/">
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
