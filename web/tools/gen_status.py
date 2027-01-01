@@ -21,6 +21,7 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
  "lang": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  "coords": '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/><path d="M12 8l2 4-2 4-2-4z"/>',
  "indi": '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>',
+"axis": '<path d="M6.3 8.7A6.6 6.6 0 0 1 8.7 6.3M15.3 6.3a6.6 6.6 0 0 1 2.4 2.4M17.7 15.3a6.6 6.6 0 0 1-2.4 2.4M8.7 17.7a6.6 6.6 0 0 1-2.4-2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
@@ -66,6 +67,7 @@ S = {
     ("box", "Alidade System Setup a balík programů", ("Opakovaně ověřené čistými instalacemi. System Setup je ke stažení na stránce {dl}, balík programů připravujeme. Postup popisuje stránka {inst}." if SETUP["public"] else "Opakovaně ověřené čistými instalacemi. Veřejné vydání připravujeme, pak je najdete na stránce {dl}. Postup popisuje stránka {inst}.")),
     ("target", "Najetí a vycentrování", "Montáž najede na cíl, vyfotí snímek, plate solvingem zjistí, kam skutečně míří, a odchylku opraví. Vyzkoušeno naprázdno, na skutečném cíli pod oblohou zatím ne."),
     ("coords", "Souřadnice v ovládání montáže", "Cíl zadáte v dotykovém ovládání montáže souřadnicemi nebo číslem objektu (M, NGC, IC) a montáž na něj najede. Vyzkoušeno na desce, pod oblohou zatím ne."),
+    ("axis", "Polární zarovnání pointační kamerou", "Pól zaměří kamera v pointačním hledáčku, žádná další není potřeba. Program sám pozná hvězdy, najde osu montáže a šipkami ukáže, kterým šroubem a kam otočit. Vyzkoušeno na vypočtené obloze, pod skutečnou zatím ne."),
     ("auto", "Autofokus", "Zaostří podle Bahtinovovy masky nebo podle velikosti hvězd. Vyzkoušený se simulátorem a s motorovým ostřením na stole, pod oblohou zatím ne."),
     ("motor", "Jednotka ostření s ESP32-C3", "Nová verze naší jednotky s firmwarem, který nahrajete ze stránky Firmware focuseru. Pro motor 28BYJ-48 (ULN2003) i silnější NEMA17 (DRV8825), obě varianty ještě ladíme."),
     ("camera", "Novější fotoaparáty Canon (CR3)", "Soubory CR3 novějších těl včetně řady R programy umí. Vyzkoušeli jsme je na vzorových snímcích, se skutečným tělem zatím ne."),
@@ -119,6 +121,7 @@ S = {
     ("box", "Alidade System Setup and program package", ("Repeatedly tested with clean installations. System Setup is available on the {dl} page; the program package is in preparation. The {inst} page describes the steps." if SETUP["public"] else "Repeatedly tested with clean installations. We are preparing the public release; it will then be on the {dl} page. The {inst} page describes the steps.")),
     ("target", "Slew and centre", "The mount slews to the target, takes a frame, uses plate solving to find where it really points and corrects the offset. Tested without a sky; not yet on a real target under the sky."),
     ("coords", "Coordinates in mount control", "Enter the target in the touch mount control by coordinates or by object number (M, NGC, IC) and the mount slews to it. Tested on the board; not yet under the sky."),
+    ("axis", "Polar alignment with the guide camera", "The camera on your guide scope finds the pole; no extra camera is needed. The program recognises the stars, finds the mount axis and shows with arrows which bolt to turn and which way. Tested on a simulated sky; not yet under the real one."),
     ("auto", "Autofocus", "Focuses using a Bahtinov mask or star size. Tested with a simulator and with the motor focuser on the bench; not yet under the sky."),
     ("motor", "Focuser unit with ESP32-C3", "A new version of our unit, with firmware you can install from the Focuser firmware page. For the 28BYJ-48 motor (ULN2003) and the stronger NEMA17 (DRV8825); we are still fine-tuning both."),
     ("camera", "Newer Canon cameras (CR3)", "The programs handle CR3 files from newer bodies, including the R series. Tested on sample frames; not yet with a real body."),
