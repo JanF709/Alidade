@@ -24,8 +24,8 @@ I = {**I_HW, **I_FEAT,  # 24px ikony, tah currentColor (sdílené z Funkcí a Ha
 }
 def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-UPDATED = {"cs": "22. 12. 2026", "en": "22 December 2026"}
-UPDATED_ISO = "2026-12-22"
+UPDATED = {"cs": "1. 1. 2027", "en": "1 January 2027"}
+UPDATED_ISO = "2027-01-01"
 
 # Oddíl: (klíč, číslo, nadpis, úvod, [(podnadpis nebo None, [(ikona, nadpis, text)])])
 S = {
@@ -69,11 +69,11 @@ S = {
     ("auto", "Autofokus", "Zaostří podle Bahtinovovy masky nebo podle velikosti hvězd. Vyzkoušený se simulátorem a s motorovým ostřením na stole, pod oblohou zatím ne."),
     ("motor", "Jednotka ostření s ESP32-C3", "Nová verze naší jednotky s firmwarem, který nahrajete ze stránky Firmware focuseru. Pro motor 28BYJ-48 (ULN2003) i silnější NEMA17 (DRV8825), obě varianty ještě ladíme."),
     ("camera", "Novější fotoaparáty Canon (CR3)", "Soubory CR3 novějších těl včetně řady R programy umí. Vyzkoušeli jsme je na vzorových snímcích, se skutečným tělem zatím ne."),
+    ("cmos", "Snímač pro astrokamery CMOS", "Snímání chlazenými astrokamerami přes INDI včetně postupného chlazení a zahřátí čipu. Vyzkoušený se simulátorem kamery, se skutečnou kamerou zatím ne."),
    ]),
   ]),
   ("planned", "03", "Chystáme", "Máme jasný záměr, termín zatím neuvádíme.", "plan", [
    (None, [
-    ("cmos", "Astrokamery CMOS", "Snímání chlazenými astrokamerami přes INDI."),
     ("mount", "Další montáže a ostření", "Přes INDI, podle zájmu. {vote}."),
    ]),
   ]),
@@ -122,11 +122,11 @@ S = {
     ("auto", "Autofocus", "Focuses using a Bahtinov mask or star size. Tested with a simulator and with the motor focuser on the bench; not yet under the sky."),
     ("motor", "Focuser unit with ESP32-C3", "A new version of our unit, with firmware you can install from the Focuser firmware page. For the 28BYJ-48 motor (ULN2003) and the stronger NEMA17 (DRV8825); we are still fine-tuning both."),
     ("camera", "Newer Canon cameras (CR3)", "The programs handle CR3 files from newer bodies, including the R series. Tested on sample frames; not yet with a real body."),
+    ("cmos", "Capture program for CMOS astro cameras", "Capture with cooled astro cameras over INDI, including gradual cooling and warming of the sensor. Tested with a camera simulator; not yet with a real camera."),
    ]),
   ]),
   ("planned", "03", "Planned", "We have a clear intention, but no date yet.", "plan", [
    (None, [
-    ("cmos", "CMOS astro cameras", "Capture with cooled astro cameras over INDI."),
     ("mount", "More mounts and focusers", "Through INDI, depending on interest. {vote}."),
    ]),
   ]),
