@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import head, header, foot, nbsp, write, PUBLIC, vote_a
 
 IMG = os.path.join(PUBLIC, "img", "features")
-PHOTOS = {"cmos"}   # fotky (ne snímky oken): vyplní celou plochu karty
+PHOTOS = set()   # fotky (ne snímky oken): vyplní celou plochu karty
 
 I = {  # 24px ikony, tah currentColor
  "setup": '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/>',
@@ -77,12 +77,12 @@ S = {
     ("alarmy", "alarm", "Alarmy pointace", "Ztráta hvězdy, nepovedený dithering nebo výpadek spojení s PHD2 se zobrazí na displeji. Alarm je aktivní, dokud ho nepotvrdíte.", False),
     ("polemaster", "polar", "PoleMaster", "Volitelně nainstaluje program pro polární ustavení s kamerou PoleMaster od firmy QHYCCD.", False),
   ]),
-  ("capture", "05", "Snímání", "Snímač pro dlouhé noci: sekvence, profily, náhled a dithering na jednom místě.", "Podporovány fotoaparáty Canon EOS. Astrokamery CMOS připravujeme.", [
-    ("snimac", "seq", "Snímač", "Expozice od zlomků sekundy po dlouhé časy v režimu BULB, nepřetržité snímání do STOP a odhad konce podle skutečných časů. Snímky ukládá v RAW do složek podle noci a cíle.", False),
+  ("capture", "05", "Snímání", "Snímač pro dlouhé noci: sekvence, profily, náhled a dithering na jednom místě.", "Podporovány fotoaparáty Canon EOS. Snímač pro astrokamery CMOS je ve vývoji, zatím jsme ho zkoušeli jen se simulátorem kamery.", [
+    ("snimac", "seq", "Snímač pro DSLR", "Pro fotoaparáty Canon EOS. Expozice od zlomků sekundy po dlouhé časy v režimu BULB, nepřetržité snímání do STOP a odhad konce podle skutečných časů. Snímky ukládá v RAW do složek podle noci a cíle.", False),
+    ("cmos", "cmos", "Snímač pro CMOS", "Pro chlazené astrokamery přes INDI. Čip postupně vychladí na zvolenou teplotu, sekvence na ni počká a po skončení ho může zase pomalu zahřát. Nastavíte gain, offset i binning (spojení sousedních pixelů), snímky ukládá ve formátu FITS.", True),
     ("profily", "layers", "Profily a kombinace", "Šest pojmenovaných profilů snímání. Tlačítko Kombinace prokládá snímky z více profilů po kolech, třeba pro jádro mlhoviny s různými časy.", False),
     ("nahled", "preview", "Náhled a přepaly", "Náhled snímku s lupou, orientační barevný náhled a upozornění na přepálené hvězdy. Snímek z disku stačí přetáhnout do náhledu.", False),
     ("prohlizec", "images", "Prohlížeč snímků", "Procházení nasnímaných RAW snímků přímo na desce. Filtr podle expozice, ISO, teploty čipu nebo noci, porovnání snímků a vyřazení nepovedených.", False),
-    ("cmos", "cmos", "Astrokamery CMOS", "Podpora chlazených astrokamer přes INDI.", True),
   ]),
   ("care", "06", "Údržba a jistota", "Aby sestava fungovala i za rok. Jednoduše a bez příkazové řádky.", None, [
     ("aktualizace", "update", "Aktualizace programů", "Nová verze přijde jako jeden soubor. Stačí ho přetáhnout do okna a o zbytek se postará aktualizace. Poškozený nebo podvržený soubor odmítne. Programy se nainstalují na registrovanou desku, registrace je zdarma.", False),
@@ -127,12 +127,12 @@ S = {
     ("alarmy", "alarm", "Guiding alarms", "A lost star, a failed dither or a dropped PHD2 connection shows on the display. The alarm stays active until you acknowledge it.", False),
     ("polemaster", "polar", "PoleMaster", "Optionally installs the polar alignment program for the PoleMaster camera from QHYCCD.", False),
   ]),
-  ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Canon EOS cameras supported. CMOS astro cameras in preparation.", [
-    ("snimac", "seq", "Capture program", "Exposures from fractions of a second to long BULB times, continuous capture until STOP and an end-time estimate from real timings. Frames are saved as RAW into folders by night and target.", False),
+  ("capture", "05", "Capture", "A capture program for long nights: sequences, profiles, preview and dithering in one place.", "Canon EOS cameras supported. The capture program for CMOS astro cameras is in development; so far we have only tested it with a camera simulator.", [
+    ("snimac", "seq", "Capture for DSLR", "For Canon EOS cameras. Exposures from fractions of a second to long BULB times, continuous capture until STOP and an end-time estimate from real timings. Frames are saved as RAW into folders by night and target.", False),
+    ("cmos", "cmos", "Capture for CMOS", "For cooled astro cameras via INDI. It cools the sensor gradually to the chosen temperature, the sequence waits for it, and afterwards it can slowly warm the sensor up again. Set gain, offset and binning (combining neighbouring pixels); frames are saved as FITS.", True),
     ("profily", "layers", "Profiles and combinations", "Six named capture profiles. The Combination button interleaves frames from several profiles round by round, for example for a nebula core at different exposures.", False),
     ("nahled", "preview", "Preview and clipping", "Frame preview with a loupe, an indicative colour preview and a warning about saturated stars. Drag a frame from disk onto the preview to check it.", False),
     ("prohlizec", "images", "Image viewer", "Browse captured RAW frames right on the board. Filter by exposure, ISO, sensor temperature or night, compare frames and set aside the failed ones.", False),
-    ("cmos", "cmos", "CMOS astro cameras", "Support for cooled astro cameras via INDI.", True),
   ]),
   ("care", "06", "Maintenance and peace of mind", "So the rig still works a year from now. Simple, no command line.", None, [
     ("aktualizace", "update", "Program updates", "A new version arrives as a single file. Drag it into the window and the updater does the rest. It rejects a damaged or tampered file. Programs install on a registered board; registration is free.", False),
