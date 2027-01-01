@@ -9,6 +9,11 @@ from gen_download import keep
 
 # (datum ISO, [texty CS], [texty EN]); odkazy jako značky {dl} {vote} {fw} {reg} {sup} {inst} {status}
 NEWS = [
+ ("2027-01-01",
+  ["Nová sada INDI 2.2.3 pro Rock Pi 4 s ovladači kamer ZWO a Player One. {dl}",
+   "S kamerami ZWO a Player One jsme ji zatím nezkoušeli, ověřili jsme jen spuštění ovladačů."],
+  ["New INDI 2.2.3 set for Rock Pi 4 with drivers for ZWO and Player One cameras. {dl}",
+   "We have not tried it with ZWO or Player One cameras yet; we have only verified that the drivers start."]),
  ("2026-12-25",
   ["Nový ZIP System Setupu s programem Alidade Update 0.10.10. {dl}",
    "Když se nepodaří stáhnout ovladače kamer, okno aktualizace už nezůstane viset. Když deska při výměně sady INDI ztratí napájení, stačí instalaci sady spustit znovu."],

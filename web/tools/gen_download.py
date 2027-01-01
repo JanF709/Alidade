@@ -30,13 +30,13 @@ SETUP = dict(public=True, ver="0.8.53", date={"cs": "25. 12. 2026", "en": "25 De
 # size (bajty), sha a public=True, vygenerovat download a install.
 BALIK = dict(public=False, ver="", date={"cs": "", "en": ""}, file="", size=0, sha="")
 # Sada INDI 2.2.3 (soubor .indi pro každou desku; Release s tagem INDI_2.2.3: obě sady + SHA256SUMS.txt).
-# Bez SDK QHY / SVBony (stáhne je aktualizátor 0.10.2 z indi-3rdparty, téma INDI §2a). public=False:
+# Bez SDK QHY / SVBony / Player One (od 1. 1. 2027 i ZWO a Player One; stáhne je aktualizátor 0.10.2 z indi-3rdparty, téma INDI §2a). public=False:
 # karta bez tlačítek, ověřovač sady nezná. Otisky z .sha256 na Disku (Zdrojáky / INDI 2.2.3, 16. 12. 2026).
 # Poslední položka = zveřejnit tuto sadu (19. 12. 2026: Rock Pi ověřená čistou instalací záložní, denní 101;
 # RPi 5 zatím jen simulace → „Připravujeme“, dokud ji Honza neověří).
-INDI = dict(public=True, ver="2.2.3", date={"cs": "16. 12. 2026", "en": "16 December 2026"}, files=[
-    ("rock", "alidade-indi-2.2.3-rockpi4-resolute-arm64-20261216-2159-sdk-z-indi.indi", 53298101,
-     "4e114fe80c583c014b4f3b1a5b7643f0a24b07092c4518a774f1809b2d1e8ec8", True),
+INDI = dict(public=True, ver="2.2.3", date={"cs": "1. 1. 2027", "en": "1 January 2027"}, files=[
+    ("rock", "alidade-indi-2.2.3-rockpi4-resolute-arm64-20270101-1255-sdk-z-indi.indi", 55187241,
+     "89157baffc4847e80c91d8b04204af0870ffc47feab95eae8c97386f1e3fb197", True),
     ("rpi", "alidade-indi-2.2.3-rpi5-trixie-arm64-20261216-2159-sdk-z-indi.indi", 52264617,
      "38b89861583f5bee2e7bb1c0226fde07ca45f873fde80faaddbc0d32444ca86b", False)])
 ANY_PUBLIC = SETUP["public"] or BALIK["public"] or INDI["public"]
@@ -121,7 +121,7 @@ S = {
  si=("indi", "05", "Sada INDI 2.2.3", "Volitelná novější verze INDI. Instaluje se až po balíku programů."),
  indi_h="Sada INDI 2.2.3",
  indi_p="INDI 2.2.3 s ovladači kamer, montáží, ostření a dalších zařízení. Spouštěč INDI ji používá přednostně, INDI ze systému zůstává jako záložní.",
- indi_how="Stáhněte sadu pro svou desku a otevřete ji dvojklikem, otevře se v Aktualizaci programů. Ovladače kamer QHY a SVBony si při instalaci stáhne z projektu INDI, deska proto musí být připojená k internetu. Ovladače ostatních kamer a zařízení jsou v sadě už přiložené; kamery ZWO a Player One používají INDI ze systému.",
+ indi_how="Stáhněte sadu pro svou desku a otevřete ji dvojklikem, otevře se v Aktualizaci programů. Ovladače kamer QHY, SVBony a Player One si při instalaci stáhne z projektu INDI, deska proto musí být připojená k internetu. Ovladače ostatních kamer a zařízení, včetně ZWO, jsou v sadě už přiložené.",
  indi_pick="Vyberte desku", prev="Předchozí deska", next="Další deska",
  indi_soon="Odkaz ke stažení doplníme po dokončení testů.",
  indi_soon_b="Sadu pro tuto desku ještě testujeme.",
@@ -188,7 +188,7 @@ S = {
  si=("indi", "05", "INDI 2.2.3 set", "An optional newer version of INDI. Install it after the program package."),
  indi_h="INDI 2.2.3 set",
  indi_p="INDI 2.2.3 with drivers for cameras, mounts, focusers and other devices. The INDI launcher uses it first; the system INDI stays as a fallback.",
- indi_how="Download the set for your board and double-click it; it opens in Program updates. During installation it downloads the QHY and SVBony camera drivers from the INDI project, so the board must be connected to the internet. Drivers for the other cameras and devices are already included in the set; ZWO and Player One cameras use the system INDI.",
+ indi_how="Download the set for your board and double-click it; it opens in Program updates. During installation it downloads the QHY, SVBony and Player One camera drivers from the INDI project, so the board must be connected to the internet. Drivers for the other cameras and devices, including ZWO, are already included in the set.",
  indi_pick="Choose your board", prev="Previous board", next="Next board",
  indi_soon="We will add the download link once testing is finished.",
  indi_soon_b="We are still testing the set for this board.",
