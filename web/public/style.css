@@ -61,7 +61,6 @@ a.badge:hover{color:var(--star-50)}
 .home-foot a:hover{color:var(--star-50)}
 .home-foot a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
 /* Úvod: poznámka, tlačítka, obsah pod úvodním blokem (10. 12. 2026) */
-.home-note{margin:12px 0 0;font-size:14px;line-height:22px;color:var(--star-300);max-width:60ch}
 .home-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
 .home-ctas .btn-primary,.home-ctas .btn-ghost{margin-top:0}
 body:has(.home-foot) .hero{min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);padding-bottom:24px}

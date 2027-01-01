@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Úvodní stránka public/{cs,en}/index.html.
 Hlavička jen s přepínačem EN/CZ (bez menu a bez malého loga), úvodní blok s logem,
-poznámka „web teprve budujeme“, tři tlačítka (Začít tady / Funkce / Stav vývoje),
+tři tlačítka (Začít tady / Funkce / Stav vývoje),
 patička s kontaktem. Karty „Co Alidade umí“ a „Na čem běží“ odebrány 10. 12. 2026
 (Honza: duplikovaly Funkce a Hardware; později sem přijde jen krátký popis).
 Texty odsouhlasené Honzou 10. 12. 2026 (varianta C + A). Fakta jen ověřená (15-TEST)."""
@@ -28,7 +28,6 @@ S = {
  intro="Alidade je sada programů pro minipočítač na dalekohledu. Obsahuje jen to, co při focení skutečně využijete, vše důkladně otestované.",
  intro2="Klademe důraz na jednoduchost: do Alidade dáváme jen funkce, které při focení opravdu použijete. Žádné zbytečnosti, vše důkladně testujeme.",
  badge="Ve vývoji • Připravujeme první verzi", news="Novinka",
- note="Web teprve budujeme, další stránky postupně přibývají.",
  b_start="Začít tady", b_feat="Funkce", b_status="Stav vývoje",
  foot="Kontakt", sup="Podpora",
  kw="astrofotografie, astrofotografická sestava, řízení montáže, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Zpracování údajů", lic="Licence",
@@ -40,7 +39,6 @@ S = {
  intro="Alidade is a program suite for a mini computer on your telescope. It contains only what you really use when imaging, all thoroughly tested.",
  intro2="We focus on simplicity: Alidade includes only the features you will actually use when imaging. No clutter, and we test everything thoroughly.",
  badge="In development • First release in preparation", news="News",
- note="This website is still being built; more pages are on the way.",
  b_start="Start here", b_feat="Features", b_status="Development status",
  foot="Contact", sup="Support",
  kw="astrophotography, astrophotography rig, mount control, INDI, PHD2, plate solving, Rock Pi, Raspberry Pi, Canon EOS", priv="Data processing", lic="Licence",
@@ -101,7 +99,6 @@ def page(lang):
 <p class="sub">{t["sub"]}</p>
 <p class="home-intro">{t["intro"]}</p>
 <span class="badge">{t["badge"]}</span>
-<p class="home-note">{t["note"]}</p>
 <div class="home-ctas">
 <a class="btn-primary" href="/{lang}/why/">{t["b_start"]}{ARR}</a>
 <a class="btn-ghost" href="/{lang}/features/">{t["b_feat"]}</a>
