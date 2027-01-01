@@ -131,9 +131,10 @@ def card(ic, h, p, cls="card"):
     return f'<div class="{cls}"><span class="ico">{svg(ic)}</span><div><h3>{h}</h3><p>{p}</p></div></div>'
 
 def page(lang, t):
-    img = os.path.join(PUBLIC, "img", "firmware", "focuser-okno.png")   # výřez z img/features/focuser.png bez černého okraje
+    okno = "focuser-okno-en.png" if lang == "en" else "focuser-okno.png"
+    img = os.path.join(PUBLIC, "img", "firmware", okno)   # stejný snímek jako img/features/[en/]focuser.png
     v = hashlib.md5(open(img, "rb").read()).hexdigest()[:8]
-    shot = f'<figure class="fw-shot"><img src="/img/firmware/focuser-okno.png?v={v}" alt="{t["shot_alt"]}" width="281" height="636" loading="lazy"></figure>'
+    shot = f'<figure class="fw-shot"><img src="/img/firmware/{okno}?v={v}" alt="{t["shot_alt"]}" width="312" height="{835 if lang == "en" else 818}" loading="lazy"></figure>'
     s1 = (f'<div class="fw-what">{shot}<div class="fw-cards">'
           + "".join(card(*c) for c in t["what"]) + '</div></div>')
     steps = '<ol class="dl-list">' + "".join(f"<li>{x}</li>" for x in t["steps"]) + '</ol>'

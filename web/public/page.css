@@ -396,8 +396,8 @@ html:not(.js) .nav-grp:hover .nav-drop,html:not(.js) .nav-grp:focus-within .nav-
 
 /* Firmware focuseru (tools/gen_firmware.py) */
 .fw .section .dev{margin:0 0 12px}
-.fw-what{margin-top:32px;display:grid;grid-template-columns:283px 1fr;gap:40px;align-items:start}
-.fw-shot{margin:0;width:283px;max-width:100%;border-radius:6px;overflow:hidden;outline:1.5px solid var(--line)}
+.fw-what{margin-top:32px;display:grid;grid-template-columns:312px 1fr;gap:40px;align-items:start}
+.fw-shot{margin:0;width:312px;max-width:100%;border-radius:6px;overflow:hidden;outline:1.5px solid var(--line)}
 .fw-shot img{display:block;width:100%;height:auto}
 .fw-cards{display:grid;gap:16px}
 .fw-cards .card{margin:0}
